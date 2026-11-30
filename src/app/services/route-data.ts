@@ -18,14 +18,17 @@ export class RouteData {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'X-Goog-Api-Key': GOOGLE_MAPS_KEY,
-      // Ask only for what we show: time, distance and the route line
-      'X-Goog-FieldMask': 'routes.duration,routes.distanceMeters,routes.polyline.encodedPolyline'
+      // Ask only for what we show: time, distance, the route line and the steps
+      'X-Goog-FieldMask': 'routes.duration,routes.distanceMeters,routes.polyline.encodedPolyline,' +
+                          'routes.legs.steps.navigationInstruction,routes.legs.steps.localizedValues'
     });
 
     const body = {
       origin: { location: { latLng: { latitude: from.lat, longitude: from.lng } } },
       destination: { location: { latLng: { latitude: to.lat, longitude: to.lng } } },
-      travelMode: travelMode
+      travelMode: travelMode,
+      languageCode: 'en-GB',      // British English instructions
+      units: 'METRIC'             // distances in km and m
     };
 
     return this.http.post<any>(this.routesUrl, body, { headers });

@@ -34,6 +34,7 @@ export class Station {
   ];
   route_path: google.maps.LatLng[] = [];
   route_options: google.maps.PolylineOptions = { strokeColor: '#0d6efd', strokeWeight: 5 };
+  route_steps: any[] = [];                       // NEW - step-by-step directions
   routeInfo: string = '';
   routeError: string = '';
   routeLoading: boolean = false;
@@ -93,6 +94,7 @@ export class Station {
   showRoute() {
     this.routeError = '';
     this.routeInfo = '';
+    this.route_steps = [];                       // NEW - clear the old steps
 
     if (!navigator.geolocation) {
       this.routeError = 'Your browser cannot share your location.';
@@ -113,7 +115,8 @@ export class Station {
           this.routeLoading = false;
           this.routeError = 'Please allow location access to see the route.';
         });
-      }
+      },
+      { timeout: 10000 }                         // NEW - give up after 10 seconds
     );
   }
 
@@ -146,6 +149,15 @@ export class Station {
         const km = (route.distanceMeters / 1000).toFixed(1);
         const minutes = Math.round(parseInt(route.duration) / 60);
         this.routeInfo = km + ' km · ' + minutes + ' min';
+
+        // NEW - step-by-step directions, e.g. "Turn left onto Camden Rd" - 200 m
+        const steps = route.legs?.[0]?.steps || [];
+        this.route_steps = steps
+          .filter((step: any) => step.navigationInstruction?.instructions)
+          .map((step: any) => ({
+            text: step.navigationInstruction.instructions,
+            distance: step.localizedValues?.distance?.text || ''
+          }));
 
         // Zoom the map so the whole route fits
         const bounds = new google.maps.LatLngBounds();

@@ -40,8 +40,23 @@
             </div>
 
             @if (routeInfo) {
-              <p class="mt-3 mb-0 fw-semibold">Route: {{ routeInfo }}</p>
+              <p class="mt-3 mb-2 fw-semibold">Route: {{ routeInfo }}</p>
             }
+
+            <!-- Step-by-step directions -->
+            @if (route_steps.length > 0) {
+              <ol class="list-group list-group-numbered small"
+                  style="max-height: 220px; overflow-y: auto"
+                  aria-label="Step-by-step directions">
+                @for (step of route_steps; track $index) {
+                  <li class="list-group-item d-flex justify-content-between gap-2">
+                    <span>{{ step.text }}</span>
+                    <span class="text-muted text-nowrap">{{ step.distance }}</span>
+                  </li>
+                }
+              </ol>
+            }
+
             @if (routeError) {
               <div class="alert alert-warning mt-3 mb-0" role="alert">{{ routeError }}</div>
             }
