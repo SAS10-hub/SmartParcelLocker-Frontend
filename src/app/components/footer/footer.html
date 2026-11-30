@@ -1,0 +1,38 @@
+<footer class="bg-dark text-light pt-5 pb-3 mt-5">
+  <div class="container">
+    <div class="row g-4">
+
+      <div class="col-md-5">
+        <h2 class="h5 fw-bold">Smart Parcel Locker</h2>
+        <p class="text-secondary mb-0">
+          Find a parcel locker near you in London, book it for the time you need,
+          and collect your parcel with a one-time code.
+        </p>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <h3 class="h6 text-uppercase text-secondary">Explore</h3>
+        <ul class="list-unstyled mb-0">
+          <li><a class="footer-link" [routerLink]="['/']">Home</a></li>
+          <li><a class="footer-link" [routerLink]="['/stations']">Find a locker</a></li>
+          <li><a class="footer-link" [routerLink]="['/my-bookings']">My bookings</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-4">
+        <h3 class="h6 text-uppercase text-secondary">Account</h3>
+        <ul class="list-unstyled mb-0">
+          <li><a class="footer-link" [routerLink]="['/login']">Log in</a></li>
+          <li><a class="footer-link" [routerLink]="['/register']">Create an account</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <p class="small text-secondary mb-0">
+      &copy; {{ year }} Smart Parcel Locker &middot; COM661 Full Stack Development coursework
+    </p>
+  </div>
+</footer>

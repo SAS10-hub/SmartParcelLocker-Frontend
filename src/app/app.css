@@ -1,0 +1,6 @@
+/* Keep the footer at the bottom, even on short pages */
+.page-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 70px);   /* 70px = navbar height */
+}

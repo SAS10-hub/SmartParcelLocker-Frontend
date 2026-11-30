@@ -1,0 +1,11 @@
+.footer-link {
+  color: #dee2e6;
+  text-decoration: none;
+  line-height: 2;
+}
+
+.footer-link:hover,
+.footer-link:focus {
+  color: #ffffff;
+  text-decoration: underline;
+}
