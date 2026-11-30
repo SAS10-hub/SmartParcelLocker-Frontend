@@ -6,20 +6,38 @@
   }
 
   @if (station) {
-    <div class="card mt-3 mb-4">
-      <div class="card-header bg-primary text-white">
-        <h1 class="h4 mb-0">{{ station.name }}</h1>
+    <!-- Station info (left) and map (right) -->
+    <div class="row g-3 mt-1 mb-4">
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header bg-primary text-white">
+            <h1 class="h4 mb-0">{{ station.name }}</h1>
+          </div>
+          <div class="card-body">
+            <p class="mb-1">{{ station.address }}</p>
+            <p class="mb-1">
+              @if (station.open_24_hours) {
+                Open 24 hours
+              } @else {
+                Open {{ station.opening_hours.open }} - {{ station.opening_hours.close }}
+              }
+            </p>
+            <p class="text-muted">Facilities: {{ station.facilities.join(', ') }}</p>
+            <a class="btn btn-outline-primary" [href]="directionsUrl()"
+               target="_blank" rel="noopener">Get directions</a>
+          </div>
+        </div>
       </div>
-      <div class="card-body">
-        <p class="mb-1">{{ station.address }}</p>
-        <p class="mb-1">
-          @if (station.open_24_hours) {
-            Open 24 hours
-          } @else {
-            Open {{ station.opening_hours.open }} - {{ station.opening_hours.close }}
+
+      <div class="col-lg-6">
+        <google-map height="300px" width="100%" [options]="map_options">
+          @for (location of map_locations; track location) {
+            <map-advanced-marker
+              [position]="{ lat: location.lat, lng: location.lng }"
+              [title]="station.name">
+            </map-advanced-marker>
           }
-        </p>
-        <p class="mb-0 text-muted">Facilities: {{ station.facilities.join(', ') }}</p>
+        </google-map>
       </div>
     </div>
 

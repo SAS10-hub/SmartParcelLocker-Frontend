@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { GoogleMapsModule } from '@angular/google-maps';
 import { StationData } from '../../services/station-data';
 import { ReservationData } from '../../services/reservation-data';
 import { Auth } from '../../services/auth';
 
 @Component({
   selector: 'app-station',
-  imports: [RouterModule, FormsModule],
+  imports: [RouterModule, FormsModule, GoogleMapsModule],
   templateUrl: './station.html',
   styleUrl: './station.css'
 })
@@ -15,6 +16,12 @@ export class Station {
 
   station: any = null;
   errorMessage: string = '';
+
+  // Google Map (FE14): settings and markers
+  map_options: google.maps.MapOptions = {};
+  map_locations: any[] = [];
+  lat: number = 0;
+  lng: number = 0;
 
   // Booking form
   selectedLocker: any = null;
@@ -42,6 +49,17 @@ export class Station {
     this.stationData.getStation(id).subscribe({
       next: (response: any) => {
         this.station = response;
+
+        // GeoJSON stores [longitude, latitude] - the opposite order to Google Maps
+        this.lng = response.location.coordinates[0];
+        this.lat = response.location.coordinates[1];
+
+        this.map_options = {
+          mapId: 'DEMO_MAP_ID',
+          center: { lat: this.lat, lng: this.lng },
+          zoom: 15
+        };
+        this.map_locations = [{ lat: this.lat, lng: this.lng }];
       },
       error: () => {
         this.errorMessage = 'Station not found.';
@@ -52,6 +70,11 @@ export class Station {
     const today = new Date();
     this.minDate = this.toDateInput(today);
     this.maxDate = this.toDateInput(new Date(today.getTime() + 89 * 24 * 3600 * 1000));
+  }
+
+  // "Get directions" opens Google Maps with a route to the station
+  directionsUrl(): string {
+    return 'https://www.google.com/maps/dir/?api=1&destination=' + this.lat + ',' + this.lng;
   }
 
   // "Book" button on a locker row
