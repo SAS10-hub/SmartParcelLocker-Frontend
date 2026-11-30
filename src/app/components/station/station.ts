@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, NgZone, ViewChild } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { GoogleMapsModule } from '@angular/google-maps';
+import { GoogleMap, GoogleMapsModule } from '@angular/google-maps';
 import { StationData } from '../../services/station-data';
 import { ReservationData } from '../../services/reservation-data';
+import { RouteData } from '../../services/route-data';
 import { Auth } from '../../services/auth';
 
 @Component({
@@ -18,10 +19,24 @@ export class Station {
   errorMessage: string = '';
 
   // Google Map (FE14): settings and markers
+  @ViewChild(GoogleMap) map!: GoogleMap;
   map_options: google.maps.MapOptions = {};
   map_locations: any[] = [];
   lat: number = 0;
   lng: number = 0;
+
+  // Route: directions shown on our own map (Google Routes API)
+  travelMode: string = 'WALK';
+  travelModes: any[] = [
+    { value: 'WALK', label: 'Walking' },
+    { value: 'TRANSIT', label: 'Public transport' },
+    { value: 'DRIVE', label: 'Driving' }
+  ];
+  route_path: google.maps.LatLng[] = [];
+  route_options: google.maps.PolylineOptions = { strokeColor: '#0d6efd', strokeWeight: 5 };
+  routeInfo: string = '';
+  routeError: string = '';
+  routeLoading: boolean = false;
 
   // Booking form
   selectedLocker: any = null;
@@ -40,6 +55,8 @@ export class Station {
 
   constructor(private stationData: StationData,
               private reservationData: ReservationData,
+              private routeData: RouteData,
+              private zone: NgZone,
               public auth: Auth,
               private route: ActivatedRoute) { }
 
@@ -59,7 +76,7 @@ export class Station {
           center: { lat: this.lat, lng: this.lng },
           zoom: 15
         };
-        this.map_locations = [{ lat: this.lat, lng: this.lng }];
+        this.map_locations = [{ lat: this.lat, lng: this.lng, title: response.name }];
       },
       error: () => {
         this.errorMessage = 'Station not found.';
@@ -72,9 +89,74 @@ export class Station {
     this.maxDate = this.toDateInput(new Date(today.getTime() + 89 * 24 * 3600 * 1000));
   }
 
-  // "Get directions" opens Google Maps with a route to the station
-  directionsUrl(): string {
-    return 'https://www.google.com/maps/dir/?api=1&destination=' + this.lat + ',' + this.lng;
+  // Route step 1: ask the browser for the user's location
+  showRoute() {
+    this.routeError = '';
+    this.routeInfo = '';
+
+    if (!navigator.geolocation) {
+      this.routeError = 'Your browser cannot share your location.';
+      return;
+    }
+
+    this.routeLoading = true;
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        // NgZone.run makes Angular update the page after the browser answers
+        this.zone.run(() => {
+          const from = { lat: position.coords.latitude, lng: position.coords.longitude };
+          this.loadRoute(from);
+        });
+      },
+      () => {
+        this.zone.run(() => {
+          this.routeLoading = false;
+          this.routeError = 'Please allow location access to see the route.';
+        });
+      }
+    );
+  }
+
+  // Route step 2: get the route from Google and draw it on our map
+  loadRoute(from: any) {
+    const to = { lat: this.lat, lng: this.lng };
+
+    this.routeData.getRoute(from, to, this.travelMode).subscribe({
+      next: (response: any) => {
+        this.routeLoading = false;
+
+        if (!response.routes || response.routes.length === 0) {
+          this.route_path = [];
+          this.routeError = 'No route found for this travel mode. Try another one.';
+          return;
+        }
+
+        const route = response.routes[0];
+
+        // Turn Google's compressed line into points on the map
+        this.route_path = google.maps.geometry.encoding.decodePath(route.polyline.encodedPolyline);
+
+        // Markers: the station and "You are here"
+        this.map_locations = [
+          { lat: this.lat, lng: this.lng, title: this.station.name },
+          { lat: from.lat, lng: from.lng, title: 'You are here' }
+        ];
+
+        // Distance and time, e.g. "2.3 km · 28 min"
+        const km = (route.distanceMeters / 1000).toFixed(1);
+        const minutes = Math.round(parseInt(route.duration) / 60);
+        this.routeInfo = km + ' km · ' + minutes + ' min';
+
+        // Zoom the map so the whole route fits
+        const bounds = new google.maps.LatLngBounds();
+        this.route_path.forEach((point) => bounds.extend(point));
+        this.map.fitBounds(bounds);
+      },
+      error: () => {
+        this.routeLoading = false;
+        this.routeError = 'Could not get a route right now. Please try again.';
+      }
+    });
   }
 
   // "Book" button on a locker row
