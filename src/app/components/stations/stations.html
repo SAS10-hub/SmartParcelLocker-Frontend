@@ -60,6 +60,20 @@
     <p class="text-muted">{{ totalResults }} stations found</p>
   }
 
+    @if (map_locations.length > 0) {
+    <div class="mb-4 rounded overflow-hidden border">
+      <google-map height="350px" width="100%" [options]="map_options">
+        @for (location of map_locations; track location.id) {
+          <map-advanced-marker
+            [position]="{ lat: location.lat, lng: location.lng }"
+            [title]="location.name"
+            (mapClick)="openStation(location.id)">
+          </map-advanced-marker>
+        }
+      </google-map>
+    </div>
+  }
+
   @if (!errorMessage && station_list.length === 0) {
     <div class="alert alert-info">No stations match these filters. Try removing one.</div>
   }
