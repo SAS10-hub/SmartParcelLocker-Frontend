@@ -1,0 +1,65 @@
+<div class="container mt-4 mb-5">
+  <h1 class="mb-4">Parcel history</h1>
+
+  @if (errorMessage) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  }
+  @if (!errorMessage && sessions.length === 0) {
+    <div class="alert alert-info">You have not deposited any parcels yet.</div>
+  }
+
+  @if (sessions.length > 0) {
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Session</th>
+            <th>Booking</th>
+            <th>Station / locker</th>
+            <th>Deposited</th>
+            <th>Collected</th>
+            <th>Overstay</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (s of sessions; track s.session_id) {
+            <tr>
+              <td>{{ s.session_id }}</td>
+              <td>{{ s.reservation_id }}</td>
+              <td>{{ s.station_id }} / {{ s.locker_id }}</td>
+              <td>{{ s.deposit_time | date:'d MMM y, HH:mm' }}</td>
+              <td>
+                @if (s.collect_time) {
+                  {{ s.collect_time | date:'d MMM y, HH:mm' }}
+                } @else {
+                  <span class="badge bg-warning text-dark">In locker</span>
+                }
+              </td>
+              <td>{{ pounds(s.overstay_charge_pence) }}</td>
+              <td>
+                @if (s.final_cost_pence !== null) {
+                  {{ pounds(s.final_cost_pence) }}
+                } @else {
+                  &ndash;
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (totalPages > 1) {
+    <div class="row align-items-center">
+      <div class="col-4">
+        <button class="btn btn-primary" (click)="previousPage()" [disabled]="page === 1">Previous</button>
+      </div>
+      <div class="col-4 text-center">Page {{ page }} of {{ totalPages }}</div>
+      <div class="col-4 text-end">
+        <button class="btn btn-primary" (click)="nextPage()" [disabled]="page === totalPages">Next</button>
+      </div>
+    </div>
+  }
+</div>
