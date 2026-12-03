@@ -1,6 +1,19 @@
 <div class="container mt-4 mb-5">
   <h1 class="mb-4">My bookings</h1>
 
+  <!-- Pickup code: shown ONCE after a deposit -->
+  @if (pickupCode) {
+    <div class="alert alert-warning" role="alert">
+      <p class="mb-1">
+        Parcel deposited for booking <strong>{{ pickupBookingId }}</strong>.
+        Your pickup code (shown only once, please write it down):
+      </p>
+      <p class="display-6 fw-bold font-monospace mb-1">{{ pickupCode }}</p>
+      <p class="small mb-2">Valid until {{ codeExpiresAt | date:'EEE d MMM y, HH:mm' }}</p>
+      <button class="btn btn-sm btn-outline-dark" (click)="hideCode()">I have saved my code</button>
+    </div>
+  }
+
   <div class="row g-2 align-items-end mb-3">
     <div class="col-sm-4 col-md-3">
       <label for="status" class="form-label">Status</label>
@@ -44,12 +57,19 @@
         </p>
         <p class="mb-0">Total: <strong>{{ pounds(r.price_breakdown.final_amount_pence) }}</strong></p>
 
-        @if (canChange(r)) {
-          <div class="d-flex gap-2 mt-3">
+        <!-- Action buttons: only the ones the API would allow -->
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          @if (canChange(r)) {
             <button class="btn btn-sm btn-outline-primary" (click)="startReschedule(r)">Reschedule</button>
             <button class="btn btn-sm btn-outline-danger" (click)="cancel(r)">Cancel</button>
-          </div>
-        }
+          }
+          @if (canDeposit(r)) {
+            <button class="btn btn-sm btn-success" (click)="deposit(r)">Deposit parcel</button>
+          }
+          @if (r.status === 'active') {
+            <button class="btn btn-sm btn-warning" (click)="startCollect(r)">Collect parcel</button>
+          }
+        </div>
 
         <!-- Reschedule form for this booking -->
         @if (editingId === r.reservation_id) {
@@ -83,6 +103,22 @@
               <button class="btn btn-sm btn-primary" (click)="saveReschedule(r)">Save new time</button>
               <button class="btn btn-sm btn-outline-secondary" (click)="closeReschedule()">Close</button>
             </div>
+          </div>
+        }
+
+        <!-- Collect form for this booking -->
+        @if (collectingId === r.reservation_id) {
+          <div class="border rounded p-3 mt-3 bg-light">
+            <label for="code" class="form-label">Enter your 6-digit pickup code</label>
+            <div class="d-flex gap-2">
+              <input id="code" type="text" inputmode="numeric" maxlength="6"
+                     class="form-control font-monospace" style="max-width: 10rem"
+                     [(ngModel)]="codeInput">
+              <button class="btn btn-warning" (click)="collect(r)">Collect</button>
+            </div>
+            @if (collectError) {
+              <div class="alert alert-danger mt-2 mb-0" role="alert">{{ collectError }}</div>
+            }
           </div>
         }
       </div>
