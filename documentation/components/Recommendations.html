@@ -1,0 +1,1773 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>Smart Parcel Locker - Documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">Smart Parcel Locker - Documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  Recommendations</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/components/recommendations/recommendations.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-recommendations</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./recommendations.css</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./recommendations.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./recommendations.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#date" >date</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#durationOptions" >durationOptions</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#errorMessage" >errorMessage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#hourOptions" >hourOptions</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#hours" >hours</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#lat" >lat</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#lng" >lng</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#locationNote" >locationNote</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#priorities" >priorities</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#priority" >priority</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#radius" >radius</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#results" >results</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#size" >size</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#startHour" >startHour</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#stationsCompared" >stationsCompared</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#weights" >weights</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#percent" >percent</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#pounds" >pounds</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#search" >search</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#toApiTime" >toApiTime</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#toDateInput" >toDateInput</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#useMyLocation" >useMyLocation</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(recommendationData: <a href="../injectables/RecommendationData.html" target="_self">RecommendationData</a>, zone: <a href="https://angular.dev/api/core/NgZone" target="_blank">NgZone</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/components/recommendations/recommendations.ts:40</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>recommendationData</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/RecommendationData.html" target="_self" >RecommendationData</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>zone</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/core/NgZone" target="_blank" >NgZone</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="45"
+                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:45</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="percent"></a>
+                    <span class="name">
+                        <span ><b>percent</b></span>
+                        <a href="#percent"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>percent(weight: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="104"
+                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:104</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>weight</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pounds"></a>
+                    <span class="name">
+                        <span ><b>pounds</b></span>
+                        <a href="#pounds"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>pounds(pence: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="118"
+                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:118</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>pence</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="search"></a>
+                    <span class="name">
+                        <span ><b>search</b></span>
+                        <a href="#search"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>search()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="75"
+                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:75</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toApiTime"></a>
+                    <span class="name">
+                        <span ><b>toApiTime</b></span>
+                        <a href="#toApiTime"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>toApiTime(date: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank">Date</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="108"
+                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:108</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>date</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" >Date</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toDateInput"></a>
+                    <span class="name">
+                        <span ><b>toDateInput</b></span>
+                        <a href="#toDateInput"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>toDateInput(date: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank">Date</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="112"
+                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:112</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>date</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" >Date</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="useMyLocation"></a>
+                    <span class="name">
+                        <span ><b>useMyLocation</b></span>
+                        <a href="#useMyLocation"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>useMyLocation()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="51"
+                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:51</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="date"></a>
+                    <span class="name">
+                        <span ><b>date</b></span>
+                        <a href="#date"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/components/recommendations/recommendations.ts:20</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="durationOptions"></a>
+                    <span class="name">
+                        <span ><b>durationOptions</b></span>
+                        <a href="#durationOptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[1, 2, 3, 4, 6, 8, 12, 24]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/components/recommendations/recommendations.ts:28</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorMessage"></a>
+                    <span class="name">
+                        <span ><b>errorMessage</b></span>
+                        <a href="#errorMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/components/recommendations/recommendations.ts:39</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="hourOptions"></a>
+                    <span class="name">
+                        <span ><b>hourOptions</b></span>
+                        <a href="#hourOptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>Array.from({ length: 24 }, (_, i) &#x3D;&gt; i)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/components/recommendations/recommendations.ts:27</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="hours"></a>
+                    <span class="name">
+                        <span ><b>hours</b></span>
+                        <a href="#hours"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>2</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/components/recommendations/recommendations.ts:22</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="lat"></a>
+                    <span class="name">
+                        <span ><b>lat</b></span>
+                        <a href="#lat"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>51.5074</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/components/recommendations/recommendations.ts:15</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="lng"></a>
+                    <span class="name">
+                        <span ><b>lng</b></span>
+                        <a href="#lng"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>-0.1278</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/components/recommendations/recommendations.ts:16</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/components/recommendations/recommendations.ts:40</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="locationNote"></a>
+                    <span class="name">
+                        <span ><b>locationNote</b></span>
+                        <a href="#locationNote"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Using central London. Click &quot;Use my location&quot; for results near you.&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/components/recommendations/recommendations.ts:17</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="priorities"></a>
+                    <span class="name">
+                        <span ><b>priorities</b></span>
+                        <a href="#priorities"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    { value: &#x27;balanced&#x27;, label: &#x27;Best overall&#x27; },
+    { value: &#x27;cheapest&#x27;, label: &#x27;Cheapest&#x27; },
+    { value: &#x27;closest&#x27;, label: &#x27;Closest&#x27; }
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/components/recommendations/recommendations.ts:29</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="priority"></a>
+                    <span class="name">
+                        <span ><b>priority</b></span>
+                        <a href="#priority"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;balanced&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/components/recommendations/recommendations.ts:24</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="radius"></a>
+                    <span class="name">
+                        <span ><b>radius</b></span>
+                        <a href="#radius"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>5</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/components/recommendations/recommendations.ts:25</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="results"></a>
+                    <span class="name">
+                        <span ><b>results</b></span>
+                        <a href="#results"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/recommendations/recommendations.ts:36</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="size"></a>
+                    <span class="name">
+                        <span ><b>size</b></span>
+                        <a href="#size"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/components/recommendations/recommendations.ts:23</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="startHour"></a>
+                    <span class="name">
+                        <span ><b>startHour</b></span>
+                        <a href="#startHour"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>10</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/components/recommendations/recommendations.ts:21</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="stationsCompared"></a>
+                    <span class="name">
+                        <span ><b>stationsCompared</b></span>
+                        <a href="#stationsCompared"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/components/recommendations/recommendations.ts:38</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="weights"></a>
+                    <span class="name">
+                        <span ><b>weights</b></span>
+                        <a href="#weights"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/components/recommendations/recommendations.ts:37</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, NgZone } from &#x27;@angular/core&#x27;;
+import { RouterModule } from &#x27;@angular/router&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { RecommendationData } from &#x27;../../services/recommendation-data&#x27;;
+
+@Component({
+  selector: &#x27;app-recommendations&#x27;,
+  imports: [RouterModule, FormsModule],
+  templateUrl: &#x27;./recommendations.html&#x27;,
+  styleUrl: &#x27;./recommendations.css&#x27;
+})
+export class Recommendations {
+
+  // Where the user is (central London until we know)
+  lat: number &#x3D; 51.5074;
+  lng: number &#x3D; -0.1278;
+  locationNote: string &#x3D; &#x27;Using central London. Click &quot;Use my location&quot; for results near you.&#x27;;
+
+  // Search form
+  date: string &#x3D; &#x27;&#x27;;
+  startHour: number &#x3D; 10;
+  hours: number &#x3D; 2;
+  size: string &#x3D; &#x27;&#x27;;
+  priority: string &#x3D; &#x27;balanced&#x27;;
+  radius: number &#x3D; 5;
+
+  hourOptions: number[] &#x3D; Array.from({ length: 24 }, (_, i) &#x3D;&gt; i);
+  durationOptions: number[] &#x3D; [1, 2, 3, 4, 6, 8, 12, 24];
+  priorities: any[] &#x3D; [
+    { value: &#x27;balanced&#x27;, label: &#x27;Best overall&#x27; },
+    { value: &#x27;cheapest&#x27;, label: &#x27;Cheapest&#x27; },
+    { value: &#x27;closest&#x27;, label: &#x27;Closest&#x27; }
+  ];
+
+  // Results
+  results: any[] &#x3D; [];
+  weights: any &#x3D; null;
+  stationsCompared: number &#x3D; 0;
+  errorMessage: string &#x3D; &#x27;&#x27;;
+  loading: boolean &#x3D; false;
+
+  constructor(private recommendationData: RecommendationData,
+              private zone: NgZone) { }
+
+  ngOnInit() {
+    // Default date: tomorrow
+    this.date &#x3D; this.toDateInput(new Date(Date.now() + 24 * 3600 * 1000));
+  }
+
+  // Ask the browser for the user&#x27;s location
+  useMyLocation() {
+    if (!navigator.geolocation) {
+      this.locationNote &#x3D; &#x27;Your browser cannot share your location. Using central London.&#x27;;
+      return;
+    }
+    this.locationNote &#x3D; &#x27;Finding your location...&#x27;;
+    navigator.geolocation.getCurrentPosition(
+      (position) &#x3D;&gt; {
+        this.zone.run(() &#x3D;&gt; {
+          this.lat &#x3D; position.coords.latitude;
+          this.lng &#x3D; position.coords.longitude;
+          this.locationNote &#x3D; &#x27;Using your current location.&#x27;;
+        });
+      },
+      () &#x3D;&gt; {
+        this.zone.run(() &#x3D;&gt; {
+          this.locationNote &#x3D; &#x27;Location blocked. Using central London instead.&#x27;;
+        });
+      },
+      { timeout: 10000 }
+    );
+  }
+
+  // GET /recommendations
+  search() {
+    const start &#x3D; new Date(this.date + &#x27;T00:00:00&#x27;);
+    start.setHours(this.startHour);
+    const end &#x3D; new Date(start.getTime() + this.hours * 3600 * 1000);
+
+    this.loading &#x3D; true;
+    this.errorMessage &#x3D; &#x27;&#x27;;
+
+    this.recommendationData.getRecommendations({
+      lat: this.lat, lng: this.lng,
+      start: this.toApiTime(start), end: this.toApiTime(end),
+      size: this.size, priority: this.priority, radius: this.radius
+    }).subscribe({
+      next: (response: any) &#x3D;&gt; {
+        this.loading &#x3D; false;
+        this.results &#x3D; response.recommendations;
+        this.weights &#x3D; response.weights;
+        this.stationsCompared &#x3D; response.stations_compared;
+      },
+      error: (err: any) &#x3D;&gt; {
+        this.loading &#x3D; false;
+        this.results &#x3D; [];
+        // e.g. 404 &quot;No free locker found nearby for this time...&quot;
+        this.errorMessage &#x3D; err.error?.error || &#x27;Could not get recommendations.&#x27;;
+      }
+    });
+  }
+
+  // 0.5 -&gt; &quot;50%&quot;
+  percent(weight: number): string {
+    return Math.round(weight * 100) + &#x27;%&#x27;;
+  }
+
+  toApiTime(date: Date): string {
+    return date.toISOString().replace(&#x27;.000Z&#x27;, &#x27;Z&#x27;);
+  }
+
+  toDateInput(date: Date): string {
+    const month &#x3D; String(date.getMonth() + 1).padStart(2, &#x27;0&#x27;);
+    const day &#x3D; String(date.getDate()).padStart(2, &#x27;0&#x27;);
+    return date.getFullYear() + &#x27;-&#x27; + month + &#x27;-&#x27; + day;
+  }
+
+  pounds(pence: number): string {
+    return &#x27;£&#x27; + (pence / 100).toFixed(2);
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;container mt-4 mb-5&quot;&gt;
+  &lt;h1 class&#x3D;&quot;mb-1&quot;&gt;Find the best locker near you&lt;/h1&gt;
+  &lt;p class&#x3D;&quot;text-muted&quot;&gt;We compare nearby stations by distance, price and free lockers.&lt;/p&gt;
+
+  &lt;!-- Search form --&gt;
+  &lt;div class&#x3D;&quot;card mb-4&quot;&gt;
+    &lt;div class&#x3D;&quot;card-body&quot;&gt;
+      &lt;div class&#x3D;&quot;d-flex flex-wrap align-items-center gap-2 mb-3&quot;&gt;
+        &lt;button class&#x3D;&quot;btn btn-outline-primary btn-sm&quot; (click)&#x3D;&quot;useMyLocation()&quot;&gt;Use my location&lt;/button&gt;
+        &lt;span class&#x3D;&quot;small text-muted&quot;&gt;{{ locationNote }}&lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;row g-3 align-items-end&quot;&gt;
+        &lt;div class&#x3D;&quot;col-md-3&quot;&gt;
+          &lt;label for&#x3D;&quot;date&quot; class&#x3D;&quot;form-label&quot;&gt;Date&lt;/label&gt;
+          &lt;input id&#x3D;&quot;date&quot; type&#x3D;&quot;date&quot; class&#x3D;&quot;form-control&quot; [(ngModel)]&#x3D;&quot;date&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;col-6 col-md-2&quot;&gt;
+          &lt;label for&#x3D;&quot;startHour&quot; class&#x3D;&quot;form-label&quot;&gt;Start&lt;/label&gt;
+          &lt;select id&#x3D;&quot;startHour&quot; class&#x3D;&quot;form-select&quot; [(ngModel)]&#x3D;&quot;startHour&quot;&gt;
+            @for (h of hourOptions; track h) {
+              &lt;option [ngValue]&#x3D;&quot;h&quot;&gt;{{ h &lt; 10 ? &#x27;0&#x27; + h : h }}:00&lt;/option&gt;
+            }
+          &lt;/select&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;col-6 col-md-2&quot;&gt;
+          &lt;label for&#x3D;&quot;hours&quot; class&#x3D;&quot;form-label&quot;&gt;Duration&lt;/label&gt;
+          &lt;select id&#x3D;&quot;hours&quot; class&#x3D;&quot;form-select&quot; [(ngModel)]&#x3D;&quot;hours&quot;&gt;
+            @for (d of durationOptions; track d) {
+              &lt;option [ngValue]&#x3D;&quot;d&quot;&gt;{{ d }} h&lt;/option&gt;
+            }
+          &lt;/select&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;col-6 col-md-2&quot;&gt;
+          &lt;label for&#x3D;&quot;size&quot; class&#x3D;&quot;form-label&quot;&gt;Size&lt;/label&gt;
+          &lt;select id&#x3D;&quot;size&quot; class&#x3D;&quot;form-select&quot; [(ngModel)]&#x3D;&quot;size&quot;&gt;
+            &lt;option value&#x3D;&quot;&quot;&gt;Any&lt;/option&gt;
+            &lt;option value&#x3D;&quot;small&quot;&gt;Small&lt;/option&gt;
+            &lt;option value&#x3D;&quot;medium&quot;&gt;Medium&lt;/option&gt;
+            &lt;option value&#x3D;&quot;large&quot;&gt;Large&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;col-6 col-md-3&quot;&gt;
+          &lt;label for&#x3D;&quot;radius&quot; class&#x3D;&quot;form-label&quot;&gt;Within&lt;/label&gt;
+          &lt;select id&#x3D;&quot;radius&quot; class&#x3D;&quot;form-select&quot; [(ngModel)]&#x3D;&quot;radius&quot;&gt;
+            &lt;option [ngValue]&#x3D;&quot;1&quot;&gt;1 km&lt;/option&gt;
+            &lt;option [ngValue]&#x3D;&quot;2&quot;&gt;2 km&lt;/option&gt;
+            &lt;option [ngValue]&#x3D;&quot;5&quot;&gt;5 km&lt;/option&gt;
+            &lt;option [ngValue]&#x3D;&quot;10&quot;&gt;10 km&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Priority: changes the weights the API uses --&gt;
+      &lt;div class&#x3D;&quot;mt-3&quot;&gt;
+        &lt;span class&#x3D;&quot;form-label d-block&quot;&gt;What matters most?&lt;/span&gt;
+        &lt;div class&#x3D;&quot;btn-group&quot; role&#x3D;&quot;group&quot; aria-label&#x3D;&quot;Priority&quot;&gt;
+          @for (p of priorities; track p.value) {
+            &lt;input type&#x3D;&quot;radio&quot; class&#x3D;&quot;btn-check&quot; name&#x3D;&quot;priority&quot; [id]&#x3D;&quot;&#x27;p-&#x27; + p.value&quot;
+                   [value]&#x3D;&quot;p.value&quot; [(ngModel)]&#x3D;&quot;priority&quot;&gt;
+            &lt;label class&#x3D;&quot;btn btn-outline-primary&quot; [for]&#x3D;&quot;&#x27;p-&#x27; + p.value&quot;&gt;{{ p.label }}&lt;/label&gt;
+          }
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;button class&#x3D;&quot;btn btn-primary mt-3&quot; (click)&#x3D;&quot;search()&quot; [disabled]&#x3D;&quot;loading || !date&quot;&gt;
+        {{ loading ? &#x27;Searching...&#x27; : &#x27;Find lockers&#x27; }}
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  @if (errorMessage) {
+    &lt;div class&#x3D;&quot;alert alert-warning&quot; role&#x3D;&quot;alert&quot;&gt;{{ errorMessage }}&lt;/div&gt;
+  }
+
+  &lt;!-- Results --&gt;
+  @if (results.length &gt; 0) {
+    &lt;p class&#x3D;&quot;text-muted&quot;&gt;
+      Compared {{ stationsCompared }} stations. Score &#x3D;
+      distance {{ percent(weights.distance) }} +
+      price {{ percent(weights.price) }} +
+      availability {{ percent(weights.availability) }}.
+    &lt;/p&gt;
+
+    @for (r of results; track r.station_id; let i &#x3D; $index) {
+      &lt;div class&#x3D;&quot;card mb-3&quot; [class.border-success]&#x3D;&quot;i &#x3D;&#x3D;&#x3D; 0&quot;&gt;
+        &lt;div class&#x3D;&quot;card-body&quot;&gt;
+          &lt;div class&#x3D;&quot;d-flex justify-content-between align-items-start gap-2&quot;&gt;
+            &lt;div&gt;
+              &lt;h2 class&#x3D;&quot;h5 mb-1&quot;&gt;
+                &lt;span class&#x3D;&quot;badge me-1&quot; [class.bg-success]&#x3D;&quot;i &#x3D;&#x3D;&#x3D; 0&quot; [class.bg-secondary]&#x3D;&quot;i !&#x3D;&#x3D; 0&quot;&gt;#{{ i + 1 }}&lt;/span&gt;
+                {{ r.name }}
+              &lt;/h2&gt;
+              &lt;p class&#x3D;&quot;mb-1 text-muted&quot;&gt;{{ r.address }}&lt;/p&gt;
+              &lt;p class&#x3D;&quot;mb-2&quot;&gt;
+                {{ r.distance_km }} km away &amp;middot;
+                {{ r.free_lockers }} free lockers &amp;middot;
+                {{ r.suggested_locker_size }} locker from &lt;strong&gt;{{ pounds(r.estimated_price_pence) }}&lt;/strong&gt;
+              &lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;text-end&quot;&gt;
+              &lt;div class&#x3D;&quot;fs-3 fw-bold&quot;&gt;{{ r.score }}&lt;/div&gt;
+              &lt;div class&#x3D;&quot;small text-muted&quot;&gt;score&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;!-- Score breakdown (each part out of 100) --&gt;
+          &lt;div class&#x3D;&quot;row g-2 small&quot;&gt;
+            &lt;div class&#x3D;&quot;col-md-4&quot;&gt;
+              Distance
+              &lt;div class&#x3D;&quot;progress&quot; role&#x3D;&quot;progressbar&quot; aria-label&#x3D;&quot;Distance score&quot;&gt;
+                &lt;div class&#x3D;&quot;progress-bar&quot; [style.width.%]&#x3D;&quot;r.score_breakdown.distance&quot;&gt;&lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;col-md-4&quot;&gt;
+              Price
+              &lt;div class&#x3D;&quot;progress&quot; role&#x3D;&quot;progressbar&quot; aria-label&#x3D;&quot;Price score&quot;&gt;
+                &lt;div class&#x3D;&quot;progress-bar bg-info&quot; [style.width.%]&#x3D;&quot;r.score_breakdown.price&quot;&gt;&lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;col-md-4&quot;&gt;
+              Availability
+              &lt;div class&#x3D;&quot;progress&quot; role&#x3D;&quot;progressbar&quot; aria-label&#x3D;&quot;Availability score&quot;&gt;
+                &lt;div class&#x3D;&quot;progress-bar bg-success&quot; [style.width.%]&#x3D;&quot;r.score_breakdown.availability&quot;&gt;&lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;a class&#x3D;&quot;btn btn-sm btn-primary mt-3&quot; [routerLink]&#x3D;&quot;[&#x27;/stations&#x27;, r.station_id]&quot;&gt;View &amp;amp; book&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    }
+  }
+&lt;/div&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./recommendations.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss"></code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="container mt-4 mb-5">  <h1 class="mb-1">Find the best locker near you</h1>  <p class="text-muted">We compare nearby stations by distance, price and free lockers.</p>  <!-- Search form -->  <div class="card mb-4">    <div class="card-body">      <div class="d-flex flex-wrap align-items-center gap-2 mb-3">        <button class="btn btn-outline-primary btn-sm" (click)="useMyLocation()">Use my location</button>        <span class="small text-muted">{{ locationNote }}</span>      </div>      <div class="row g-3 align-items-end">        <div class="col-md-3">          <label for="date" class="form-label">Date</label>          <input id="date" type="date" class="form-control" [(ngModel)]="date">        </div>        <div class="col-6 col-md-2">          <label for="startHour" class="form-label">Start</label>          <select id="startHour" class="form-select" [(ngModel)]="startHour">            @for (h of hourOptions; track h) {              <option [ngValue]="h">{{ h < 10 ? \'0\' + h : h }}:00</option>            }          </select>        </div>        <div class="col-6 col-md-2">          <label for="hours" class="form-label">Duration</label>          <select id="hours" class="form-select" [(ngModel)]="hours">            @for (d of durationOptions; track d) {              <option [ngValue]="d">{{ d }} h</option>            }          </select>        </div>        <div class="col-6 col-md-2">          <label for="size" class="form-label">Size</label>          <select id="size" class="form-select" [(ngModel)]="size">            <option value="">Any</option>            <option value="small">Small</option>            <option value="medium">Medium</option>            <option value="large">Large</option>          </select>        </div>        <div class="col-6 col-md-3">          <label for="radius" class="form-label">Within</label>          <select id="radius" class="form-select" [(ngModel)]="radius">            <option [ngValue]="1">1 km</option>            <option [ngValue]="2">2 km</option>            <option [ngValue]="5">5 km</option>            <option [ngValue]="10">10 km</option>          </select>        </div>      </div>      <!-- Priority: changes the weights the API uses -->      <div class="mt-3">        <span class="form-label d-block">What matters most?</span>        <div class="btn-group" role="group" aria-label="Priority">          @for (p of priorities; track p.value) {            <input type="radio" class="btn-check" name="priority" [id]="\'p-\' + p.value"                   [value]="p.value" [(ngModel)]="priority">            <label class="btn btn-outline-primary" [for]="\'p-\' + p.value">{{ p.label }}</label>          }        </div>      </div>      <button class="btn btn-primary mt-3" (click)="search()" [disabled]="loading || !date">        {{ loading ? \'Searching...\' : \'Find lockers\' }}      </button>    </div>  </div>  @if (errorMessage) {    <div class="alert alert-warning" role="alert">{{ errorMessage }}</div>  }  <!-- Results -->  @if (results.length > 0) {    <p class="text-muted">      Compared {{ stationsCompared }} stations. Score =      distance {{ percent(weights.distance) }} +      price {{ percent(weights.price) }} +      availability {{ percent(weights.availability) }}.    </p>    @for (r of results; track r.station_id; let i = $index) {      <div class="card mb-3" [class.border-success]="i === 0">        <div class="card-body">          <div class="d-flex justify-content-between align-items-start gap-2">            <div>              <h2 class="h5 mb-1">                <span class="badge me-1" [class.bg-success]="i === 0" [class.bg-secondary]="i !== 0">#{{ i + 1 }}</span>                {{ r.name }}              </h2>              <p class="mb-1 text-muted">{{ r.address }}</p>              <p class="mb-2">                {{ r.distance_km }} km away &middot;                {{ r.free_lockers }} free lockers &middot;                {{ r.suggested_locker_size }} locker from <strong>{{ pounds(r.estimated_price_pence) }}</strong>              </p>            </div>            <div class="text-end">              <div class="fs-3 fw-bold">{{ r.score }}</div>              <div class="small text-muted">score</div>            </div>          </div>          <!-- Score breakdown (each part out of 100) -->          <div class="row g-2 small">            <div class="col-md-4">              Distance              <div class="progress" role="progressbar" aria-label="Distance score">                <div class="progress-bar" [style.width.%]="r.score_breakdown.distance"></div>              </div>            </div>            <div class="col-md-4">              Price              <div class="progress" role="progressbar" aria-label="Price score">                <div class="progress-bar bg-info" [style.width.%]="r.score_breakdown.price"></div>              </div>            </div>            <div class="col-md-4">              Availability              <div class="progress" role="progressbar" aria-label="Availability score">                <div class="progress-bar bg-success" [style.width.%]="r.score_breakdown.availability"></div>              </div>            </div>          </div>          <a class="btn btn-sm btn-primary mt-3" [routerLink]="[\'/stations\', r.station_id]">View &amp; book</a>        </div>      </div>    }  }</div></div>'
+    var COMPONENTS = [{'name': 'AdminLockers', 'selector': 'app-admin-lockers'},{'name': 'AdminReports', 'selector': 'app-admin-reports'},{'name': 'AdminStations', 'selector': 'app-admin-stations'},{'name': 'App', 'selector': 'app-root'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Home', 'selector': 'app-home'},{'name': 'Login', 'selector': 'app-login'},{'name': 'MyBookings', 'selector': 'app-my-bookings'},{'name': 'Navigation', 'selector': 'app-navigation'},{'name': 'ParcelHistory', 'selector': 'app-parcel-history'},{'name': 'Recommendations', 'selector': 'app-recommendations'},{'name': 'Register', 'selector': 'app-register'},{'name': 'Station', 'selector': 'app-station'},{'name': 'Stations', 'selector': 'app-stations'},{'name': 'TestWebService', 'selector': 'app-test-web-service'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'Recommendations'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'Recommendations.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

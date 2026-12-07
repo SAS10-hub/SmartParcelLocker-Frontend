@@ -1,0 +1,692 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>Smart Parcel Locker - Documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">Smart Parcel Locker - Documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  Home</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/components/home/home.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-home</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./home.css</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./home.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./home.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+import { RouterModule } from &#x27;@angular/router&#x27;;
+
+@Component({
+  selector: &#x27;app-home&#x27;,
+  imports: [RouterModule],
+  templateUrl: &#x27;./home.html&#x27;,
+  styleUrl: &#x27;./home.css&#x27;
+})
+export class Home { }</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;!-- HERO: centred text, white and dark blue --&gt;
+&lt;section class&#x3D;&quot;hero text-center&quot;&gt;
+  &lt;div class&#x3D;&quot;container&quot;&gt;
+    &lt;p class&#x3D;&quot;tagline&quot;&gt;Smart lockers in London areas&lt;/p&gt;
+
+    &lt;h1 class&#x3D;&quot;hero-title&quot;&gt;Parcel lockers,&lt;br&gt;made simple.&lt;/h1&gt;
+
+    &lt;p class&#x3D;&quot;hero-text&quot;&gt;
+      Book a locker near you by the hour, drop your parcel off,
+      and collect it any time with a one-time code.
+    &lt;/p&gt;
+
+    &lt;div class&#x3D;&quot;d-flex flex-wrap justify-content-center gap-2&quot;&gt;
+      &lt;a [routerLink]&#x3D;&quot;[&#x27;/recommendations&#x27;]&quot; class&#x3D;&quot;btn btn-navy btn-pill&quot;&gt;Find a locker near me&lt;/a&gt;
+      &lt;a [routerLink]&#x3D;&quot;[&#x27;/stations&#x27;]&quot; class&#x3D;&quot;btn btn-outline-navy btn-pill&quot;&gt;Browse all stations&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- THREE TILES: each shows a small &quot;preview&quot; of the app, made with HTML only --&gt;
+&lt;section class&#x3D;&quot;pb-5&quot;&gt;
+  &lt;div class&#x3D;&quot;container&quot;&gt;
+    &lt;div class&#x3D;&quot;row g-3&quot;&gt;
+
+      &lt;!-- 1. Find --&gt;
+      &lt;div class&#x3D;&quot;col-md-4&quot;&gt;
+        &lt;div class&#x3D;&quot;tile&quot;&gt;
+          &lt;h2 class&#x3D;&quot;tile-title&quot;&gt;Find a locker&lt;/h2&gt;
+          &lt;p class&#x3D;&quot;tile-text&quot;&gt;Search by area, size or facilities, or let us recommend the best one.&lt;/p&gt;
+
+          &lt;div class&#x3D;&quot;mini-card&quot;&gt;
+            &lt;div class&#x3D;&quot;d-flex justify-content-between align-items-center mb-2&quot;&gt;
+              &lt;span class&#x3D;&quot;fw-semibold&quot;&gt;Camden Station&lt;/span&gt;
+              &lt;span class&#x3D;&quot;chip chip-navy&quot;&gt;Best match&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;mini-muted mb-2&quot;&gt;0.4 km away &amp;middot; 6 lockers free&lt;/div&gt;
+            &lt;div class&#x3D;&quot;bar&quot;&gt;&lt;div class&#x3D;&quot;bar-fill&quot; style&#x3D;&quot;width: 86%&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;mini-card faded&quot;&gt;
+            &lt;div class&#x3D;&quot;d-flex justify-content-between&quot;&gt;
+              &lt;span class&#x3D;&quot;fw-semibold&quot;&gt;King&#x27;s Cross&lt;/span&gt;
+              &lt;span class&#x3D;&quot;mini-muted&quot;&gt;1.2 km&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- 2. Book --&gt;
+      &lt;div class&#x3D;&quot;col-md-4&quot;&gt;
+        &lt;div class&#x3D;&quot;tile&quot;&gt;
+          &lt;h2 class&#x3D;&quot;tile-title&quot;&gt;Book a time&lt;/h2&gt;
+          &lt;p class&#x3D;&quot;tile-text&quot;&gt;See the price before you book. Reschedule or cancel before it starts.&lt;/p&gt;
+
+          &lt;div class&#x3D;&quot;mini-card&quot;&gt;
+            &lt;div class&#x3D;&quot;d-flex align-items-center gap-3&quot;&gt;
+              &lt;div class&#x3D;&quot;locker-id&quot;&gt;A12&lt;/div&gt;
+              &lt;div class&#x3D;&quot;flex-grow-1&quot;&gt;
+                &lt;div class&#x3D;&quot;fw-semibold&quot;&gt;Medium locker&lt;/div&gt;
+                &lt;div class&#x3D;&quot;mini-muted&quot;&gt;14:00 - 16:00&lt;/div&gt;
+              &lt;/div&gt;
+              &lt;span class&#x3D;&quot;chip chip-green&quot;&gt;Confirmed&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;mini-card&quot;&gt;
+            &lt;div class&#x3D;&quot;d-flex justify-content-between&quot;&gt;
+              &lt;span class&#x3D;&quot;mini-muted&quot;&gt;2 hours&lt;/span&gt;
+              &lt;span class&#x3D;&quot;fw-semibold&quot;&gt;&amp;pound;4.50&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- 3. Collect --&gt;
+      &lt;div class&#x3D;&quot;col-md-4&quot;&gt;
+        &lt;div class&#x3D;&quot;tile tile-dark&quot;&gt;
+          &lt;h2 class&#x3D;&quot;tile-title&quot;&gt;Drop off and collect&lt;/h2&gt;
+          &lt;p class&#x3D;&quot;tile-text&quot;&gt;Deposit your parcel and get a one-time pickup code to collect it.&lt;/p&gt;
+
+          &lt;div class&#x3D;&quot;code-card&quot;&gt;
+            &lt;div class&#x3D;&quot;mini-muted-light mb-1&quot;&gt;Your pickup code&lt;/div&gt;
+            &lt;div class&#x3D;&quot;code&quot;&gt;4 8 2 9 1 6&lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;d-flex align-items-center gap-2 mt-3 status&quot;&gt;
+            &lt;span class&#x3D;&quot;dot&quot;&gt;&lt;/span&gt; Parcel in locker
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./home.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">/* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+   Home page - white and dark blue
+   &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+:host {
+  --navy: #0b1f4b;                   /* main dark blue */
+  --navy-soft: #e8edf7;              /* very light blue-grey */
+  --grey-text: #5b6478;
+
+  display: flow-root;                /* no white gaps from margins */
+  min-height: calc(100vh - 70px);    /* white all the way down to the footer */
+  background: #ffffff;
+  color: var(--navy);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 5rem 0 3.5rem;
+}
+
+.tagline {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.hero-title {
+  font-size: 4.25rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;           /* tight, modern headline */
+  margin-bottom: 1.25rem;
+}
+
+.hero-text {
+  font-size: 1.15rem;
+  color: var(--grey-text);
+  max-width: 36rem;
+  margin: 0 auto 2rem;
+}
+
+/* round &quot;pill&quot; buttons in dark blue */
+.btn-pill {
+  border-radius: 2rem;
+  padding: 0.7rem 1.6rem;
+  font-weight: 600;
+}
+
+.btn-navy {
+  background: var(--navy);
+  color: #ffffff;
+  border: 2px solid var(--navy);
+}
+
+.btn-navy:hover {
+  background: #142d66;
+  color: #ffffff;
+}
+
+.btn-outline-navy {
+  background: transparent;
+  color: var(--navy);
+  border: 2px solid var(--navy);
+}
+
+.btn-outline-navy:hover {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+/* ---------- Tiles ---------- */
+.tile {
+  background: #f5f7fb;
+  border-radius: 1rem;
+  padding: 1.75rem;
+  height: 100%;
+}
+
+.tile-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+}
+
+.tile-text {
+  color: var(--grey-text);
+  margin-bottom: 1.5rem;
+}
+
+/* small white cards inside the tiles */
+.mini-card {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 0.25rem 0.75rem rgba(11, 31, 75, 0.06);
+  font-size: 0.95rem;
+}
+
+.mini-card.faded {
+  opacity: 0.55;
+}
+
+.mini-muted {
+  color: var(--grey-text);
+  font-size: 0.85rem;
+}
+
+/* little labels */
+.chip {
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 1rem;
+  padding: 0.15rem 0.6rem;
+}
+
+.chip-navy {
+  background: var(--navy-soft);
+  color: var(--navy);
+}
+
+.chip-green {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* score bar */
+.bar {
+  height: 0.4rem;
+  background: var(--navy-soft);
+  border-radius: 1rem;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--navy);
+  border-radius: 1rem;
+}
+
+/* locker number square */
+.locker-id {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.6rem;
+  background: var(--navy);
+  color: #ffffff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Dark blue tile (number 3) ---------- */
+.tile-dark {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.tile-dark .tile-text {
+  color: #b8c3dd;
+}
+
+.code-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.mini-muted-light {
+  color: #b8c3dd;
+  font-size: 0.85rem;
+}
+
+.code {
+  font-family: monospace;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.25rem;
+}
+
+.status {
+  color: #b8c3dd;
+  font-size: 0.9rem;
+}
+
+.dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #4ade80;               /* green &quot;live&quot; dot */
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 767px) {
+  .hero {
+    padding: 3rem 0 2.5rem;
+  }
+  .hero-title {
+    font-size: 2.6rem;
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><!-- HERO: centred text, white and dark blue --><section class="hero text-center">  <div class="container">    <p class="tagline">Smart lockers in London areas</p>    <h1 class="hero-title">Parcel lockers,<br>made simple.</h1>    <p class="hero-text">      Book a locker near you by the hour, drop your parcel off,      and collect it any time with a one-time code.    </p>    <div class="d-flex flex-wrap justify-content-center gap-2">      <a [routerLink]="[\'/recommendations\']" class="btn btn-navy btn-pill">Find a locker near me</a>      <a [routerLink]="[\'/stations\']" class="btn btn-outline-navy btn-pill">Browse all stations</a>    </div>  </div></section><!-- THREE TILES: each shows a small "preview" of the app, made with HTML only --><section class="pb-5">  <div class="container">    <div class="row g-3">      <!-- 1. Find -->      <div class="col-md-4">        <div class="tile">          <h2 class="tile-title">Find a locker</h2>          <p class="tile-text">Search by area, size or facilities, or let us recommend the best one.</p>          <div class="mini-card">            <div class="d-flex justify-content-between align-items-center mb-2">              <span class="fw-semibold">Camden Station</span>              <span class="chip chip-navy">Best match</span>            </div>            <div class="mini-muted mb-2">0.4 km away &middot; 6 lockers free</div>            <div class="bar"><div class="bar-fill" style="width: 86%"></div></div>          </div>          <div class="mini-card faded">            <div class="d-flex justify-content-between">              <span class="fw-semibold">King\'s Cross</span>              <span class="mini-muted">1.2 km</span>            </div>          </div>        </div>      </div>      <!-- 2. Book -->      <div class="col-md-4">        <div class="tile">          <h2 class="tile-title">Book a time</h2>          <p class="tile-text">See the price before you book. Reschedule or cancel before it starts.</p>          <div class="mini-card">            <div class="d-flex align-items-center gap-3">              <div class="locker-id">A12</div>              <div class="flex-grow-1">                <div class="fw-semibold">Medium locker</div>                <div class="mini-muted">14:00 - 16:00</div>              </div>              <span class="chip chip-green">Confirmed</span>            </div>          </div>          <div class="mini-card">            <div class="d-flex justify-content-between">              <span class="mini-muted">2 hours</span>              <span class="fw-semibold">&pound;4.50</span>            </div>          </div>        </div>      </div>      <!-- 3. Collect -->      <div class="col-md-4">        <div class="tile tile-dark">          <h2 class="tile-title">Drop off and collect</h2>          <p class="tile-text">Deposit your parcel and get a one-time pickup code to collect it.</p>          <div class="code-card">            <div class="mini-muted-light mb-1">Your pickup code</div>            <div class="code">4 8 2 9 1 6</div>          </div>          <div class="d-flex align-items-center gap-2 mt-3 status">            <span class="dot"></span> Parcel in locker          </div>        </div>      </div>    </div>  </div></section></div>'
+    var COMPONENTS = [{'name': 'AdminLockers', 'selector': 'app-admin-lockers'},{'name': 'AdminReports', 'selector': 'app-admin-reports'},{'name': 'AdminStations', 'selector': 'app-admin-stations'},{'name': 'App', 'selector': 'app-root'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Home', 'selector': 'app-home'},{'name': 'Login', 'selector': 'app-login'},{'name': 'MyBookings', 'selector': 'app-my-bookings'},{'name': 'Navigation', 'selector': 'app-navigation'},{'name': 'ParcelHistory', 'selector': 'app-parcel-history'},{'name': 'Recommendations', 'selector': 'app-recommendations'},{'name': 'Register', 'selector': 'app-register'},{'name': 'Station', 'selector': 'app-station'},{'name': 'Stations', 'selector': 'app-stations'},{'name': 'TestWebService', 'selector': 'app-test-web-service'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'Home'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'Home.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

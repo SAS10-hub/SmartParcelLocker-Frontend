@@ -1,5 +1,13 @@
 <div class="container mt-4 mb-5">
   <h1>Test Report</h1>
+  <!-- Summary -->
+  <div class="d-flex gap-2 mb-3">
+    <span class="badge bg-success fs-6">{{ passed }} passed</span>
+    <span class="badge fs-6" [class.bg-danger]="failed > 0" [class.bg-secondary]="failed == 0">
+      {{ failed }} failed
+    </span>
+    <span class="badge bg-light text-dark border fs-6">{{ test_output.length }} run</span>
+  </div>
 
   <ul class="list-group">
     @for (report of test_output; track report) {
@@ -8,6 +16,8 @@
           [class.text-danger]="report.endsWith('FAIL')">
         {{ report }}
       </li>
+    } @empty {
+      <li class="list-group-item text-muted">Running tests...</li>
     }
   </ul>
 </div>
