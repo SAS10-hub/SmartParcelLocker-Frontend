@@ -1,0 +1,13 @@
+<div class="container mt-4 mb-5">
+  <h1>Test Report</h1>
+
+  <ul class="list-group">
+    @for (report of test_output; track report) {
+      <li class="list-group-item"
+          [class.text-success]="report.endsWith('PASS')"
+          [class.text-danger]="report.endsWith('FAIL')">
+        {{ report }}
+      </li>
+    }
+  </ul>
+</div>

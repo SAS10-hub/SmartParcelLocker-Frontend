@@ -1,65 +1,96 @@
-<div class="container mt-4 mb-5">
-  <div class="row justify-content-center">
-    <div class="col-md-6 col-lg-5">
-      <div class="card">
-        <div class="card-body p-4">
-          <h1 class="h3 mb-4">Create an account</h1>
+<div class="auth-page">
+  <div class="auth-card">
 
-          @if (errorMessage) {
-            <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
-          }
-
-          <!-- Reactive form: connected to registerForm in register.ts -->
-          <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
-
-            <div class="mb-3">
-              <label for="name" class="form-label">Full name</label>
-              <input id="name" type="text" class="form-control" formControlName="name"
-                     [ngClass]="{ 'is-invalid': isInvalid('name') }">
-              @if (isInvalid('name')) {
-                <div class="invalid-feedback">Please enter your name (max 100 characters).</div>
-              }
-            </div>
-
-            <div class="mb-3">
-              <label for="email" class="form-label">Email</label>
-              <input id="email" type="email" class="form-control" formControlName="email"
-                     [ngClass]="{ 'is-invalid': isInvalid('email') }">
-              @if (isInvalid('email')) {
-                <div class="invalid-feedback">Please enter a valid email address.</div>
-              }
-            </div>
-
-            <div class="mb-3">
-              <label for="password" class="form-label">Password</label>
-              <input id="password" type="password" class="form-control" formControlName="password"
-                     [ngClass]="{ 'is-invalid': isInvalid('password') }">
-              @if (isInvalid('password')) {
-                <div class="invalid-feedback">Password must be at least 8 characters.</div>
-              }
-            </div>
-
-            <div class="mb-4">
-              <label for="confirmPassword" class="form-label">Confirm password</label>
-              <input id="confirmPassword" type="password" class="form-control"
-                     formControlName="confirmPassword"
-                     [ngClass]="{ 'is-invalid': isInvalid('confirmPassword') || passwordsDiffer() }">
-              @if (passwordsDiffer()) {
-                <div class="invalid-feedback">The two passwords do not match.</div>
-              }
-            </div>
-
-            <button type="submit" class="btn btn-primary w-100"
-                    [disabled]="registerForm.invalid || passwordsDiffer() || loading">
-              {{ loading ? 'Creating account...' : 'Register' }}
-            </button>
-          </form>
-
-          <p class="mt-3 mb-0 text-center">
-            Already have an account? <a [routerLink]="['/login']">Log in</a>
-          </p>
-        </div>
+    <!-- Left: dark blue panel (hidden on phones) -->
+    <div class="auth-side d-none d-md-flex">
+      <div class="d-flex align-items-center gap-2 fw-bold">
+        <svg class="logo" viewBox="0 0 28 28" aria-hidden="true">
+          <rect width="28" height="28" rx="7" />
+          <rect class="door" x="6" y="6" width="7" height="7" rx="1.5" />
+          <rect class="door" x="15" y="6" width="7" height="7" rx="1.5" />
+          <rect class="door" x="6" y="15" width="16" height="7" rx="1.5" />
+        </svg>
+        Smart Parcel Locker
       </div>
+
+      <div>
+        <h2 class="side-title">Create your account.</h2>
+        <p class="side-text">It's free. Book a locker near you in less than a minute.</p>
+        <ul class="side-points">
+          <li>No subscription, pay by the hour</li>
+          <li>Small, medium and large lockers</li>
+          <li>One-time pickup code for every parcel</li>
+        </ul>
+      </div>
+
+      <p class="side-small mb-0">London &middot; open 24/7</p>
     </div>
+
+    <!-- Right: the form -->
+    <div class="auth-form">
+      <h1 class="form-title">Create an account</h1>
+      <p class="form-subtitle">Fill in your details to get started.</p>
+
+      @if (errorMessage) {
+        <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+      }
+
+      <!-- Reactive form: connected to registerForm in register.ts -->
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+        <div class="mb-3">
+          <label for="name" class="form-label">Full name</label>
+          <input id="name" type="text" class="form-control" formControlName="name"
+                 placeholder="Your name"
+                 [ngClass]="{ 'is-invalid': isInvalid('name') }">
+          @if (isInvalid('name')) {
+            <div class="invalid-feedback">Please enter your name (max 100 characters).</div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input id="email" type="email" class="form-control" formControlName="email"
+                 placeholder="you@example.com"
+                 [ngClass]="{ 'is-invalid': isInvalid('email') }">
+          @if (isInvalid('email')) {
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          }
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6">
+            <label for="password" class="form-label">Password</label>
+            <input id="password" type="password" class="form-control" formControlName="password"
+                   placeholder="At least 8 characters"
+                   [ngClass]="{ 'is-invalid': isInvalid('password') }">
+            @if (isInvalid('password')) {
+              <div class="invalid-feedback">Password must be at least 8 characters.</div>
+            }
+          </div>
+
+          <div class="col-sm-6">
+            <label for="confirmPassword" class="form-label">Confirm password</label>
+            <input id="confirmPassword" type="password" class="form-control"
+                   formControlName="confirmPassword"
+                   placeholder="Type it again"
+                   [ngClass]="{ 'is-invalid': isInvalid('confirmPassword') || passwordsDiffer() }">
+            @if (passwordsDiffer()) {
+              <div class="invalid-feedback">The two passwords do not match.</div>
+            }
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-navy w-100"
+                [disabled]="registerForm.invalid || passwordsDiffer() || loading">
+          {{ loading ? 'Creating account...' : 'Create account' }}
+        </button>
+      </form>
+
+      <p class="mt-4 mb-0 text-center small-text">
+        Already have an account? <a class="link-navy" [routerLink]="['/login']">Log in</a>
+      </p>
+    </div>
+
   </div>
 </div>

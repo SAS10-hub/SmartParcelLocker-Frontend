@@ -12,6 +12,7 @@ import { AdminReports } from './components/admin-reports/admin-reports';
 import { adminGuard } from './guards/admin-guard';
 import { AdminLockers } from './components/admin-lockers/admin-lockers';
 import { Recommendations } from './components/recommendations/recommendations';
+import { TestWebService } from './components/test-web-service/test-web-service';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -25,4 +26,5 @@ export const routes: Routes = [
   { path: 'admin/reports', component: AdminReports, canActivate: [adminGuard] },
   { path: 'admin/stations/:id', component: AdminLockers, canActivate: [adminGuard] },
   { path: 'recommendations', component: Recommendations }, 
+    { path: 'test', component: TestWebService }
 ];

@@ -1,0 +1,153 @@
+/* ===== Register page: split card, white and dark blue ===== */
+.auth-page {
+  --navy: #0b1f4b;
+  --grey-text: #5b6478;
+
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+}
+
+.auth-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 56rem;
+  background: #ffffff;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 1rem 2.5rem rgba(11, 31, 75, 0.1);
+}
+
+/* ---------- Left dark blue panel ---------- */
+.auth-side {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 2.5rem;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.logo {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: #ffffff;
+}
+
+.logo .door {
+  fill: var(--navy);
+}
+
+.side-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+
+.side-text {
+  color: #b8c3dd;
+  margin-bottom: 1.5rem;
+}
+
+.side-points {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: #e2e8f5;
+}
+
+.side-points li {
+  margin-bottom: 0.6rem;
+}
+
+.side-points li::before {
+  content: "\2713";                  /* tick */
+  color: #4ade80;
+  font-weight: 700;
+  margin-right: 0.6rem;
+}
+
+.side-small {
+  color: #8fa0c4;
+  font-size: 0.85rem;
+}
+
+/* ---------- Right: form ---------- */
+.auth-form {
+  padding: 2.75rem;
+}
+
+.form-title {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.form-subtitle {
+  color: var(--grey-text);
+  margin-bottom: 1.75rem;
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--navy);
+  font-size: 0.9rem;
+}
+
+.form-control {
+  padding: 0.7rem 1rem;
+  border-radius: 0.75rem;
+  border-color: #d6dce8;
+}
+
+/* keep Bootstrap's red border on fields with an error */
+.form-control.is-invalid {
+  border-color: #dc3545;
+}
+
+/* Dark blue pill button */
+.btn-navy {
+  background: var(--navy);
+  color: #ffffff;
+  border: 2px solid var(--navy);
+  border-radius: 2rem;
+  padding: 0.7rem;
+  font-weight: 600;
+}
+
+.btn-navy:hover {
+  background: #142d66;
+  border-color: #142d66;
+  color: #ffffff;
+}
+
+.btn-navy:disabled {
+  background: var(--navy);
+  color: #ffffff;
+  opacity: 0.5;
+}
+
+.small-text {
+  color: var(--grey-text);
+}
+
+.link-navy {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* ---------- Phones: one column ---------- */
+@media (max-width: 767px) {
+  .auth-card {
+    grid-template-columns: 1fr;
+  }
+  .auth-form {
+    padding: 2rem 1.5rem;
+  }
+}
