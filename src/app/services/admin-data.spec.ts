@@ -1,12 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
 import { AdminData } from './admin-data';
+import { testProviders } from '../testing/test-providers';
 
 describe('AdminData', () => {
   let service: AdminData;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({ providers: testProviders });
     service = TestBed.inject(AdminData);
   });
 

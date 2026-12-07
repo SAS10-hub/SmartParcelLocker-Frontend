@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { AdminLockers } from './admin-lockers';
+import { testProviders } from '../../testing/test-providers';
 
 describe('AdminLockers', () => {
   let component: AdminLockers;
@@ -8,7 +9,8 @@ describe('AdminLockers', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AdminLockers]
+      imports: [AdminLockers],
+      providers: testProviders
     })
     .compileComponents();
 

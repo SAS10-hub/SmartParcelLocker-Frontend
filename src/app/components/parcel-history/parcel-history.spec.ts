@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ParcelHistory } from './parcel-history';
+import { testProviders } from '../../testing/test-providers';
 
 describe('ParcelHistory', () => {
   let component: ParcelHistory;
@@ -8,7 +9,8 @@ describe('ParcelHistory', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ParcelHistory]
+      imports: [ParcelHistory],
+      providers: testProviders
     })
     .compileComponents();
 

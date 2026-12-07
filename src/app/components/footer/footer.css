@@ -1,5 +1,31 @@
+/* Dark blue footer (same blue as the Home page) */
+.site-footer {
+  background: #0b1f4b;
+  color: #ffffff;
+}
+
+/* White logo with dark blue doors (opposite of the navbar) */
+.logo {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: #ffffff;
+}
+
+.logo .door {
+  fill: #0b1f4b;
+}
+
+.footer-muted {
+  color: #b8c3dd;
+}
+
+.footer-heading {
+  color: #8fa0c4;
+  letter-spacing: 0.06em;
+}
+
 .footer-link {
-  color: #dee2e6;
+  color: #e2e8f5;
   text-decoration: none;
   line-height: 2;
 }
@@ -8,4 +34,9 @@
 .footer-link:focus {
   color: #ffffff;
   text-decoration: underline;
+}
+
+.footer-line {
+  border-color: rgba(255, 255, 255, 0.15);
+  opacity: 1;
 }

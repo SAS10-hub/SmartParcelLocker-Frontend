@@ -1,0 +1,72 @@
+/* White navbar with dark blue text */
+.site-nav {
+  --navy: #0b1f4b;
+
+  background: #ffffff;
+  border-bottom: 1px solid #e6eaf2;
+
+  /* Bootstrap's own navbar colour settings */
+  --bs-navbar-color: #5b6478;            /* normal links: grey */
+  --bs-navbar-hover-color: #0b1f4b;      /* hover: dark blue */
+  --bs-navbar-active-color: #0b1f4b;     /* current page: dark blue */
+  --bs-navbar-brand-color: #0b1f4b;
+  --bs-navbar-brand-hover-color: #0b1f4b;
+}
+
+/* Logo + name */
+.brand {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.logo {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: var(--navy);
+}
+
+.logo .door {
+  fill: #ffffff;
+}
+
+.hello {
+  color: #5b6478;
+}
+
+/* Dark blue pill buttons (same style as the Home page) */
+.btn-navy,
+.btn-outline-navy {
+  border-radius: 2rem;
+  padding: 0.4rem 1.1rem;
+  font-weight: 600;
+  border: 2px solid var(--navy);
+}
+
+.btn-navy {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.btn-navy:hover {
+  background: #142d66;
+  border-color: #142d66;
+  color: #ffffff;
+}
+
+.btn-outline-navy {
+  background: transparent;
+  color: var(--navy);
+}
+
+.btn-outline-navy:hover {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.site-nav .nav-link.active {
+  color: #0b1f4b !important;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.4rem;
+  text-decoration-thickness: 2px;
+}

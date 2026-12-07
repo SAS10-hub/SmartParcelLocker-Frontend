@@ -77,3 +77,26 @@ select:focus-visible {
   outline: 3px solid #ffbf47;
   outline-offset: 2px;
 }
+
+.btn.btn-primary {
+  background-color: #0b1f4b !important;
+  border-color: #0b1f4b !important;
+  color: #ffffff !important;
+}
+.btn.btn-primary:hover,
+.btn.btn-primary:focus {
+  background-color: #142d66 !important;
+  border-color: #142d66 !important;
+}
+
+/* Outline buttons: Use my location, Cheapest, Closest, ... */
+.btn.btn-outline-primary {
+  color: #0b1f4b !important;
+  border-color: #0b1f4b !important;
+  background-color: transparent !important;
+}
+.btn.btn-outline-primary:hover,
+.btn-check:checked + .btn.btn-outline-primary {
+  background-color: #0b1f4b !important;
+  color: #ffffff !important;
+}

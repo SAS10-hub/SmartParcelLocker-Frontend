@@ -1,17 +1,25 @@
-<footer class="bg-dark text-light pt-5 pb-3 mt-5">
+<footer class="site-footer pt-5 pb-3 mt-5">
   <div class="container">
     <div class="row g-4">
 
       <div class="col-md-5">
-        <h2 class="h5 fw-bold">Smart Parcel Locker</h2>
-        <p class="text-secondary mb-0">
+        <h2 class="h5 fw-bold d-flex align-items-center gap-2">
+          <svg class="logo" viewBox="0 0 28 28" aria-hidden="true">
+            <rect width="28" height="28" rx="7" />
+            <rect class="door" x="6" y="6" width="7" height="7" rx="1.5" />
+            <rect class="door" x="15" y="6" width="7" height="7" rx="1.5" />
+            <rect class="door" x="6" y="15" width="16" height="7" rx="1.5" />
+          </svg>
+          Smart Parcel Locker
+        </h2>
+        <p class="footer-muted mb-0">
           Find a parcel locker near you in London, book it for the time you need,
           and collect your parcel with a one-time code.
         </p>
       </div>
 
       <div class="col-6 col-md-3">
-        <h3 class="h6 text-uppercase text-secondary">Explore</h3>
+        <h3 class="h6 text-uppercase footer-heading">Explore</h3>
         <ul class="list-unstyled mb-0">
           <li><a class="footer-link" [routerLink]="['/']">Home</a></li>
           <li><a class="footer-link" [routerLink]="['/stations']">Find a locker</a></li>
@@ -20,7 +28,7 @@
       </div>
 
       <div class="col-6 col-md-4">
-        <h3 class="h6 text-uppercase text-secondary">Account</h3>
+        <h3 class="h6 text-uppercase footer-heading">Account</h3>
         <ul class="list-unstyled mb-0">
           <li><a class="footer-link" [routerLink]="['/login']">Log in</a></li>
           <li><a class="footer-link" [routerLink]="['/register']">Create an account</a></li>
@@ -29,9 +37,9 @@
 
     </div>
 
-    <hr class="border-secondary my-4">
+    <hr class="footer-line my-4">
 
-    <p class="small text-secondary mb-0">
+    <p class="small footer-muted mb-0">
       &copy; {{ year }} Smart Parcel Locker &middot; COM661 Full Stack Development coursework
     </p>
   </div>

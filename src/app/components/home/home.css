@@ -1,234 +1,202 @@
-/* ---------- Hero ---------- */
-.hero {
-  background: linear-gradient(180deg, #eef3ff 0%, #f4f6fb 100%);
-  padding: 4rem 0 6rem;              /* extra space at the bottom for the numbers strip */
+/* =========================================================
+   Home page - white and dark blue
+   ========================================================= */
+:host {
+  --navy: #0b1f4b;                   /* main dark blue */
+  --navy-soft: #e8edf7;              /* very light blue-grey */
+  --grey-text: #5b6478;
+
+  display: flow-root;                /* no white gaps from margins */
+  min-height: calc(100vh - 70px);    /* white all the way down to the footer */
+  background: #ffffff;
+  color: var(--navy);
 }
 
-.hero-badge {
-  display: inline-block;
-  background: #ffffff;
-  color: #0d6efd;
-  border: 1px solid #cfe0ff;
-  border-radius: 2rem;
-  padding: 0.3rem 0.9rem;
-  font-size: 0.85rem;
+/* ---------- Hero ---------- */
+.hero {
+  padding: 5rem 0 3.5rem;
+}
+
+.tagline {
+  font-size: 0.9rem;
   font-weight: 600;
   margin-bottom: 1.25rem;
 }
 
 .hero-title {
-  font-size: 3rem;
-  font-weight: 800;
-  line-height: 1.15;
-  color: #14213d;
-  margin-bottom: 1rem;
+  font-size: 4.25rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;           /* tight, modern headline */
+  margin-bottom: 1.25rem;
 }
 
 .hero-text {
   font-size: 1.15rem;
-  color: #5a6478;
-  max-width: 33rem;
-  margin-bottom: 1.75rem;
+  color: var(--grey-text);
+  max-width: 36rem;
+  margin: 0 auto 2rem;
 }
 
-.hero-trust {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  color: #5a6478;
-  font-size: 0.95rem;
-}
-
-/* photo with rounded corners */
-.hero-photo {
-  position: relative;
-  max-width: 30rem;
-  margin-left: auto;
-}
-
-.hero-photo img {
-  width: 100%;
-  height: 26rem;
-  object-fit: cover;                 /* fills the box without stretching */
-  border-radius: 1.25rem;
-  box-shadow: 0 1.5rem 3rem rgba(20, 33, 61, 0.15);
-  background: #dbe5ff;               /* shows if the photo is missing */
-}
-
-/* small white cards on top of the photo */
-.float-card {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  background: #ffffff;
-  border-radius: 0.75rem;
-  padding: 0.75rem 1rem;
-  box-shadow: 0 0.75rem 2rem rgba(20, 33, 61, 0.15);
-}
-
-.float-top {
-  top: 1.5rem;
-  left: -2rem;
-}
-
-.float-bottom {
-  bottom: 1.5rem;
-  right: -1.5rem;
-}
-
-.float-icon {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-}
-
-.code {
-  letter-spacing: 0.15rem;
-  font-family: monospace;
-  font-size: 1.05rem;
-}
-
-/* ---------- Numbers strip (overlaps the bottom of the hero) ---------- */
-.stats-wrap {
-  margin-top: -3rem;
-}
-
-.stats {
-  background: #ffffff;
-  border-radius: 1rem;
-  box-shadow: 0 0.75rem 2rem rgba(20, 33, 61, 0.08);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 1.5rem 0;
-}
-
-.stat {
-  text-align: center;
-  padding: 0 1rem;
-}
-
-.stat + .stat {
-  border-left: 1px solid #e6eaf2;    /* thin line between the numbers */
-}
-
-.stat-number {
-  font-size: 1.75rem;
-  font-weight: 800;
-  color: #0d6efd;
-}
-
-.stat-label {
-  color: #5a6478;
-  font-size: 0.9rem;
-}
-
-/* ---------- Section headings ---------- */
-.eyebrow {
-  color: #0d6efd;
+/* round "pill" buttons in dark blue */
+.btn-pill {
+  border-radius: 2rem;
+  padding: 0.7rem 1.6rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08rem;
-  font-size: 0.85rem;
-  margin-bottom: 0.25rem;
 }
 
-.section-title {
-  font-weight: 700;
-  color: #14213d;
+.btn-navy {
+  background: var(--navy);
+  color: #ffffff;
+  border: 2px solid var(--navy);
 }
 
-/* ---------- How it works ---------- */
-.step-card {
-  background: #ffffff;
+.btn-navy:hover {
+  background: #142d66;
+  color: #ffffff;
+}
+
+.btn-outline-navy {
+  background: transparent;
+  color: var(--navy);
+  border: 2px solid var(--navy);
+}
+
+.btn-outline-navy:hover {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+/* ---------- Tiles ---------- */
+.tile {
+  background: #f5f7fb;
   border-radius: 1rem;
   padding: 1.75rem;
   height: 100%;
-  box-shadow: 0 0.25rem 1rem rgba(20, 33, 61, 0.06);
-  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.step-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 0.75rem 2rem rgba(20, 33, 61, 0.1);
+.tile-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
 }
 
-.step-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 1.25rem;
+.tile-text {
+  color: var(--grey-text);
+  margin-bottom: 1.5rem;
 }
 
-.icon-box {
-  width: 3rem;
-  height: 3rem;
+/* small white cards inside the tiles */
+.mini-card {
+  background: #ffffff;
   border-radius: 0.75rem;
-  background: #e7efff;
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 0.25rem 0.75rem rgba(11, 31, 75, 0.06);
+  font-size: 0.95rem;
+}
+
+.mini-card.faded {
+  opacity: 0.55;
+}
+
+.mini-muted {
+  color: var(--grey-text);
+  font-size: 0.85rem;
+}
+
+/* little labels */
+.chip {
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 1rem;
+  padding: 0.15rem 0.6rem;
+}
+
+.chip-navy {
+  background: var(--navy-soft);
+  color: var(--navy);
+}
+
+.chip-green {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* score bar */
+.bar {
+  height: 0.4rem;
+  background: var(--navy-soft);
+  border-radius: 1rem;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--navy);
+  border-radius: 1rem;
+}
+
+/* locker number square */
+.locker-id {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.6rem;
+  background: var(--navy);
+  color: #ffffff;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* simple line icons drawn with SVG */
-.icon-box svg {
-  width: 1.5rem;
-  height: 1.5rem;
-  fill: none;
-  stroke: #0d6efd;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.step-no {
-  font-size: 2rem;
-  font-weight: 800;
-  color: #e6eaf2;
-}
-
-/* ---------- Call to action ---------- */
-.cta {
-  background: linear-gradient(135deg, #0d6efd, #4f46e5);
+/* ---------- Dark blue tile (number 3) ---------- */
+.tile-dark {
+  background: var(--navy);
   color: #ffffff;
-  border-radius: 1.25rem;
-  padding: 2.25rem 2.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  align-items: center;
-  justify-content: space-between;
 }
 
-/* ---------- Smaller screens ---------- */
-@media (max-width: 991px) {
-  .hero-photo {
-    margin: 0 auto;
-  }
-  .float-top {
-    left: 0.75rem;
-  }
-  .float-bottom {
-    right: 0.75rem;
-  }
+.tile-dark .tile-text {
+  color: #b8c3dd;
 }
 
+.code-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.mini-muted-light {
+  color: #b8c3dd;
+  font-size: 0.85rem;
+}
+
+.code {
+  font-family: monospace;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.25rem;
+}
+
+.status {
+  color: #b8c3dd;
+  font-size: 0.9rem;
+}
+
+.dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #4ade80;               /* green "live" dot */
+}
+
+/* ---------- Small screens ---------- */
 @media (max-width: 767px) {
+  .hero {
+    padding: 3rem 0 2.5rem;
+  }
   .hero-title {
-    font-size: 2.2rem;
-  }
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 1.25rem;
-  }
-  .stat:nth-child(3) {
-    border-left: none;
-  }
-  .cta {
-    padding: 1.5rem;
+    font-size: 2.6rem;
   }
 }

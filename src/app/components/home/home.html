@@ -1,40 +1,94 @@
-<div class="container mt-4 mb-5">
-  <!-- Hero -->
-  <div class="p-5 mb-4 rounded-4 text-white hero">
-    <h1 class="display-5 fw-bold">Smart Parcel Locker</h1>
-    <p class="lead mb-4">
-      Book a parcel locker near you in London, drop your parcel off,
+<!-- HERO: centred text, white and dark blue -->
+<section class="hero text-center">
+  <div class="container">
+    <p class="tagline">Smart lockers in London areas</p>
+
+    <h1 class="hero-title">Parcel lockers,<br>made simple.</h1>
+
+    <p class="hero-text">
+      Book a locker near you by the hour, drop your parcel off,
       and collect it any time with a one-time code.
     </p>
-    <div class="d-flex flex-wrap gap-2">
-      <a class="btn btn-light btn-lg" [routerLink]="['/recommendations']">Find the best locker near me</a>
-      <a class="btn btn-outline-light btn-lg" [routerLink]="['/stations']">Browse all stations</a>
-    </div>
-  </div>
 
-  <!-- How it works -->
-  <h2 class="h4 mb-3">How it works</h2>
-  <div class="row g-3">
-    <div class="col-md-4">
-      <div class="card h-100"><div class="card-body">
-        <div class="step">1</div>
-        <h3 class="h5">Find a locker</h3>
-        <p class="text-muted mb-0">Search by area, size or facilities, or let us recommend the best one near you.</p>
-      </div></div>
-    </div>
-    <div class="col-md-4">
-      <div class="card h-100"><div class="card-body">
-        <div class="step">2</div>
-        <h3 class="h5">Book a time</h3>
-        <p class="text-muted mb-0">See the price before you book. Reschedule or cancel any time before it starts.</p>
-      </div></div>
-    </div>
-    <div class="col-md-4">
-      <div class="card h-100"><div class="card-body">
-        <div class="step">3</div>
-        <h3 class="h5">Drop off and collect</h3>
-        <p class="text-muted mb-0">Deposit your parcel and get a one-time pickup code. Collect it with the code.</p>
-      </div></div>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      <a [routerLink]="['/recommendations']" class="btn btn-navy btn-pill">Find a locker near me</a>
+      <a [routerLink]="['/stations']" class="btn btn-outline-navy btn-pill">Browse all stations</a>
     </div>
   </div>
-</div>
+</section>
+
+<!-- THREE TILES: each shows a small "preview" of the app, made with HTML only -->
+<section class="pb-5">
+  <div class="container">
+    <div class="row g-3">
+
+      <!-- 1. Find -->
+      <div class="col-md-4">
+        <div class="tile">
+          <h2 class="tile-title">Find a locker</h2>
+          <p class="tile-text">Search by area, size or facilities, or let us recommend the best one.</p>
+
+          <div class="mini-card">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="fw-semibold">Camden Station</span>
+              <span class="chip chip-navy">Best match</span>
+            </div>
+            <div class="mini-muted mb-2">0.4 km away &middot; 6 lockers free</div>
+            <div class="bar"><div class="bar-fill" style="width: 86%"></div></div>
+          </div>
+
+          <div class="mini-card faded">
+            <div class="d-flex justify-content-between">
+              <span class="fw-semibold">King's Cross</span>
+              <span class="mini-muted">1.2 km</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Book -->
+      <div class="col-md-4">
+        <div class="tile">
+          <h2 class="tile-title">Book a time</h2>
+          <p class="tile-text">See the price before you book. Reschedule or cancel before it starts.</p>
+
+          <div class="mini-card">
+            <div class="d-flex align-items-center gap-3">
+              <div class="locker-id">A12</div>
+              <div class="flex-grow-1">
+                <div class="fw-semibold">Medium locker</div>
+                <div class="mini-muted">14:00 - 16:00</div>
+              </div>
+              <span class="chip chip-green">Confirmed</span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <div class="d-flex justify-content-between">
+              <span class="mini-muted">2 hours</span>
+              <span class="fw-semibold">&pound;4.50</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Collect -->
+      <div class="col-md-4">
+        <div class="tile tile-dark">
+          <h2 class="tile-title">Drop off and collect</h2>
+          <p class="tile-text">Deposit your parcel and get a one-time pickup code to collect it.</p>
+
+          <div class="code-card">
+            <div class="mini-muted-light mb-1">Your pickup code</div>
+            <div class="code">4 8 2 9 1 6</div>
+          </div>
+
+          <div class="d-flex align-items-center gap-2 mt-3 status">
+            <span class="dot"></span> Parcel in locker
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
