@@ -1,4 +1,4 @@
-<div class="container mt-4">
+<div class="container mt-4 mb-5">
   <h1 class="mb-4">Locker Stations</h1>
 
   <!-- Filter bar -->
@@ -53,15 +53,16 @@
   </div>
 
   @if (errorMessage) {
-    <div class="alert alert-danger">{{ errorMessage }}</div>
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
   }
 
   @if (!errorMessage) {
     <p class="text-muted">{{ totalResults }} stations found</p>
   }
 
-    @if (map_locations.length > 0) {
-    <div class="mb-4 rounded overflow-hidden border">
+  <!-- Map of this page's results -->
+  @if (map_locations.length > 0) {
+    <div class="mb-4 shadow-sm rounded-3">
       <google-map height="350px" width="100%" [options]="map_options">
         @for (location of map_locations; track location.id) {
           <map-advanced-marker
@@ -78,21 +79,26 @@
     <div class="alert alert-info">No stations match these filters. Try removing one.</div>
   }
 
-  <div class="row">
+  <!-- Station cards -->
+  <div class="row g-3 mb-4">
     @for (station of station_list; track station.station_id) {
       <div class="col-md-6 col-lg-4">
-        <div class="card mb-3" style="cursor: pointer"
-             [routerLink]="['/stations', station.station_id]">
-          <div class="card-header fw-bold">{{ station.name }}</div>
+        <div class="card card-clickable h-100"
+             [routerLink]="['/stations', station.station_id]"
+             tabindex="0" role="link" [attr.aria-label]="'Open ' + station.name"
+             (keydown.enter)="openStation(station.station_id)">
+          <div class="card-header fw-bold bg-white">{{ station.name }}</div>
           <div class="card-body">
             <p class="mb-1">{{ station.address }}</p>
             <p class="mb-0 text-muted">{{ station.lockers.length }} lockers</p>
           </div>
-          <div class="card-footer">
+          <div class="card-footer bg-white">
             @if (station.open_24_hours) {
-              Open 24 hours
+              <span class="badge bg-success">Open 24 hours</span>
             } @else {
-              {{ station.opening_hours.open }} - {{ station.opening_hours.close }}
+              <span class="badge bg-light text-dark border">
+                {{ station.opening_hours.open }} - {{ station.opening_hours.close }}
+              </span>
             }
           </div>
         </div>

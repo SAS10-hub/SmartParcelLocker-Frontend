@@ -28,7 +28,15 @@ export class Auth {
     return this.http.post<any>(this.apiUrl + '/login', null, { headers });
   }
 
-    // GET /profile - the interceptor adds the token
+  // POST /login/auth0 - swap the Auth0 (Google) ID token for our own JWT
+  // ADDED FOR CW2
+  loginWithAuth0(idToken: string): Observable<any> {
+    const formData = new FormData();
+    formData.append('id_token', idToken);
+    return this.http.post<any>(this.apiUrl + '/login/auth0', formData);
+  }
+
+  // GET /profile - the interceptor adds the token
   getProfile(): Observable<any> {
     return this.http.get<any>(this.apiUrl + '/profile');
   }
@@ -53,6 +61,7 @@ export class Auth {
     localStorage.removeItem('token');
     localStorage.removeItem('role');
     localStorage.removeItem('name');
+    localStorage.removeItem('provider');
   }
 
   getToken(): string {
@@ -69,5 +78,10 @@ export class Auth {
 
   isAdmin(): boolean {
     return localStorage['role'] === 'admin';
+  }
+
+  // True if this user signed in with "Continue with Google"
+  isGoogleLogin(): boolean {
+    return localStorage['provider'] === 'google';
   }
 }

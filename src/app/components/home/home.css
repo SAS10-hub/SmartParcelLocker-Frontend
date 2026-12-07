@@ -1,0 +1,17 @@
+.hero {
+  background: linear-gradient(135deg, #0d6efd, #6610f2);
+}
+
+/* Numbered circles for "How it works" */
+.step {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background-color: #e7f0ff;
+  color: #0d6efd;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}

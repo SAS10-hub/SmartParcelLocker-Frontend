@@ -1,0 +1,144 @@
+<div class="container mt-4 mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Manage stations</h1>
+    <button class="btn btn-primary" (click)="startCreate()">+ Add station</button>
+  </div>
+
+  @if (message) {
+    <div class="alert alert-success">{{ message }}</div>
+  }
+  @if (errorMessage) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  }
+
+  <!-- Add / edit form -->
+  @if (showForm) {
+    <div class="card mb-4">
+      <div class="card-header fw-bold">
+        {{ editingId ? 'Edit station ' + editingId : 'Add a new station' }}
+      </div>
+      <div class="card-body">
+        <form #stationForm="ngForm" (ngSubmit)="save()">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="name" class="form-label">Name</label>
+              <input id="name" name="name" class="form-control" [(ngModel)]="form.name"
+                     required maxlength="100">
+            </div>
+            <div class="col-md-6">
+              <label for="area" class="form-label">Area</label>
+              <select id="area" name="area" class="form-select" [(ngModel)]="form.area" required>
+                <option value="">Choose an area</option>
+                @for (a of areas; track a) {
+                  <option [value]="a">{{ a }}</option>
+                }
+              </select>
+            </div>
+            <div class="col-12">
+              <label for="address" class="form-label">Address</label>
+              <input id="address" name="address" class="form-control" [(ngModel)]="form.address"
+                     required maxlength="200">
+            </div>
+            <div class="col-md-3">
+              <label for="lat" class="form-label">Latitude</label>
+              <input id="lat" name="lat" type="number" step="0.000001" class="form-control"
+                     [(ngModel)]="form.lat" required min="-90" max="90">
+            </div>
+            <div class="col-md-3">
+              <label for="lng" class="form-label">Longitude</label>
+              <input id="lng" name="lng" type="number" step="0.000001" class="form-control"
+                     [(ngModel)]="form.lng" required min="-180" max="180">
+            </div>
+            <div class="col-md-6 d-flex align-items-end">
+              <div class="form-check">
+                <input id="open24" name="open24" type="checkbox" class="form-check-input"
+                       [(ngModel)]="form.open24">
+                <label for="open24" class="form-check-label">Open 24 hours</label>
+              </div>
+            </div>
+
+            @if (!form.open24) {
+              <div class="col-md-3">
+                <label for="opens" class="form-label">Opens</label>
+                <input id="opens" name="opens" type="time" class="form-control" [(ngModel)]="form.opens">
+              </div>
+              <div class="col-md-3">
+                <label for="closes" class="form-label">Closes</label>
+                <input id="closes" name="closes" type="time" class="form-control" [(ngModel)]="form.closes">
+              </div>
+            }
+
+            <div class="col-12">
+              <span class="form-label d-block">Facilities</span>
+              @for (f of facilityOptions; track f) {
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="checkbox" [id]="'fac-' + $index"
+                         [checked]="form.facilities.includes(f)"
+                         (change)="toggleFacility(f, $any($event.target).checked)">
+                  <label class="form-check-label" [for]="'fac-' + $index">{{ f }}</label>
+                </div>
+              }
+            </div>
+          </div>
+
+          @if (formError) {
+            <div class="alert alert-danger mt-3 mb-0" role="alert">{{ formError }}</div>
+          }
+
+          <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-success" [disabled]="stationForm.invalid || saving">
+              {{ saving ? 'Saving...' : (editingId ? 'Save changes' : 'Create station') }}
+            </button>
+            <button type="button" class="btn btn-outline-secondary" (click)="closeForm()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  <p class="text-muted">{{ totalResults }} stations</p>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Area</th>
+          <th>Lockers</th>
+          <th>Hours</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (s of stations; track s.station_id) {
+          <tr>
+            <td>{{ s.station_id }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.area }}</td>
+            <td>{{ s.lockers.length }}</td>
+            <td>{{ s.open_24_hours ? '24 hours' : s.opening_hours.open + ' - ' + s.opening_hours.close }}</td>
+            <td class="text-end text-nowrap">
+              <a class="btn btn-sm btn-outline-secondary me-1"
+                 [routerLink]="['/admin/stations', s.station_id]">Lockers</a>
+              <button class="btn btn-sm btn-outline-primary me-1" (click)="startEdit(s)">Edit</button>
+              <button class="btn btn-sm btn-outline-danger" (click)="remove(s)">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (totalPages > 1) {
+    <div class="row align-items-center">
+      <div class="col-4">
+        <button class="btn btn-primary" (click)="previousPage()" [disabled]="page === 1">Previous</button>
+      </div>
+      <div class="col-4 text-center">Page {{ page }} of {{ totalPages }}</div>
+      <div class="col-4 text-end">
+        <button class="btn btn-primary" (click)="nextPage()" [disabled]="page === totalPages">Next</button>
+      </div>
+    </div>
+  }
+</div>

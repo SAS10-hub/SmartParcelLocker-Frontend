@@ -1,4 +1,4 @@
-<div class="container mt-4">
+<div class="container mt-4 mb-5">
   <div class="row justify-content-center">
     <div class="col-md-6 col-lg-5">
       <div class="card">
@@ -9,42 +9,48 @@
             <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
           }
 
-          <form #registerForm="ngForm" (ngSubmit)="onSubmit()">
+          <!-- Reactive form: connected to registerForm in register.ts -->
+          <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
             <div class="mb-3">
               <label for="name" class="form-label">Full name</label>
-              <input id="name" name="name" type="text" class="form-control"
-                     [(ngModel)]="name" #nameInput="ngModel" required maxlength="100">
-              @if (nameInput.invalid && nameInput.touched) {
-                <div class="text-danger small mt-1">Please enter your name.</div>
+              <input id="name" type="text" class="form-control" formControlName="name"
+                     [ngClass]="{ 'is-invalid': isInvalid('name') }">
+              @if (isInvalid('name')) {
+                <div class="invalid-feedback">Please enter your name (max 100 characters).</div>
               }
             </div>
 
             <div class="mb-3">
               <label for="email" class="form-label">Email</label>
-              <input id="email" name="email" type="email" class="form-control"
-                     [(ngModel)]="email" #emailInput="ngModel" required email>
-              @if (emailInput.invalid && emailInput.touched) {
-                <div class="text-danger small mt-1">Please enter a valid email address.</div>
+              <input id="email" type="email" class="form-control" formControlName="email"
+                     [ngClass]="{ 'is-invalid': isInvalid('email') }">
+              @if (isInvalid('email')) {
+                <div class="invalid-feedback">Please enter a valid email address.</div>
               }
             </div>
 
             <div class="mb-3">
               <label for="password" class="form-label">Password</label>
-              <input id="password" name="password" type="password" class="form-control"
-                     [(ngModel)]="password" #passwordInput="ngModel" required minlength="8">
-              @if (passwordInput.invalid && passwordInput.touched) {
-                <div class="text-danger small mt-1">Password must be at least 8 characters.</div>
+              <input id="password" type="password" class="form-control" formControlName="password"
+                     [ngClass]="{ 'is-invalid': isInvalid('password') }">
+              @if (isInvalid('password')) {
+                <div class="invalid-feedback">Password must be at least 8 characters.</div>
               }
             </div>
 
             <div class="mb-4">
               <label for="confirmPassword" class="form-label">Confirm password</label>
-              <input id="confirmPassword" name="confirmPassword" type="password" class="form-control"
-                     [(ngModel)]="confirmPassword" required>
+              <input id="confirmPassword" type="password" class="form-control"
+                     formControlName="confirmPassword"
+                     [ngClass]="{ 'is-invalid': isInvalid('confirmPassword') || passwordsDiffer() }">
+              @if (passwordsDiffer()) {
+                <div class="invalid-feedback">The two passwords do not match.</div>
+              }
             </div>
 
             <button type="submit" class="btn btn-primary w-100"
-                    [disabled]="registerForm.invalid || loading">
+                    [disabled]="registerForm.invalid || passwordsDiffer() || loading">
               {{ loading ? 'Creating account...' : 'Register' }}
             </button>
           </form>

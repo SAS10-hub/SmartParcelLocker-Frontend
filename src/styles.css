@@ -1,4 +1,79 @@
-/* Leave room for the fixed navbar */
+/* ===== Smart Parcel Locker: global styles ===== */
+
+/* Colours used across the site */
+:root {
+  --brand: #0d6efd;
+  --page-bg: #f4f6fb;
+}
+
+/* Leave room for the fixed navbar, soft page background */
 body {
   padding-top: 70px;
+  background-color: var(--page-bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+}
+
+/* Cards: no hard border, rounded corners, soft shadow */
+.card {
+  border: 0;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 6px 16px rgba(0, 0, 0, 0.05);
+}
+
+/* Clickable cards lift slightly on hover */
+.card-clickable {
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.card-clickable:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Rounded buttons and inputs */
+.btn,
+.form-control,
+.form-select {
+  border-radius: 0.5rem;
+}
+
+/* Tables on a white rounded panel */
+.table-responsive,
+.table {
+  background-color: #fff;
+  border-radius: 0.75rem;
+}
+
+/* Navbar: shadow, bold brand, current page underlined */
+.navbar {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.navbar-brand {
+  font-weight: 700;
+}
+.navbar .nav-link.active {
+  color: #fff !important;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* Maps: rounded corners */
+google-map {
+  display: block;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+/* Accessibility: a clear outline when using the keyboard (Tab key) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #ffbf47;
+  outline-offset: 2px;
 }

@@ -1,0 +1,207 @@
+<div class="container mt-4 mb-5">
+  <h1 class="mb-3">Reports</h1>
+
+  @if (errorMessage) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  }
+
+  <!-- Tabs -->
+  <ul class="nav nav-tabs mb-4">
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'occupancy'"
+              (click)="activeTab = 'occupancy'">Occupancy</button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'overdue'"
+              (click)="activeTab = 'overdue'">
+        Overdue
+        @if (overdue?.total_overdue) {
+          <span class="badge bg-danger ms-1">{{ overdue.total_overdue }}</span>
+        }
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'revenue'"
+              (click)="activeTab = 'revenue'">Revenue</button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'usage'"
+              (click)="activeTab = 'usage'">Usage</button>
+    </li>
+  </ul>
+
+  <!-- ===== Occupancy ===== -->
+  @if (activeTab === 'occupancy' && occupancy) {
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="card text-center"><div class="card-body">
+          <div class="display-6">{{ occupancy.summary.stations }}</div>
+          <div class="text-muted">Stations</div>
+        </div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card text-center"><div class="card-body">
+          <div class="display-6">{{ occupancy.summary.lockers_in_service }}</div>
+          <div class="text-muted">Lockers in service</div>
+        </div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card text-center"><div class="card-body">
+          <div class="display-6">{{ occupancy.summary.lockers_occupied }}</div>
+          <div class="text-muted">Occupied now</div>
+        </div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card text-center"><div class="card-body">
+          <div class="display-6">{{ occupancy.summary.overall_occupancy_percent }}%</div>
+          <div class="text-muted">Overall occupancy</div>
+        </div></div>
+      </div>
+    </div>
+
+    <h2 class="h5">{{ showAllStations ? 'All stations' : 'Busiest 10 stations' }}</h2>
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr><th>Station</th><th>Area</th><th>Occupied / in service</th><th style="width: 35%">Occupancy</th></tr>
+        </thead>
+        <tbody>
+          @for (s of visibleStations(); track s.station_id) {
+            <tr>
+              <td>{{ s.name }}</td>
+              <td>{{ s.area }}</td>
+              <td>{{ s.occupied }} / {{ s.in_service }}</td>
+              <td>
+                <div class="progress" role="progressbar" [attr.aria-label]="s.name + ' occupancy'"
+                     [attr.aria-valuenow]="s.occupancy_percent" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar" [ngClass]="occupancyClass(s.occupancy_percent)"
+                       [style.width.%]="s.occupancy_percent">{{ s.occupancy_percent }}%</div>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <button class="btn btn-outline-primary btn-sm" (click)="showAllStations = !showAllStations">
+      {{ showAllStations ? 'Show top 10 only' : 'Show all ' + occupancy.stations.length + ' stations' }}
+    </button>
+  }
+
+  <!-- ===== Overdue ===== -->
+  @if (activeTab === 'overdue' && overdue) {
+    @if (overdue.total_overdue === 0) {
+      <div class="alert alert-success">No overdue parcels. Every parcel was collected on time.</div>
+    } @else {
+      <p>{{ overdue.total_overdue }} parcels are still in a locker after their booking ended.</p>
+      <div class="table-responsive">
+        <table class="table table-striped align-middle">
+          <thead>
+            <tr>
+              <th>Booking</th><th>Customer</th><th>Station / locker</th>
+              <th>Booking ended</th><th>Hours overdue</th><th>Est. overstay charge</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of overdue.overdue_parcels; track p.reservation_id) {
+              <tr>
+                <td>{{ p.reservation_id }}</td>
+                <td>{{ p.customer_name }}<br><span class="small text-muted">{{ p.customer_email }}</span></td>
+                <td>{{ p.station_name }}<br><span class="small text-muted">{{ p.locker_id }}</span></td>
+                <td>{{ p.end_time | date:'d MMM y, HH:mm' }}</td>
+                <td><span class="badge bg-danger">{{ p.hours_overdue }} h</span></td>
+                <td>{{ pounds(p.estimated_overstay_charge_pence) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+
+  <!-- ===== Revenue ===== -->
+  @if (activeTab === 'revenue' && revenue) {
+    <div class="d-flex flex-wrap gap-3 align-items-end mb-3">
+      <div>
+        <label for="groupBy" class="form-label">Group by</label>
+        <select id="groupBy" class="form-select" [(ngModel)]="revenueGroup" (ngModelChange)="loadRevenue()">
+          <option value="area">Area</option>
+          <option value="station">Station</option>
+        </select>
+      </div>
+      <div class="fs-5">Total revenue: <strong>{{ pounds(revenue.total_revenue_pence) }}</strong></div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>{{ revenueGroup === 'area' ? 'Area' : 'Station' }}</th>
+            <th>Bookings</th><th>Revenue</th><th>Overstay</th><th>Avg hours</th>
+            <th style="width: 30%"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of revenue.results; track $index) {
+            <tr>
+              <td>{{ r[revenueGroup] }}</td>
+              <td>{{ r.bookings }}</td>
+              <td>{{ pounds(r.revenue_pence) }}</td>
+              <td>{{ pounds(r.overstay_revenue_pence) }}</td>
+              <td>{{ r.average_hours }}</td>
+              <td>
+                <div class="progress" role="progressbar" [attr.aria-label]="'Revenue for ' + r[revenueGroup]">
+                  <div class="progress-bar" [style.width.%]="barWidth(r.revenue_pence, revenue.results, 'revenue_pence')"></div>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <!-- ===== Usage ===== -->
+  @if (activeTab === 'usage' && analytics) {
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <h2 class="h5">Busiest start hours (UTC)</h2>
+        @for (h of analytics.by_hour.slice(0, 8); track h.hour_utc) {
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span style="width: 3.5rem">{{ hourLabel(h.hour_utc) }}</span>
+            <div class="progress flex-grow-1" role="progressbar" [attr.aria-label]="hourLabel(h.hour_utc)">
+              <div class="progress-bar" [style.width.%]="barWidth(h.bookings, analytics.by_hour, 'bookings')"></div>
+            </div>
+            <span class="text-muted small" style="width: 2.5rem">{{ h.bookings }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="col-lg-4">
+        <h2 class="h5">Busiest days</h2>
+        @for (d of analytics.by_weekday; track d.iso_day) {
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span style="width: 6rem">{{ d.weekday }}</span>
+            <div class="progress flex-grow-1" role="progressbar" [attr.aria-label]="d.weekday">
+              <div class="progress-bar bg-info" [style.width.%]="barWidth(d.bookings, analytics.by_weekday, 'bookings')"></div>
+            </div>
+            <span class="text-muted small" style="width: 2.5rem">{{ d.bookings }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="col-lg-4">
+        <h2 class="h5">Bookings by locker size</h2>
+        @for (s of analytics.by_locker_size; track s.size) {
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span style="width: 4.5rem">{{ s.size }}</span>
+            <div class="progress flex-grow-1" role="progressbar" [attr.aria-label]="s.size + ' lockers'">
+              <div class="progress-bar bg-success" [style.width.%]="barWidth(s.bookings, analytics.by_locker_size, 'bookings')"></div>
+            </div>
+            <span class="text-muted small" style="width: 2.5rem">{{ s.bookings }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

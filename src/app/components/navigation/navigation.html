@@ -3,20 +3,33 @@
 
   <ul class="navbar-nav">
     <li class="nav-item">
-      <a class="nav-link" [routerLink]="['/']">Home</a>
+      <a class="nav-link" [routerLink]="['/']"
+         routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" [routerLink]="['/stations']">Stations</a>
+      <a class="nav-link" [routerLink]="['/stations']" routerLinkActive="active">Stations</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" [routerLink]="['/recommendations']" routerLinkActive="active">Near me</a>
     </li>
   </ul>
 
   <ul class="navbar-nav ms-auto align-items-sm-center">
     @if (auth.isLoggedIn()) {
+      <!-- Admin links: only shown to admins -->
+      @if (auth.isAdmin()) {
+        <li class="nav-item">
+          <a class="nav-link me-3" [routerLink]="['/admin/stations']" routerLinkActive="active">Manage stations</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link me-3" [routerLink]="['/admin/reports']" routerLinkActive="active">Reports</a>
+        </li>
+      }
       <li class="nav-item">
-        <a class="nav-link me-3" [routerLink]="['/my-bookings']">My bookings</a>
+        <a class="nav-link me-3" [routerLink]="['/my-bookings']" routerLinkActive="active">My bookings</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link me-3" [routerLink]="['/parcel-history']">Parcel history</a>
+        <a class="nav-link me-3" [routerLink]="['/parcel-history']" routerLinkActive="active">Parcel history</a>
       </li>
       <li class="nav-item">
         <span class="navbar-text text-white me-3">Hello, {{ auth.getName() }}</span>
@@ -26,10 +39,10 @@
       </li>
     } @else {
       <li class="nav-item">
-        <a class="nav-link" [routerLink]="['/login']">Login</a>
+        <a class="nav-link" [routerLink]="['/login']" routerLinkActive="active">Login</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" [routerLink]="['/register']">Register</a>
+        <a class="nav-link" [routerLink]="['/register']" routerLinkActive="active">Register</a>
       </li>
     }
   </ul>

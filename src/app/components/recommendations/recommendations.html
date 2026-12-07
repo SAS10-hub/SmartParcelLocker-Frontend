@@ -1,0 +1,134 @@
+<div class="container mt-4 mb-5">
+  <h1 class="mb-1">Find the best locker near you</h1>
+  <p class="text-muted">We compare nearby stations by distance, price and free lockers.</p>
+
+  <!-- Search form -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <button class="btn btn-outline-primary btn-sm" (click)="useMyLocation()">Use my location</button>
+        <span class="small text-muted">{{ locationNote }}</span>
+      </div>
+
+      <div class="row g-3 align-items-end">
+        <div class="col-md-3">
+          <label for="date" class="form-label">Date</label>
+          <input id="date" type="date" class="form-control" [(ngModel)]="date">
+        </div>
+        <div class="col-6 col-md-2">
+          <label for="startHour" class="form-label">Start</label>
+          <select id="startHour" class="form-select" [(ngModel)]="startHour">
+            @for (h of hourOptions; track h) {
+              <option [ngValue]="h">{{ h < 10 ? '0' + h : h }}:00</option>
+            }
+          </select>
+        </div>
+        <div class="col-6 col-md-2">
+          <label for="hours" class="form-label">Duration</label>
+          <select id="hours" class="form-select" [(ngModel)]="hours">
+            @for (d of durationOptions; track d) {
+              <option [ngValue]="d">{{ d }} h</option>
+            }
+          </select>
+        </div>
+        <div class="col-6 col-md-2">
+          <label for="size" class="form-label">Size</label>
+          <select id="size" class="form-select" [(ngModel)]="size">
+            <option value="">Any</option>
+            <option value="small">Small</option>
+            <option value="medium">Medium</option>
+            <option value="large">Large</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-3">
+          <label for="radius" class="form-label">Within</label>
+          <select id="radius" class="form-select" [(ngModel)]="radius">
+            <option [ngValue]="1">1 km</option>
+            <option [ngValue]="2">2 km</option>
+            <option [ngValue]="5">5 km</option>
+            <option [ngValue]="10">10 km</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Priority: changes the weights the API uses -->
+      <div class="mt-3">
+        <span class="form-label d-block">What matters most?</span>
+        <div class="btn-group" role="group" aria-label="Priority">
+          @for (p of priorities; track p.value) {
+            <input type="radio" class="btn-check" name="priority" [id]="'p-' + p.value"
+                   [value]="p.value" [(ngModel)]="priority">
+            <label class="btn btn-outline-primary" [for]="'p-' + p.value">{{ p.label }}</label>
+          }
+        </div>
+      </div>
+
+      <button class="btn btn-primary mt-3" (click)="search()" [disabled]="loading || !date">
+        {{ loading ? 'Searching...' : 'Find lockers' }}
+      </button>
+    </div>
+  </div>
+
+  @if (errorMessage) {
+    <div class="alert alert-warning" role="alert">{{ errorMessage }}</div>
+  }
+
+  <!-- Results -->
+  @if (results.length > 0) {
+    <p class="text-muted">
+      Compared {{ stationsCompared }} stations. Score =
+      distance {{ percent(weights.distance) }} +
+      price {{ percent(weights.price) }} +
+      availability {{ percent(weights.availability) }}.
+    </p>
+
+    @for (r of results; track r.station_id; let i = $index) {
+      <div class="card mb-3" [class.border-success]="i === 0">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <div>
+              <h2 class="h5 mb-1">
+                <span class="badge me-1" [class.bg-success]="i === 0" [class.bg-secondary]="i !== 0">#{{ i + 1 }}</span>
+                {{ r.name }}
+              </h2>
+              <p class="mb-1 text-muted">{{ r.address }}</p>
+              <p class="mb-2">
+                {{ r.distance_km }} km away &middot;
+                {{ r.free_lockers }} free lockers &middot;
+                {{ r.suggested_locker_size }} locker from <strong>{{ pounds(r.estimated_price_pence) }}</strong>
+              </p>
+            </div>
+            <div class="text-end">
+              <div class="fs-3 fw-bold">{{ r.score }}</div>
+              <div class="small text-muted">score</div>
+            </div>
+          </div>
+
+          <!-- Score breakdown (each part out of 100) -->
+          <div class="row g-2 small">
+            <div class="col-md-4">
+              Distance
+              <div class="progress" role="progressbar" aria-label="Distance score">
+                <div class="progress-bar" [style.width.%]="r.score_breakdown.distance"></div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              Price
+              <div class="progress" role="progressbar" aria-label="Price score">
+                <div class="progress-bar bg-info" [style.width.%]="r.score_breakdown.price"></div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              Availability
+              <div class="progress" role="progressbar" aria-label="Availability score">
+                <div class="progress-bar bg-success" [style.width.%]="r.score_breakdown.availability"></div>
+              </div>
+            </div>
+          </div>
+
+          <a class="btn btn-sm btn-primary mt-3" [routerLink]="['/stations', r.station_id]">View &amp; book</a>
+        </div>
+      </div>
+    }
+  }
+</div>

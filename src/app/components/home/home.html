@@ -1,10 +1,40 @@
-<div class="container mt-4">
-  <div class="p-5 bg-light rounded-3">
+<div class="container mt-4 mb-5">
+  <!-- Hero -->
+  <div class="p-5 mb-4 rounded-4 text-white hero">
     <h1 class="display-5 fw-bold">Smart Parcel Locker</h1>
-    <p class="lead">
-      Find a parcel locker near you in London, book it for the time you need,
-      and collect your parcel with a one-time code.
+    <p class="lead mb-4">
+      Book a parcel locker near you in London, drop your parcel off,
+      and collect it any time with a one-time code.
     </p>
-    <a class="btn btn-primary btn-lg" [routerLink]="['/stations']">Browse stations</a>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-light btn-lg" [routerLink]="['/recommendations']">Find the best locker near me</a>
+      <a class="btn btn-outline-light btn-lg" [routerLink]="['/stations']">Browse all stations</a>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <h2 class="h4 mb-3">How it works</h2>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card h-100"><div class="card-body">
+        <div class="step">1</div>
+        <h3 class="h5">Find a locker</h3>
+        <p class="text-muted mb-0">Search by area, size or facilities, or let us recommend the best one near you.</p>
+      </div></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100"><div class="card-body">
+        <div class="step">2</div>
+        <h3 class="h5">Book a time</h3>
+        <p class="text-muted mb-0">See the price before you book. Reschedule or cancel any time before it starts.</p>
+      </div></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100"><div class="card-body">
+        <div class="step">3</div>
+        <h3 class="h5">Drop off and collect</h3>
+        <p class="text-muted mb-0">Deposit your parcel and get a one-time pickup code. Collect it with the code.</p>
+      </div></div>
+    </div>
   </div>
 </div>
