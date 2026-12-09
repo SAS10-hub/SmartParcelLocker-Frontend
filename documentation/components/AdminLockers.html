@@ -151,9 +151,21 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Admin: lockers of one station - add, switch in / out of service, delete.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -342,12 +354,14 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:23</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:30</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
+                            <div class="io-description"><p>Creates the AdminLockers and gives it the services it needs.</p>
+</div>
                             <div>
                                     <b>Parameters :</b>
                                     <table class="params">
@@ -356,6 +370,7 @@
                                                 <td>Name</td>
                                                     <td>Type</td>
                                                 <td>Optional</td>
+                                                    <td>Description</td>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -370,6 +385,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Loads the station</p>
+
+                                                        </td>
                                                 </tr>
                                                 <tr>
                                                         <td>adminData</td>
@@ -382,6 +401,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Locker changes</p>
+
+                                                        </td>
                                                 </tr>
                                                 <tr>
                                                         <td>route</td>
@@ -394,6 +417,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Gives the station ID from the URL</p>
+
+                                                        </td>
                                                 </tr>
                                         </tbody>
                                     </table>
@@ -433,14 +460,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="47"
-                                    class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:47</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="61"
+                                    class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:61</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>POST /stations/{id}/lockers</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -470,14 +499,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="35"
-                                    class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:35</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="49"
+                                    class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:49</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>GET /stations/{id} - the station with its embedded lockers</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -507,14 +538,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="29"
-                                    class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:29</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="43"
+                                    class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:43</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Reads the station ID from the URL and loads the station.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -544,14 +577,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="105"
-                                    class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:105</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="130"
+                                    class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:130</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Returns pence as pounds, e.g. 450 -&gt; &#39;£4.50&#39;</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -562,6 +597,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -576,6 +612,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Amount in pence</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -585,7 +625,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>Pence as pounds, e.g. 450 -&gt; &#39;£4.50&#39;</p>
+
                             </div>
                 </td>
             </tr>
@@ -611,14 +652,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="87"
-                                    class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:87</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="107"
+                                    class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:107</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>DELETE /stations/{id}/lockers/{lockerId}</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -629,6 +672,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -643,6 +687,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The locker from the list</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -678,14 +726,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="70"
-                                    class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:70</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="87"
+                                    class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:87</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>PATCH /stations/{id}/lockers/{lockerId}/status</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -696,6 +746,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -710,6 +761,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The locker from the list</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -756,10 +811,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:18</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:23</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Red message when a change fails.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -787,10 +848,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:22</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:28</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Message when adding a locker fails.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -818,10 +885,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:17</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:21</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Green message after a change.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -849,10 +922,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:21</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:26</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Add-locker form (field names as the API&#39;s read_locker_form() expects)</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -880,10 +959,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:23</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:30</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Locker sizes for the add form.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -911,10 +996,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:16</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:19</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>The station with its lockers.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -942,10 +1033,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:15</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/components/admin-lockers/admin-lockers.ts:17</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Station ID from the URL.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -961,6 +1058,7 @@ import { FormsModule } from &#x27;@angular/forms&#x27;;
 import { StationData } from &#x27;../../services/station-data&#x27;;
 import { AdminData } from &#x27;../../services/admin-data&#x27;;
 
+/** Admin: lockers of one station - add, switch in / out of service, delete. */
 @Component({
   selector: &#x27;app-admin-lockers&#x27;,
   imports: [RouterModule, FormsModule],
@@ -969,26 +1067,39 @@ import { AdminData } from &#x27;../../services/admin-data&#x27;;
 })
 export class AdminLockers {
 
+  /** Station ID from the URL. */
   stationId: string &#x3D; &#x27;&#x27;;
+  /** The station with its lockers. */
   station: any &#x3D; null;
+  /** Green message after a change. */
   message: string &#x3D; &#x27;&#x27;;
+  /** Red message when a change fails. */
   errorMessage: string &#x3D; &#x27;&#x27;;
 
-  // Add-locker form (field names as the API&#x27;s read_locker_form() expects)
+  /** Add-locker form (field names as the API&#x27;s read_locker_form() expects) */
   newLocker: any &#x3D; { locker_number: &#x27;&#x27;, size: &#x27;medium&#x27;, price: 1.50, accessible: false };
+  /** Message when adding a locker fails. */
   formError: string &#x3D; &#x27;&#x27;;
+  /** Locker sizes for the add form. */
   sizes: string[] &#x3D; [&#x27;small&#x27;, &#x27;medium&#x27;, &#x27;large&#x27;];
 
+  /**
+   * Creates the AdminLockers and gives it the services it needs.
+   * @param stationData Loads the station
+   * @param adminData Locker changes
+   * @param route Gives the station ID from the URL
+   */
   constructor(private stationData: StationData,
               private adminData: AdminData,
               private route: ActivatedRoute) { }
 
+  /** Reads the station ID from the URL and loads the station. */
   ngOnInit() {
     this.stationId &#x3D; this.route.snapshot.paramMap.get(&#x27;id&#x27;) || &#x27;&#x27;;
     this.loadStation();
   }
 
-  // GET /stations/{id} - the station with its embedded lockers
+  /** GET /stations/{id} - the station with its embedded lockers */
   loadStation() {
     this.stationData.getStation(this.stationId).subscribe({
       next: (response: any) &#x3D;&gt; {
@@ -1000,7 +1111,7 @@ export class AdminLockers {
     });
   }
 
-  // POST /stations/{id}/lockers
+  /** POST /stations/{id}/lockers */
   addLocker() {
     this.formError &#x3D; &#x27;&#x27;;
     this.message &#x3D; &#x27;&#x27;;
@@ -1023,7 +1134,10 @@ export class AdminLockers {
     });
   }
 
-  // PATCH /stations/{id}/lockers/{lockerId}/status
+  /**
+   * PATCH /stations/{id}/lockers/{lockerId}/status
+   * @param locker The locker from the list
+   */
   toggleStatus(locker: any) {
     const newStatus &#x3D; locker.status &#x3D;&#x3D;&#x3D; &#x27;available&#x27; ? &#x27;out of service&#x27; : &#x27;available&#x27;;
     this.message &#x3D; &#x27;&#x27;;
@@ -1040,7 +1154,10 @@ export class AdminLockers {
     });
   }
 
-  // DELETE /stations/{id}/lockers/{lockerId}
+  /**
+   * DELETE /stations/{id}/lockers/{lockerId}
+   * @param locker The locker from the list
+   */
   removeLocker(locker: any) {
     if (!confirm(&#x27;Delete locker &#x27; + locker.locker_number + &#x27;?&#x27;)) {
       return;
@@ -1059,6 +1176,11 @@ export class AdminLockers {
     });
   }
 
+  /**
+   * Returns pence as pounds, e.g. 450 -&gt; &#x27;£4.50&#x27;
+   * @param pence Amount in pence
+   * @returns Pence as pounds, e.g. 450 -&gt; &#x27;£4.50&#x27;
+   */
   pounds(pence: number): string {
     return &#x27;£&#x27; + (pence / 100).toFixed(2);
   }

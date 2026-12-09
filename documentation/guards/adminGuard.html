@@ -144,6 +144,14 @@
 <div class="tab-content">
         <div class="tab-pane fade active in" id="info">
 
+                <p class="comment">
+                <h3>Description</h3>
+                </p>
+                <p class="comment">
+                    <p>Only admins can open the page.
+Logged out -&gt; /login?returnUrl=...; logged in as a customer -&gt; Home page.</p>
+
+                </p>
 
 
 
@@ -157,7 +165,13 @@
 import { CanActivateFn, Router } from &#x27;@angular/router&#x27;;
 import { Auth } from &#x27;../services/auth&#x27;;
 
-// Only admins can open the page
+/**
+ * Only admins can open the page.
+ * Logged out -&gt; /login?returnUrl&#x3D;...; logged in as a customer -&gt; Home page.
+ * @param route The route being opened
+ * @param state Router state; state.url is remembered as returnUrl
+ * @returns true, or a redirect to /login or /
+ */
 export const adminGuard: CanActivateFn &#x3D; (route, state) &#x3D;&gt; {
   const auth &#x3D; inject(Auth);
   const router &#x3D; inject(Router);

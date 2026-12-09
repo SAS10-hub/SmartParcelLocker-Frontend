@@ -151,9 +151,21 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>My bookings: filter, reschedule, cancel, deposit a parcel and collect it with the pickup code.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -460,12 +472,14 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:43</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="62" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:62</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
+                            <div class="io-description"><p>Creates the MyBookings and gives it the services it needs.</p>
+</div>
                             <div>
                                     <b>Parameters :</b>
                                     <table class="params">
@@ -474,6 +488,7 @@
                                                 <td>Name</td>
                                                     <td>Type</td>
                                                 <td>Optional</td>
+                                                    <td>Description</td>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -488,6 +503,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Bookings</p>
+
+                                                        </td>
                                                 </tr>
                                                 <tr>
                                                         <td>sessionData</td>
@@ -500,6 +519,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Deposit and collect</p>
+
+                                                        </td>
                                                 </tr>
                                         </tbody>
                                     </table>
@@ -539,14 +562,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="66"
-                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:66</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="93"
+                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:93</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Goes back to page 1 with the chosen status.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -576,14 +601,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="99"
-                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:99</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="137"
+                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:137</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>PATCH /reservations/{id}/cancel</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -594,6 +621,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -608,6 +636,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The booking from the list</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -643,14 +675,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="86"
-                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:86</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="118"
+                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:118</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Same rule as the API: only confirmed bookings that have not started</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -661,6 +695,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -675,6 +710,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The booking from the list</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -710,14 +749,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="91"
-                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:91</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="126"
+                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:126</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>same rule as the API: deposit opens 60 minutes before the start, until the end</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -728,6 +769,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -742,6 +784,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The booking from the list</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -777,14 +823,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="126"
-                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:126</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="168"
+                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:168</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Closes the reschedule form.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -814,14 +862,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="185"
-                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:185</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="239"
+                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:239</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>POST /reservations/{id}/collect</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -832,6 +882,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -846,6 +897,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The booking from the list</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -881,14 +936,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="152"
-                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:152</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="200"
+                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:200</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>POST /reservations/{id}/deposit</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -899,6 +956,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -913,6 +971,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The booking from the list</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -948,14 +1010,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="171"
-                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:171</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="219"
+                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:219</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>hide the code after the user has written it down</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -985,14 +1049,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="52"
-                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:52</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="78"
+                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:78</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>GET /reservations for the current page and filter.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -1022,14 +1088,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="71"
-                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:71</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="99"
+                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:99</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Goes to the next page (if there is one).</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -1059,14 +1127,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="48"
-                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:48</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="73"
+                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:73</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Loads the first page of bookings.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -1096,14 +1166,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="231"
-                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:231</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="303"
+                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:303</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Returns pence as pounds, e.g. 450 -&gt; &#39;£4.50&#39;</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -1114,6 +1186,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1128,6 +1201,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Amount in pence</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1137,7 +1214,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>Pence as pounds, e.g. 450 -&gt; &#39;£4.50&#39;</p>
+
                             </div>
                 </td>
             </tr>
@@ -1163,14 +1241,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="78"
-                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:78</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="107"
+                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:107</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Goes to the previous page (if there is one).</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -1200,14 +1280,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="131"
-                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:131</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="176"
+                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:176</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>PUT /reservations/{id}</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -1218,6 +1300,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1232,6 +1315,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The booking from the list</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1267,14 +1354,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="177"
-                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:177</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="228"
+                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:228</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>open the collect form for one booking</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -1285,6 +1374,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1299,6 +1389,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The booking from the list</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1334,14 +1428,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="116"
-                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:116</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="157"
+                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:157</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Open the reschedule form, filled with the booking&#39;s current time</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -1352,6 +1448,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1366,6 +1463,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The booking from the list</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1401,14 +1502,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="211"
-                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:211</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="268"
+                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:268</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Bootstrap colour for each status badge</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -1419,6 +1522,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1433,6 +1537,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Booking status, or an empty string for all</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1468,14 +1576,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="221"
-                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:221</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="283"
+                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:283</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Returns the time in the API&#39;s format, e.g. 2026-11-22T10:00:00Z</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -1486,6 +1596,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1500,6 +1611,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The date</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1509,7 +1624,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>The time in the API&#39;s format, e.g. 2026-11-22T10:00:00Z</p>
+
                             </div>
                 </td>
             </tr>
@@ -1535,14 +1651,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="225"
-                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:225</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="292"
+                                    class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:292</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Returns the date as YYYY-MM-DD for a date input.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -1553,6 +1671,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1567,6 +1686,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The date</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1576,7 +1699,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>The date as YYYY-MM-DD for a date input.</p>
+
                             </div>
                 </td>
             </tr>
@@ -1613,10 +1737,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:38</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:55</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>When the pickup code stops working.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1644,10 +1774,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:42</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:60</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Pickup code typed in the collect form.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1675,10 +1811,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:43</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="62" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:62</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Message when collecting fails (wrong code, expired, locked).</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1706,10 +1848,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:41</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:58</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>collect form (shown under one booking at a time)</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1737,10 +1885,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:33</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:48</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Booking lengths the user can choose.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1768,10 +1922,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:28</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:38</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>New date in the reschedule form.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1799,10 +1959,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:31</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:44</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Message when rescheduling fails.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1830,10 +1996,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:29</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:40</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>New start hour in the reschedule form.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1861,10 +2033,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:30</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:42</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>New length in the reschedule form.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1892,10 +2070,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:27</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:36</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Reschedule form (shown under one booking at a time)</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1923,10 +2107,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:21</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:28</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Red message for API errors.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1954,10 +2144,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:32</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:46</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Hours 0-23 for the time list.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1985,10 +2181,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:17</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:20</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Current page number.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -2016,10 +2218,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:37</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:53</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Booking the shown pickup code belongs to.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -2047,10 +2255,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:36</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:51</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>deposit: the pickup code is shown ONCE, at the top of the page</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -2078,10 +2292,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:16</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:18</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Bookings on the current page.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -2109,10 +2329,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:24</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:33</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Statuses for the filter list.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -2140,10 +2366,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:20</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:26</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Chosen status filter (&#39;&#39; = all).</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -2171,10 +2403,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:22</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:30</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Green message after an action.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -2202,10 +2440,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:18</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:22</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Number of pages from the API.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -2233,10 +2477,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:19</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/components/my-bookings/my-bookings.ts:24</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Number of bookings that match the filter.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -2251,8 +2501,9 @@ import { RouterModule } from &#x27;@angular/router&#x27;;
 import { FormsModule } from &#x27;@angular/forms&#x27;;
 import { DatePipe, NgClass } from &#x27;@angular/common&#x27;;
 import { ReservationData } from &#x27;../../services/reservation-data&#x27;;
-import { SessionData } from &#x27;../../services/session-data&#x27;;            // NEW
+import { SessionData } from &#x27;../../services/session-data&#x27;;
 
+/** My bookings: filter, reschedule, cancel, deposit a parcel and collect it with the pickup code. */
 @Component({
   selector: &#x27;app-my-bookings&#x27;,
   imports: [RouterModule, FormsModule, DatePipe, NgClass],
@@ -2261,42 +2512,67 @@ import { SessionData } from &#x27;../../services/session-data&#x27;;            
 })
 export class MyBookings {
 
+  /** Bookings on the current page. */
   reservations: any &#x3D; [];
+  /** Current page number. */
   page: number &#x3D; 1;
+  /** Number of pages from the API. */
   totalPages: number &#x3D; 1;
+  /** Number of bookings that match the filter. */
   totalResults: number &#x3D; 0;
+  /** Chosen status filter (&#x27;&#x27; &#x3D; all). */
   statusFilter: string &#x3D; &#x27;&#x27;;
+  /** Red message for API errors. */
   errorMessage: string &#x3D; &#x27;&#x27;;
+  /** Green message after an action. */
   successMessage: string &#x3D; &#x27;&#x27;;
 
+  /** Statuses for the filter list. */
   statuses: string[] &#x3D; [&#x27;confirmed&#x27;, &#x27;active&#x27;, &#x27;completed&#x27;, &#x27;cancelled&#x27;, &#x27;expired&#x27;];
 
-  // Reschedule form (shown under one booking at a time)
+  /** Reschedule form (shown under one booking at a time) */
   editingId: string &#x3D; &#x27;&#x27;;
+  /** New date in the reschedule form. */
   editDate: string &#x3D; &#x27;&#x27;;
+  /** New start hour in the reschedule form. */
   editHour: number &#x3D; 10;
+  /** New length in the reschedule form. */
   editHours: number &#x3D; 2;
+  /** Message when rescheduling fails. */
   editError: string &#x3D; &#x27;&#x27;;
+  /** Hours 0-23 for the time list. */
   hourOptions: number[] &#x3D; Array.from({ length: 24 }, (_, i) &#x3D;&gt; i);
+  /** Booking lengths the user can choose. */
   durationOptions: number[] &#x3D; [1, 2, 3, 4, 6, 8, 12, 24];
 
-  // NEW - deposit: the pickup code is shown ONCE, at the top of the page
+  /** deposit: the pickup code is shown ONCE, at the top of the page */
   pickupCode: string &#x3D; &#x27;&#x27;;
+  /** Booking the shown pickup code belongs to. */
   pickupBookingId: string &#x3D; &#x27;&#x27;;
+  /** When the pickup code stops working. */
   codeExpiresAt: string &#x3D; &#x27;&#x27;;
 
-  // NEW - collect form (shown under one booking at a time)
+  /** collect form (shown under one booking at a time) */
   collectingId: string &#x3D; &#x27;&#x27;;
+  /** Pickup code typed in the collect form. */
   codeInput: string &#x3D; &#x27;&#x27;;
+  /** Message when collecting fails (wrong code, expired, locked). */
   collectError: string &#x3D; &#x27;&#x27;;
 
+  /**
+   * Creates the MyBookings and gives it the services it needs.
+   * @param reservationData Bookings
+   * @param sessionData Deposit and collect
+   */
   constructor(private reservationData: ReservationData,
-              private sessionData: SessionData) { }                   // NEW
+              private sessionData: SessionData) { }
 
+  /** Loads the first page of bookings. */
   ngOnInit() {
     this.loadReservations();
   }
 
+  /** GET /reservations for the current page and filter. */
   loadReservations() {
     this.errorMessage &#x3D; &#x27;&#x27;;
     this.reservationData.getMyReservations(this.page, this.statusFilter).subscribe({
@@ -2311,11 +2587,13 @@ export class MyBookings {
     });
   }
 
+  /** Goes back to page 1 with the chosen status. */
   applyFilter() {
     this.page &#x3D; 1;
     this.loadReservations();
   }
 
+  /** Goes to the next page (if there is one). */
   nextPage() {
     if (this.page &lt; this.totalPages) {
       this.page &#x3D; this.page + 1;
@@ -2323,6 +2601,7 @@ export class MyBookings {
     }
   }
 
+  /** Goes to the previous page (if there is one). */
   previousPage() {
     if (this.page &gt; 1) {
       this.page &#x3D; this.page - 1;
@@ -2330,12 +2609,18 @@ export class MyBookings {
     }
   }
 
-  // Same rule as the API: only confirmed bookings that have not started
+  /**
+   * Same rule as the API: only confirmed bookings that have not started
+   * @param reservation The booking from the list
+   */
   canChange(reservation: any): boolean {
     return reservation.status &#x3D;&#x3D;&#x3D; &#x27;confirmed&#x27; &amp;&amp; new Date(reservation.start_time) &gt; new Date();
   }
 
-  // NEW - same rule as the API: deposit opens 60 minutes before the start, until the end
+  /**
+   * same rule as the API: deposit opens 60 minutes before the start, until the end
+   * @param reservation The booking from the list
+   */
   canDeposit(reservation: any): boolean {
     const now &#x3D; new Date().getTime();
     const opens &#x3D; new Date(reservation.start_time).getTime() - 60 * 60 * 1000;
@@ -2343,7 +2628,10 @@ export class MyBookings {
     return reservation.status &#x3D;&#x3D;&#x3D; &#x27;confirmed&#x27; &amp;&amp; now &gt;&#x3D; opens &amp;&amp; now &lt; ends;
   }
 
-  // PATCH /reservations/{id}/cancel
+  /**
+   * PATCH /reservations/{id}/cancel
+   * @param reservation The booking from the list
+   */
   cancel(reservation: any) {
     if (!confirm(&#x27;Cancel booking &#x27; + reservation.reservation_id + &#x27;?&#x27;)) {
       return;
@@ -2360,7 +2648,10 @@ export class MyBookings {
     });
   }
 
-  // Open the reschedule form, filled with the booking&#x27;s current time
+  /**
+   * Open the reschedule form, filled with the booking&#x27;s current time
+   * @param reservation The booking from the list
+   */
   startReschedule(reservation: any) {
     const start &#x3D; new Date(reservation.start_time);
     this.editingId &#x3D; reservation.reservation_id;
@@ -2371,11 +2662,15 @@ export class MyBookings {
     this.successMessage &#x3D; &#x27;&#x27;;
   }
 
+  /** Closes the reschedule form. */
   closeReschedule() {
     this.editingId &#x3D; &#x27;&#x27;;
   }
 
-  // PUT /reservations/{id}
+  /**
+   * PUT /reservations/{id}
+   * @param reservation The booking from the list
+   */
   saveReschedule(reservation: any) {
     const start &#x3D; new Date(this.editDate + &#x27;T00:00:00&#x27;);
     start.setHours(this.editHour);
@@ -2396,7 +2691,10 @@ export class MyBookings {
     });
   }
 
-  // NEW - POST /reservations/{id}/deposit
+  /**
+   * POST /reservations/{id}/deposit
+   * @param reservation The booking from the list
+   */
   deposit(reservation: any) {
     this.successMessage &#x3D; &#x27;&#x27;;
     this.errorMessage &#x3D; &#x27;&#x27;;
@@ -2415,13 +2713,16 @@ export class MyBookings {
     });
   }
 
-  // NEW - hide the code after the user has written it down
+  /** hide the code after the user has written it down */
   hideCode() {
     this.pickupCode &#x3D; &#x27;&#x27;;
     this.pickupBookingId &#x3D; &#x27;&#x27;;
   }
 
-  // NEW - open the collect form for one booking
+  /**
+   * open the collect form for one booking
+   * @param reservation The booking from the list
+   */
   startCollect(reservation: any) {
     this.collectingId &#x3D; reservation.reservation_id;
     this.codeInput &#x3D; &#x27;&#x27;;
@@ -2429,7 +2730,10 @@ export class MyBookings {
     this.successMessage &#x3D; &#x27;&#x27;;
   }
 
-  // NEW - POST /reservations/{id}/collect
+  /**
+   * POST /reservations/{id}/collect
+   * @param reservation The booking from the list
+   */
   collect(reservation: any) {
     // Check the format before calling the API: exactly 6 digits
     if (!/^\d{6}$/.test(this.codeInput)) {
@@ -2455,7 +2759,10 @@ export class MyBookings {
     });
   }
 
-  // Bootstrap colour for each status badge
+  /**
+   * Bootstrap colour for each status badge
+   * @param status Booking status, or an empty string for all
+   */
   statusClass(status: string): string {
     switch (status) {
       case &#x27;confirmed&#x27;: return &#x27;bg-primary&#x27;;
@@ -2466,16 +2773,31 @@ export class MyBookings {
     }
   }
 
+  /**
+   * Returns the time in the API&#x27;s format, e.g. 2026-11-22T10:00:00Z
+   * @param date The date
+   * @returns The time in the API&#x27;s format, e.g. 2026-11-22T10:00:00Z
+   */
   toApiTime(date: Date): string {
     return date.toISOString().replace(&#x27;.000Z&#x27;, &#x27;Z&#x27;);
   }
 
+  /**
+   * Returns the date as YYYY-MM-DD for a date input.
+   * @param date The date
+   * @returns The date as YYYY-MM-DD for a date input.
+   */
   toDateInput(date: Date): string {
     const month &#x3D; String(date.getMonth() + 1).padStart(2, &#x27;0&#x27;);
     const day &#x3D; String(date.getDate()).padStart(2, &#x27;0&#x27;);
     return date.getFullYear() + &#x27;-&#x27; + month + &#x27;-&#x27; + day;
   }
 
+  /**
+   * Returns pence as pounds, e.g. 450 -&gt; &#x27;£4.50&#x27;
+   * @param pence Amount in pence
+   * @returns Pence as pounds, e.g. 450 -&gt; &#x27;£4.50&#x27;
+   */
   pounds(pence: number): string {
     return &#x27;£&#x27; + (pence / 100).toFixed(2);
   }

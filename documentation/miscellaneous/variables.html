@@ -189,6 +189,12 @@
                     </td>
                 </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Base URL of the Flask API. Only requests to this URL get the token.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -241,6 +247,14 @@
                     </td>
                 </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Runs for every HTTP request the app makes.
+Adds the x-access-token header to requests to our API (never to Google or the login request),
+and on a 401 clears the login and sends the user to /login?expired=true.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -288,6 +302,12 @@
                     </td>
                 </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Application-wide providers: zone change detection, the router, HttpClient with the auth interceptor, and Auth0 (FE16) for Google sign-in.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -395,6 +415,12 @@
                     </td>
                 </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Google Maps Platform key (restricted to <a href="http://localhost:4200">http://localhost:4200</a> in Google Cloud)</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -431,12 +457,18 @@
   { path: &#x27;admin/stations&#x27;, component: AdminStations, canActivate: [adminGuard] },
   { path: &#x27;admin/reports&#x27;, component: AdminReports, canActivate: [adminGuard] },
   { path: &#x27;admin/stations/:id&#x27;, component: AdminLockers, canActivate: [adminGuard] },
-  { path: &#x27;recommendations&#x27;, component: Recommendations }, 
+  { path: &#x27;recommendations&#x27;, component: Recommendations },
     { path: &#x27;test&#x27;, component: TestWebService }
 ]</code>
                     </td>
                 </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>All pages of the app. Pages for logged-in users use authGuard; admin pages use adminGuard. /test is the FE19 live test page.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>

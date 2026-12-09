@@ -148,6 +148,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Bookings: price estimates, creating, listing, rescheduling and cancelling reservations.</p>
+
+            </p>
 
 
         <section data-compodoc="block-metadata">
@@ -237,12 +244,14 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/app/services/reservation-data.ts:10</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/services/reservation-data.ts:12</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
+                            <div class="io-description"><p>Creates the ReservationData and gives it the services it needs.</p>
+</div>
                             <div>
                                     <b>Parameters :</b>
                                     <table class="params">
@@ -251,6 +260,7 @@
                                                 <td>Name</td>
                                                     <td>Type</td>
                                                 <td>Optional</td>
+                                                    <td>Description</td>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -265,6 +275,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Angular HttpClient (the interceptor adds the token).</p>
+
+                                                        </td>
                                                 </tr>
                                         </tbody>
                                     </table>
@@ -300,14 +314,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="43"
-                                    class="link-to-prism">src/app/services/reservation-data.ts:43</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="66"
+                                    class="link-to-prism">src/app/services/reservation-data.ts:66</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>PATCH /reservations/{id}/cancel</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -318,6 +334,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -332,6 +349,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>ID of the item</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -367,14 +388,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="24"
-                                    class="link-to-prism">src/app/services/reservation-data.ts:24</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="40"
+                                    class="link-to-prism">src/app/services/reservation-data.ts:40</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>POST /reservations - book a locker (the interceptor adds the token)</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -385,6 +408,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -399,6 +423,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Locker ID, e.g. LCK0001</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>start</td>
@@ -411,6 +439,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Start time, e.g. 2026-12-20T10:00:00Z</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>end</td>
@@ -423,6 +455,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>End time, e.g. 2026-12-20T12:00:00Z</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -458,14 +494,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="32"
-                                    class="link-to-prism">src/app/services/reservation-data.ts:32</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="52"
+                                    class="link-to-prism">src/app/services/reservation-data.ts:52</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>GET /reservations?pn=1&amp;ps=5&amp;status=confirmed - my bookings</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -476,6 +514,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -490,6 +529,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Page number (1 = first page)</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>status</td>
@@ -502,6 +545,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Booking status, or an empty string for all</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -537,14 +584,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="15"
-                                    class="link-to-prism">src/app/services/reservation-data.ts:15</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="26"
+                                    class="link-to-prism">src/app/services/reservation-data.ts:26</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>GET /pricing/estimate?locker_id=...&amp;start=...&amp;end=... (public)</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -555,6 +604,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -569,6 +619,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Locker ID, e.g. LCK0001</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>start</td>
@@ -581,6 +635,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Start time, e.g. 2026-12-20T10:00:00Z</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>end</td>
@@ -593,6 +651,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>End time, e.g. 2026-12-20T12:00:00Z</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -628,14 +690,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="48"
-                                    class="link-to-prism">src/app/services/reservation-data.ts:48</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="76"
+                                    class="link-to-prism">src/app/services/reservation-data.ts:76</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>PUT /reservations/{id} - move the booking to a new time</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -646,6 +710,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -660,6 +725,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>ID of the item</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>start</td>
@@ -672,6 +741,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Start time, e.g. 2026-12-20T10:00:00Z</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>end</td>
@@ -684,6 +757,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>End time, e.g. 2026-12-20T12:00:00Z</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -730,10 +807,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/app/services/reservation-data.ts:10</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/services/reservation-data.ts:12</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Base URL of the Flask API.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -747,16 +830,27 @@
 import { HttpClient, HttpParams } from &#x27;@angular/common/http&#x27;;
 import { Observable } from &#x27;rxjs&#x27;;
 
+/** Bookings: price estimates, creating, listing, rescheduling and cancelling reservations. */
 @Injectable({
   providedIn: &#x27;root&#x27;
 })
 export class ReservationData {
 
+  /** Base URL of the Flask API. */
   apiUrl: string &#x3D; &#x27;http://127.0.0.1:5001/api/v1.0&#x27;;
 
+  /**
+   * Creates the ReservationData and gives it the services it needs.
+   * @param http Angular HttpClient (the interceptor adds the token).
+   */
   constructor(private http: HttpClient) { }
 
-  // GET /pricing/estimate?locker_id&#x3D;...&amp;start&#x3D;...&amp;end&#x3D;... (public)
+  /**
+   * GET /pricing/estimate?locker_id&#x3D;...&amp;start&#x3D;...&amp;end&#x3D;... (public)
+   * @param lockerId Locker ID, e.g. LCK0001
+   * @param start Start time, e.g. 2026-12-20T10:00:00Z
+   * @param end End time, e.g. 2026-12-20T12:00:00Z
+   */
   getPriceEstimate(lockerId: string, start: string, end: string): Observable&lt;any&gt; {
     const params &#x3D; new HttpParams()
       .set(&#x27;locker_id&#x27;, lockerId)
@@ -765,7 +859,12 @@ export class ReservationData {
     return this.http.get&lt;any&gt;(this.apiUrl + &#x27;/pricing/estimate&#x27;, { params });
   }
 
-  // POST /reservations - book a locker (the interceptor adds the token)
+  /**
+   * POST /reservations - book a locker (the interceptor adds the token)
+   * @param lockerId Locker ID, e.g. LCK0001
+   * @param start Start time, e.g. 2026-12-20T10:00:00Z
+   * @param end End time, e.g. 2026-12-20T12:00:00Z
+   */
   createReservation(lockerId: string, start: string, end: string): Observable&lt;any&gt; {
     const formData &#x3D; new FormData();
     formData.append(&#x27;locker_id&#x27;, lockerId);
@@ -773,7 +872,11 @@ export class ReservationData {
     formData.append(&#x27;end_time&#x27;, end);
     return this.http.post&lt;any&gt;(this.apiUrl + &#x27;/reservations&#x27;, formData);
   }
-    // GET /reservations?pn&#x3D;1&amp;ps&#x3D;5&amp;status&#x3D;confirmed - my bookings
+    /**
+     * GET /reservations?pn&#x3D;1&amp;ps&#x3D;5&amp;status&#x3D;confirmed - my bookings
+     * @param page Page number (1 &#x3D; first page)
+     * @param status Booking status, or an empty string for all
+     */
   getMyReservations(page: number, status: string): Observable&lt;any&gt; {
     let params &#x3D; new HttpParams()
       .set(&#x27;pn&#x27;, page)
@@ -784,12 +887,20 @@ export class ReservationData {
     return this.http.get&lt;any&gt;(this.apiUrl + &#x27;/reservations&#x27;, { params });
   }
 
-  // PATCH /reservations/{id}/cancel
+  /**
+   * PATCH /reservations/{id}/cancel
+   * @param id ID of the item
+   */
   cancelReservation(id: string): Observable&lt;any&gt; {
     return this.http.patch&lt;any&gt;(this.apiUrl + &#x27;/reservations/&#x27; + id + &#x27;/cancel&#x27;, null);
   }
 
-  // PUT /reservations/{id} - move the booking to a new time
+  /**
+   * PUT /reservations/{id} - move the booking to a new time
+   * @param id ID of the item
+   * @param start Start time, e.g. 2026-12-20T10:00:00Z
+   * @param end End time, e.g. 2026-12-20T12:00:00Z
+   */
   rescheduleReservation(id: string, start: string, end: string): Observable&lt;any&gt; {
     const formData &#x3D; new FormData();
     formData.append(&#x27;start_time&#x27;, start);

@@ -3,8 +3,9 @@ import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { DatePipe, NgClass } from '@angular/common';
 import { ReservationData } from '../../services/reservation-data';
-import { SessionData } from '../../services/session-data';            // NEW
+import { SessionData } from '../../services/session-data';
 
+/** My bookings: filter, reschedule, cancel, deposit a parcel and collect it with the pickup code. */
 @Component({
   selector: 'app-my-bookings',
   imports: [RouterModule, FormsModule, DatePipe, NgClass],
@@ -13,42 +14,67 @@ import { SessionData } from '../../services/session-data';            // NEW
 })
 export class MyBookings {
 
+  /** Bookings on the current page. */
   reservations: any = [];
+  /** Current page number. */
   page: number = 1;
+  /** Number of pages from the API. */
   totalPages: number = 1;
+  /** Number of bookings that match the filter. */
   totalResults: number = 0;
+  /** Chosen status filter ('' = all). */
   statusFilter: string = '';
+  /** Red message for API errors. */
   errorMessage: string = '';
+  /** Green message after an action. */
   successMessage: string = '';
 
+  /** Statuses for the filter list. */
   statuses: string[] = ['confirmed', 'active', 'completed', 'cancelled', 'expired'];
 
-  // Reschedule form (shown under one booking at a time)
+  /** Reschedule form (shown under one booking at a time) */
   editingId: string = '';
+  /** New date in the reschedule form. */
   editDate: string = '';
+  /** New start hour in the reschedule form. */
   editHour: number = 10;
+  /** New length in the reschedule form. */
   editHours: number = 2;
+  /** Message when rescheduling fails. */
   editError: string = '';
+  /** Hours 0-23 for the time list. */
   hourOptions: number[] = Array.from({ length: 24 }, (_, i) => i);
+  /** Booking lengths the user can choose. */
   durationOptions: number[] = [1, 2, 3, 4, 6, 8, 12, 24];
 
-  // NEW - deposit: the pickup code is shown ONCE, at the top of the page
+  /** deposit: the pickup code is shown ONCE, at the top of the page */
   pickupCode: string = '';
+  /** Booking the shown pickup code belongs to. */
   pickupBookingId: string = '';
+  /** When the pickup code stops working. */
   codeExpiresAt: string = '';
 
-  // NEW - collect form (shown under one booking at a time)
+  /** collect form (shown under one booking at a time) */
   collectingId: string = '';
+  /** Pickup code typed in the collect form. */
   codeInput: string = '';
+  /** Message when collecting fails (wrong code, expired, locked). */
   collectError: string = '';
 
+  /**
+   * Creates the MyBookings and gives it the services it needs.
+   * @param reservationData Bookings
+   * @param sessionData Deposit and collect
+   */
   constructor(private reservationData: ReservationData,
-              private sessionData: SessionData) { }                   // NEW
+              private sessionData: SessionData) { }
 
+  /** Loads the first page of bookings. */
   ngOnInit() {
     this.loadReservations();
   }
 
+  /** GET /reservations for the current page and filter. */
   loadReservations() {
     this.errorMessage = '';
     this.reservationData.getMyReservations(this.page, this.statusFilter).subscribe({
@@ -63,11 +89,13 @@ export class MyBookings {
     });
   }
 
+  /** Goes back to page 1 with the chosen status. */
   applyFilter() {
     this.page = 1;
     this.loadReservations();
   }
 
+  /** Goes to the next page (if there is one). */
   nextPage() {
     if (this.page < this.totalPages) {
       this.page = this.page + 1;
@@ -75,6 +103,7 @@ export class MyBookings {
     }
   }
 
+  /** Goes to the previous page (if there is one). */
   previousPage() {
     if (this.page > 1) {
       this.page = this.page - 1;
@@ -82,12 +111,18 @@ export class MyBookings {
     }
   }
 
-  // Same rule as the API: only confirmed bookings that have not started
+  /**
+   * Same rule as the API: only confirmed bookings that have not started
+   * @param reservation The booking from the list
+   */
   canChange(reservation: any): boolean {
     return reservation.status === 'confirmed' && new Date(reservation.start_time) > new Date();
   }
 
-  // NEW - same rule as the API: deposit opens 60 minutes before the start, until the end
+  /**
+   * same rule as the API: deposit opens 60 minutes before the start, until the end
+   * @param reservation The booking from the list
+   */
   canDeposit(reservation: any): boolean {
     const now = new Date().getTime();
     const opens = new Date(reservation.start_time).getTime() - 60 * 60 * 1000;
@@ -95,7 +130,10 @@ export class MyBookings {
     return reservation.status === 'confirmed' && now >= opens && now < ends;
   }
 
-  // PATCH /reservations/{id}/cancel
+  /**
+   * PATCH /reservations/{id}/cancel
+   * @param reservation The booking from the list
+   */
   cancel(reservation: any) {
     if (!confirm('Cancel booking ' + reservation.reservation_id + '?')) {
       return;
@@ -112,7 +150,10 @@ export class MyBookings {
     });
   }
 
-  // Open the reschedule form, filled with the booking's current time
+  /**
+   * Open the reschedule form, filled with the booking's current time
+   * @param reservation The booking from the list
+   */
   startReschedule(reservation: any) {
     const start = new Date(reservation.start_time);
     this.editingId = reservation.reservation_id;
@@ -123,11 +164,15 @@ export class MyBookings {
     this.successMessage = '';
   }
 
+  /** Closes the reschedule form. */
   closeReschedule() {
     this.editingId = '';
   }
 
-  // PUT /reservations/{id}
+  /**
+   * PUT /reservations/{id}
+   * @param reservation The booking from the list
+   */
   saveReschedule(reservation: any) {
     const start = new Date(this.editDate + 'T00:00:00');
     start.setHours(this.editHour);
@@ -148,7 +193,10 @@ export class MyBookings {
     });
   }
 
-  // NEW - POST /reservations/{id}/deposit
+  /**
+   * POST /reservations/{id}/deposit
+   * @param reservation The booking from the list
+   */
   deposit(reservation: any) {
     this.successMessage = '';
     this.errorMessage = '';
@@ -167,13 +215,16 @@ export class MyBookings {
     });
   }
 
-  // NEW - hide the code after the user has written it down
+  /** hide the code after the user has written it down */
   hideCode() {
     this.pickupCode = '';
     this.pickupBookingId = '';
   }
 
-  // NEW - open the collect form for one booking
+  /**
+   * open the collect form for one booking
+   * @param reservation The booking from the list
+   */
   startCollect(reservation: any) {
     this.collectingId = reservation.reservation_id;
     this.codeInput = '';
@@ -181,7 +232,10 @@ export class MyBookings {
     this.successMessage = '';
   }
 
-  // NEW - POST /reservations/{id}/collect
+  /**
+   * POST /reservations/{id}/collect
+   * @param reservation The booking from the list
+   */
   collect(reservation: any) {
     // Check the format before calling the API: exactly 6 digits
     if (!/^\d{6}$/.test(this.codeInput)) {
@@ -207,7 +261,10 @@ export class MyBookings {
     });
   }
 
-  // Bootstrap colour for each status badge
+  /**
+   * Bootstrap colour for each status badge
+   * @param status Booking status, or an empty string for all
+   */
   statusClass(status: string): string {
     switch (status) {
       case 'confirmed': return 'bg-primary';
@@ -218,16 +275,31 @@ export class MyBookings {
     }
   }
 
+  /**
+   * Returns the time in the API's format, e.g. 2026-11-22T10:00:00Z
+   * @param date The date
+   * @returns The time in the API's format, e.g. 2026-11-22T10:00:00Z
+   */
   toApiTime(date: Date): string {
     return date.toISOString().replace('.000Z', 'Z');
   }
 
+  /**
+   * Returns the date as YYYY-MM-DD for a date input.
+   * @param date The date
+   * @returns The date as YYYY-MM-DD for a date input.
+   */
   toDateInput(date: Date): string {
     const month = String(date.getMonth() + 1).padStart(2, '0');
     const day = String(date.getDate()).padStart(2, '0');
     return date.getFullYear() + '-' + month + '-' + day;
   }
 
+  /**
+   * Returns pence as pounds, e.g. 450 -> '£4.50'
+   * @param pence Amount in pence
+   * @returns Pence as pounds, e.g. 450 -> '£4.50'
+   */
   pounds(pence: number): string {
     return '£' + (pence / 100).toFixed(2);
   }

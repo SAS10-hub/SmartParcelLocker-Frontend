@@ -4,6 +4,7 @@ import { RouterModule } from '@angular/router';
 import { StationData } from '../../services/station-data';
 import { AdminData } from '../../services/admin-data';
 
+/** Admin: list, add, edit and delete stations. */
 @Component({
   selector: 'app-admin-stations',
   imports: [FormsModule, RouterModule],
@@ -12,20 +13,31 @@ import { AdminData } from '../../services/admin-data';
 })
 export class AdminStations {
 
+  /** Stations on the current page. */
   stations: any = [];
+  /** Current page number. */
   page: number = 1;
+  /** Number of pages from the API. */
   totalPages: number = 1;
+  /** Number of stations. */
   totalResults: number = 0;
+  /** Green message after saving or deleting. */
   message: string = '';
+  /** Red message when loading or deleting fails. */
   errorMessage: string = '';
 
-  // The add / edit form (the same form is used for both)
+  /** The add / edit form (the same form is used for both) */
   showForm: boolean = false;
-  editingId: string = '';          // '' = adding a new station
+  /** '' = adding a new station */
+  editingId: string = '';
+  /** Values in the add / edit form. */
   form: any = this.emptyForm();
+  /** Message when saving fails. */
   formError: string = '';
+  /** True while the form is being saved. */
   saving: boolean = false;
 
+  /** London areas for the area list. */
   areas: string[] = [
     'Battersea', 'Brixton', 'Camden Town', 'Canary Wharf', 'Clapham', 'Croydon',
     'Ealing', 'Finsbury Park', 'Fulham', 'Greenwich', 'Hackney', 'Hammersmith',
@@ -34,18 +46,25 @@ export class AdminStations {
     'Soho', 'Stratford', 'Walthamstow', 'Waterloo', 'Wembley', 'Westminster',
     'Whitechapel', 'Wimbledon'
   ];
+  /** Facilities the admin can tick. */
   facilityOptions: string[] = [
     'CCTV', 'Covered canopy', 'Cycle parking', 'Help point', 'Lighting', 'Step-free access'
   ];
 
+  /**
+   * Creates the AdminStations and gives it the services it needs.
+   * @param stationData Loads the stations
+   * @param adminData Create, update and delete
+   */
   constructor(private stationData: StationData,
               private adminData: AdminData) { }
 
+  /** Loads the first page of stations. */
   ngOnInit() {
     this.loadStations();
   }
 
-  // GET /stations (the same public list, no filters)
+  /** GET /stations (the same public list, no filters) */
   loadStations() {
     this.stationData.getStations(this.page, {}).subscribe({
       next: (response: any) => {
@@ -59,6 +78,10 @@ export class AdminStations {
     });
   }
 
+  /**
+   * Returns a blank form for a new station (central London, open 24 hours).
+   * @returns A blank form for a new station (central London, open 24 hours).
+   */
   emptyForm() {
     return {
       name: '', area: '', address: '',
@@ -68,7 +91,7 @@ export class AdminStations {
     };
   }
 
-  // "Add station" button
+  /** "Add station" button */
   startCreate() {
     this.editingId = '';
     this.form = this.emptyForm();
@@ -77,7 +100,10 @@ export class AdminStations {
     this.showForm = true;
   }
 
-  // "Edit" button: fill the form with this station's details
+  /**
+   * "Edit" button: fill the form with this station's details
+   * @param station The station from the list
+   */
   startEdit(station: any) {
     this.editingId = station.station_id;
     this.form = {
@@ -97,11 +123,16 @@ export class AdminStations {
     window.scrollTo(0, 0);                      // the form is at the top
   }
 
+  /** Hides the add / edit form. */
   closeForm() {
     this.showForm = false;
   }
 
-  // Tick / untick a facility checkbox
+  /**
+   * Tick / untick a facility checkbox
+   * @param facility Facility name
+   * @param checked True when the box is ticked
+   */
   toggleFacility(facility: string, checked: boolean) {
     if (checked) {
       this.form.facilities.push(facility);
@@ -110,7 +141,7 @@ export class AdminStations {
     }
   }
 
-  // POST /stations (new) or PUT /stations/{id} (edit)
+  /** POST /stations (new) or PUT /stations/{id} (edit) */
   save() {
     // Field names exactly as the API's read_station_form() expects
     const fields: any = {
@@ -150,7 +181,10 @@ export class AdminStations {
     });
   }
 
-  // DELETE /stations/{id}
+  /**
+   * DELETE /stations/{id}
+   * @param station The station from the list
+   */
   remove(station: any) {
     if (!confirm('Delete station ' + station.station_id + ' (' + station.name + ')?')) {
       return;
@@ -169,6 +203,7 @@ export class AdminStations {
     });
   }
 
+  /** Goes to the next page (if there is one). */
   nextPage() {
     if (this.page < this.totalPages) {
       this.page = this.page + 1;
@@ -176,6 +211,7 @@ export class AdminStations {
     }
   }
 
+  /** Goes to the previous page (if there is one). */
   previousPage() {
     if (this.page > 1) {
       this.page = this.page - 1;

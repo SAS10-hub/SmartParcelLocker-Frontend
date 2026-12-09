@@ -151,9 +151,21 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>One station: details, map, route from the user, list of lockers and the booking form.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -453,12 +465,14 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/components/station/station.ts:55</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="80" class="link-to-prism">src/app/components/station/station.ts:80</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
+                            <div class="io-description"><p>Creates the Station and gives it the services it needs.</p>
+</div>
                             <div>
                                     <b>Parameters :</b>
                                     <table class="params">
@@ -467,6 +481,7 @@
                                                 <td>Name</td>
                                                     <td>Type</td>
                                                 <td>Optional</td>
+                                                    <td>Description</td>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -481,6 +496,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Loads the station</p>
+
+                                                        </td>
                                                 </tr>
                                                 <tr>
                                                         <td>reservationData</td>
@@ -493,6 +512,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Prices and bookings</p>
+
+                                                        </td>
                                                 </tr>
                                                 <tr>
                                                         <td>routeData</td>
@@ -505,6 +528,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Google Routes API</p>
+
+                                                        </td>
                                                 </tr>
                                                 <tr>
                                                         <td>zone</td>
@@ -517,6 +544,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Updates the page after the browser gives a location</p>
+
+                                                        </td>
                                                 </tr>
                                                 <tr>
                                                         <td>auth</td>
@@ -529,6 +560,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Checks if the user is logged in</p>
+
+                                                        </td>
                                                 </tr>
                                                 <tr>
                                                         <td>route</td>
@@ -541,6 +576,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Gives the station ID from the URL</p>
+
+                                                        </td>
                                                 </tr>
                                         </tbody>
                                     </table>
@@ -580,14 +619,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="227"
-                                    class="link-to-prism">src/app/components/station/station.ts:227</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="268"
+                                    class="link-to-prism">src/app/components/station/station.ts:268</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Turn the chosen date + hour + duration into the API&#39;s time format</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>    <code>{ start: string; end: string; }</code>
@@ -617,14 +658,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="191"
-                                    class="link-to-prism">src/app/components/station/station.ts:191</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="232"
+                                    class="link-to-prism">src/app/components/station/station.ts:232</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>GET /pricing/estimate</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -654,14 +697,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="175"
-                                    class="link-to-prism">src/app/components/station/station.ts:175</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="216"
+                                    class="link-to-prism">src/app/components/station/station.ts:216</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>&quot;Book&quot; button on a locker row</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -672,6 +717,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -686,6 +732,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The locker from the list</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -721,14 +771,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="207"
-                                    class="link-to-prism">src/app/components/station/station.ts:207</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="248"
+                                    class="link-to-prism">src/app/components/station/station.ts:248</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>POST /reservations</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -758,14 +810,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="124"
-                                    class="link-to-prism">src/app/components/station/station.ts:124</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="162"
+                                    class="link-to-prism">src/app/components/station/station.ts:162</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Route step 2: get the route from Google and draw it on our map</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -776,6 +830,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -790,6 +845,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Start point { lat, lng }</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -825,14 +884,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="64"
-                                    class="link-to-prism">src/app/components/station/station.ts:64</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="99"
+                                    class="link-to-prism">src/app/components/station/station.ts:99</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Loads the station from the ID in the URL and sets up the map and date limits.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -862,14 +923,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="247"
-                                    class="link-to-prism">src/app/components/station/station.ts:247</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="297"
+                                    class="link-to-prism">src/app/components/station/station.ts:297</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>450 pence -&gt; &quot;£4.50&quot;</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -880,6 +943,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -894,6 +958,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Amount in pence</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -929,14 +997,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="185"
-                                    class="link-to-prism">src/app/components/station/station.ts:185</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="226"
+                                    class="link-to-prism">src/app/components/station/station.ts:226</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Any change to the form means the old price is out of date</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -966,14 +1036,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="94"
-                                    class="link-to-prism">src/app/components/station/station.ts:94</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="129"
+                                    class="link-to-prism">src/app/components/station/station.ts:129</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Route step 1: ask the browser for the user&#39;s location</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -1003,14 +1075,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="235"
-                                    class="link-to-prism">src/app/components/station/station.ts:235</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="279"
+                                    class="link-to-prism">src/app/components/station/station.ts:279</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>2026-11-22T10:00:00.000Z  -&gt;  2026-11-22T10:00:00Z</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -1021,6 +1095,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1035,6 +1110,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The date</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1070,14 +1149,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="240"
-                                    class="link-to-prism">src/app/components/station/station.ts:240</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="287"
+                                    class="link-to-prism">src/app/components/station/station.ts:287</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Date -&gt; &quot;YYYY-MM-DD&quot; for <input type="date"></p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -1088,6 +1169,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1102,6 +1184,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The date</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1144,10 +1230,15 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="61" class="link-to-prism">src/app/components/station/station.ts:61</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="95" class="link-to-prism">src/app/components/station/station.ts:95</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description">Checks if the user is logged in</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1175,10 +1266,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/components/station/station.ts:44</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">src/app/components/station/station.ts:59</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Chosen booking date (YYYY-MM-DD).</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1206,10 +1303,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/components/station/station.ts:48</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="67" class="link-to-prism">src/app/components/station/station.ts:67</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Message when a price or booking fails.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1237,10 +1340,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/components/station/station.ts:49</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="69" class="link-to-prism">src/app/components/station/station.ts:69</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>The new booking after it is confirmed.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1268,10 +1377,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/components/station/station.ts:53</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="76" class="link-to-prism">src/app/components/station/station.ts:76</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Booking lengths the user can choose.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1299,10 +1414,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/components/station/station.ts:19</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/components/station/station.ts:22</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Shown when the station is not found.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1330,10 +1451,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/components/station/station.ts:47</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="65" class="link-to-prism">src/app/components/station/station.ts:65</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Price estimate from the API.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1361,10 +1488,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/components/station/station.ts:52</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="74" class="link-to-prism">src/app/components/station/station.ts:74</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>0 - 23</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1392,10 +1525,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/components/station/station.ts:46</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">src/app/components/station/station.ts:63</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Chosen length of the booking in hours.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1423,10 +1562,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/components/station/station.ts:25</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/components/station/station.ts:31</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Station latitude.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1454,10 +1599,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/components/station/station.ts:26</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/station/station.ts:33</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Station longitude.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1485,10 +1636,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/components/station/station.ts:50</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="71" class="link-to-prism">src/app/components/station/station.ts:71</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>True while the booking is being sent.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1521,10 +1678,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/components/station/station.ts:22</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/components/station/station.ts:25</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Google Map (FE14): settings and markers</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1552,10 +1715,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/components/station/station.ts:24</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/components/station/station.ts:29</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Map markers: the station, and &#39;You are here&#39; after a route.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1583,10 +1752,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/components/station/station.ts:23</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/components/station/station.ts:27</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Google Map settings (centre, zoom, map ID).</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1614,10 +1789,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/components/station/station.ts:55</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="80" class="link-to-prism">src/app/components/station/station.ts:80</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Latest booking date (90 days ahead, API rule).</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1645,10 +1826,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/components/station/station.ts:54</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="78" class="link-to-prism">src/app/components/station/station.ts:78</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Earliest booking date (today).</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1676,10 +1863,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/station/station.ts:36</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/components/station/station.ts:46</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Colour and width of the route line.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1707,10 +1900,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/components/station/station.ts:35</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/components/station/station.ts:44</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Points of the route line drawn on the map.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1738,10 +1937,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/components/station/station.ts:37</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/components/station/station.ts:48</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>step-by-step directions</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1769,10 +1974,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/components/station/station.ts:39</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/components/station/station.ts:52</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Shown when no route can be found.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1800,10 +2011,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/components/station/station.ts:38</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/components/station/station.ts:50</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Route summary, e.g. &#39;2.3 km - 28 min&#39;.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1831,10 +2048,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/components/station/station.ts:40</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/components/station/station.ts:54</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>True while waiting for the location or the route.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1862,10 +2085,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/components/station/station.ts:43</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/components/station/station.ts:57</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Booking form</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1893,10 +2122,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/components/station/station.ts:45</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="61" class="link-to-prism">src/app/components/station/station.ts:61</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Chosen start hour (0-23).</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1924,10 +2159,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/components/station/station.ts:18</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/components/station/station.ts:20</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>The station from the API, with its lockers.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1955,10 +2196,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/components/station/station.ts:29</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/station/station.ts:36</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Route: directions shown on our own map (Google Routes API)</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1990,10 +2237,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/components/station/station.ts:30</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/components/station/station.ts:38</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Travel modes for the route: walking, public transport, driving.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -2012,6 +2265,7 @@ import { ReservationData } from &#x27;../../services/reservation-data&#x27;;
 import { RouteData } from &#x27;../../services/route-data&#x27;;
 import { Auth } from &#x27;../../services/auth&#x27;;
 
+/** One station: details, map, route from the user, list of lockers and the booking form. */
 @Component({
   selector: &#x27;app-station&#x27;,
   imports: [RouterModule, FormsModule, GoogleMapsModule],
@@ -2020,45 +2274,78 @@ import { Auth } from &#x27;../../services/auth&#x27;;
 })
 export class Station {
 
+  /** The station from the API, with its lockers. */
   station: any &#x3D; null;
+  /** Shown when the station is not found. */
   errorMessage: string &#x3D; &#x27;&#x27;;
 
-  // Google Map (FE14): settings and markers
+  /** Google Map (FE14): settings and markers */
   @ViewChild(GoogleMap) map!: GoogleMap;
+  /** Google Map settings (centre, zoom, map ID). */
   map_options: google.maps.MapOptions &#x3D; {};
+  /** Map markers: the station, and &#x27;You are here&#x27; after a route. */
   map_locations: any[] &#x3D; [];
+  /** Station latitude. */
   lat: number &#x3D; 0;
+  /** Station longitude. */
   lng: number &#x3D; 0;
 
-  // Route: directions shown on our own map (Google Routes API)
+  /** Route: directions shown on our own map (Google Routes API) */
   travelMode: string &#x3D; &#x27;WALK&#x27;;
+  /** Travel modes for the route: walking, public transport, driving. */
   travelModes: any[] &#x3D; [
     { value: &#x27;WALK&#x27;, label: &#x27;Walking&#x27; },
     { value: &#x27;TRANSIT&#x27;, label: &#x27;Public transport&#x27; },
     { value: &#x27;DRIVE&#x27;, label: &#x27;Driving&#x27; }
   ];
+  /** Points of the route line drawn on the map. */
   route_path: google.maps.LatLng[] &#x3D; [];
+  /** Colour and width of the route line. */
   route_options: google.maps.PolylineOptions &#x3D; { strokeColor: &#x27;#0d6efd&#x27;, strokeWeight: 5 };
-  route_steps: any[] &#x3D; [];                       // NEW - step-by-step directions
+  /** step-by-step directions */
+  route_steps: any[] &#x3D; [];
+  /** Route summary, e.g. &#x27;2.3 km - 28 min&#x27;. */
   routeInfo: string &#x3D; &#x27;&#x27;;
+  /** Shown when no route can be found. */
   routeError: string &#x3D; &#x27;&#x27;;
+  /** True while waiting for the location or the route. */
   routeLoading: boolean &#x3D; false;
 
-  // Booking form
+  /** Booking form */
   selectedLocker: any &#x3D; null;
+  /** Chosen booking date (YYYY-MM-DD). */
   bookingDate: string &#x3D; &#x27;&#x27;;
+  /** Chosen start hour (0-23). */
   startHour: number &#x3D; 10;
+  /** Chosen length of the booking in hours. */
   hours: number &#x3D; 2;
+  /** Price estimate from the API. */
   estimate: any &#x3D; null;
+  /** Message when a price or booking fails. */
   bookingError: string &#x3D; &#x27;&#x27;;
+  /** The new booking after it is confirmed. */
   bookingResult: any &#x3D; null;
+  /** True while the booking is being sent. */
   loading: boolean &#x3D; false;
 
-  hourOptions: number[] &#x3D; Array.from({ length: 24 }, (_, i) &#x3D;&gt; i);   // 0 - 23
+  /** 0 - 23 */
+  hourOptions: number[] &#x3D; Array.from({ length: 24 }, (_, i) &#x3D;&gt; i);
+  /** Booking lengths the user can choose. */
   durationOptions: number[] &#x3D; [1, 2, 3, 4, 6, 8, 12, 24];
+  /** Earliest booking date (today). */
   minDate: string &#x3D; &#x27;&#x27;;
+  /** Latest booking date (90 days ahead, API rule). */
   maxDate: string &#x3D; &#x27;&#x27;;
 
+  /**
+   * Creates the Station and gives it the services it needs.
+   * @param stationData Loads the station
+   * @param reservationData Prices and bookings
+   * @param routeData Google Routes API
+   * @param zone Updates the page after the browser gives a location
+   * @param auth Checks if the user is logged in
+   * @param route Gives the station ID from the URL
+   */
   constructor(private stationData: StationData,
               private reservationData: ReservationData,
               private routeData: RouteData,
@@ -2066,6 +2353,7 @@ export class Station {
               public auth: Auth,
               private route: ActivatedRoute) { }
 
+  /** Loads the station from the ID in the URL and sets up the map and date limits. */
   ngOnInit() {
     const id &#x3D; this.route.snapshot.paramMap.get(&#x27;id&#x27;);
 
@@ -2095,11 +2383,11 @@ export class Station {
     this.maxDate &#x3D; this.toDateInput(new Date(today.getTime() + 89 * 24 * 3600 * 1000));
   }
 
-  // Route step 1: ask the browser for the user&#x27;s location
+  /** Route step 1: ask the browser for the user&#x27;s location */
   showRoute() {
     this.routeError &#x3D; &#x27;&#x27;;
     this.routeInfo &#x3D; &#x27;&#x27;;
-    this.route_steps &#x3D; [];                       // NEW - clear the old steps
+    this.route_steps &#x3D; [];                       // clear the old steps
 
     if (!navigator.geolocation) {
       this.routeError &#x3D; &#x27;Your browser cannot share your location.&#x27;;
@@ -2121,11 +2409,14 @@ export class Station {
           this.routeError &#x3D; &#x27;Please allow location access to see the route.&#x27;;
         });
       },
-      { timeout: 10000 }                         // NEW - give up after 10 seconds
+      { timeout: 10000 }                         // give up after 10 seconds
     );
   }
 
-  // Route step 2: get the route from Google and draw it on our map
+  /**
+   * Route step 2: get the route from Google and draw it on our map
+   * @param from Start point { lat, lng }
+   */
   loadRoute(from: any) {
     const to &#x3D; { lat: this.lat, lng: this.lng };
 
@@ -2155,7 +2446,7 @@ export class Station {
         const minutes &#x3D; Math.round(parseInt(route.duration) / 60);
         this.routeInfo &#x3D; km + &#x27; km · &#x27; + minutes + &#x27; min&#x27;;
 
-        // NEW - step-by-step directions, e.g. &quot;Turn left onto Camden Rd&quot; - 200 m
+        // step-by-step directions, e.g. &quot;Turn left onto Camden Rd&quot; - 200 m
         const steps &#x3D; route.legs?.[0]?.steps || [];
         this.route_steps &#x3D; steps
           .filter((step: any) &#x3D;&gt; step.navigationInstruction?.instructions)
@@ -2176,7 +2467,10 @@ export class Station {
     });
   }
 
-  // &quot;Book&quot; button on a locker row
+  /**
+   * &quot;Book&quot; button on a locker row
+   * @param locker The locker from the list
+   */
   chooseLocker(locker: any) {
     this.selectedLocker &#x3D; locker;
     this.estimate &#x3D; null;
@@ -2186,13 +2480,13 @@ export class Station {
     this.bookingDate &#x3D; this.toDateInput(new Date(Date.now() + 24 * 3600 * 1000));
   }
 
-  // Any change to the form means the old price is out of date
+  /** Any change to the form means the old price is out of date */
   resetEstimate() {
     this.estimate &#x3D; null;
     this.bookingError &#x3D; &#x27;&#x27;;
   }
 
-  // GET /pricing/estimate
+  /** GET /pricing/estimate */
   checkPrice() {
     const times &#x3D; this.buildTimes();
     this.bookingError &#x3D; &#x27;&#x27;;
@@ -2208,7 +2502,7 @@ export class Station {
       });
   }
 
-  // POST /reservations
+  /** POST /reservations */
   confirmBooking() {
     const times &#x3D; this.buildTimes();
     this.loading &#x3D; true;
@@ -2228,7 +2522,7 @@ export class Station {
       });
   }
 
-  // Turn the chosen date + hour + duration into the API&#x27;s time format
+  /** Turn the chosen date + hour + duration into the API&#x27;s time format */
   buildTimes() {
     const start &#x3D; new Date(this.bookingDate + &#x27;T00:00:00&#x27;);   // local time
     start.setHours(this.startHour);
@@ -2236,19 +2530,28 @@ export class Station {
     return { start: this.toApiTime(start), end: this.toApiTime(end) };
   }
 
-  // 2026-11-22T10:00:00.000Z  -&gt;  2026-11-22T10:00:00Z
+  /**
+   * 2026-11-22T10:00:00.000Z  -&gt;  2026-11-22T10:00:00Z
+   * @param date The date
+   */
   toApiTime(date: Date): string {
     return date.toISOString().replace(&#x27;.000Z&#x27;, &#x27;Z&#x27;);
   }
 
-  // Date -&gt; &quot;YYYY-MM-DD&quot; for &lt;input type&#x3D;&quot;date&quot;&gt;
+  /**
+   * Date -&gt; &quot;YYYY-MM-DD&quot; for &lt;input type&#x3D;&quot;date&quot;&gt;
+   * @param date The date
+   */
   toDateInput(date: Date): string {
     const month &#x3D; String(date.getMonth() + 1).padStart(2, &#x27;0&#x27;);
     const day &#x3D; String(date.getDate()).padStart(2, &#x27;0&#x27;);
     return date.getFullYear() + &#x27;-&#x27; + month + &#x27;-&#x27; + day;
   }
 
-  // 450 pence -&gt; &quot;£4.50&quot;
+  /**
+   * 450 pence -&gt; &quot;£4.50&quot;
+   * @param pence Amount in pence
+   */
   pounds(pence: number): string {
     return &#x27;£&#x27; + (pence / 100).toFixed(2);
   }

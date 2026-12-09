@@ -5,6 +5,7 @@ import { AuthService } from '@auth0/auth0-angular';
 import { filter, take } from 'rxjs';
 import { Auth } from '../../services/auth';
 
+/** Login page: email and password (Basic Auth), or Continue with Google through Auth0. */
 @Component({
   selector: 'app-login',
   imports: [FormsModule, RouterModule],
@@ -13,18 +14,32 @@ import { Auth } from '../../services/auth';
 })
 export class Login {
 
+  /** Email typed in the form. */
   email: string = '';
+  /** Password typed in the form. */
   password: string = '';
+  /** Red message, e.g. wrong password or session expired. */
   errorMessage: string = '';
+  /** Green message, e.g. after registering. */
   successMessage: string = '';
+  /** True while waiting for the API. */
   loading: boolean = false;
+  /** Page to open after logging in (set by the guard). */
   returnUrl: string = '/stations';
 
+  /**
+   * Creates the Login and gives it the services it needs.
+   * @param auth Our login service
+   * @param auth0 Auth0 service for Google sign-in
+   * @param router Used to go to returnUrl
+   * @param route Gives the query parameters (registered, expired, returnUrl)
+   */
   constructor(private auth: Auth,
               public auth0: AuthService,     // Auth0 (FE16) - Google sign-in
               private router: Router,
               private route: ActivatedRoute) { }
 
+  /** Reads the query parameters and, when back from Google, swaps the Auth0 token for our own. */
   ngOnInit() {
     // Coming from the Register page: /login?registered=true
     if (this.route.snapshot.queryParamMap.get('registered')) {
@@ -115,7 +130,11 @@ export class Login {
     });
   }
 
-  /** Same for both logins: save token, get name for navbar, go on. */
+  /**
+   * Same for both logins: save token, get name for navbar, go on.
+   * @param response Reply from the API
+   * @param returnUrl Page to open next
+   */
   finishLogin(response: any, returnUrl: string) {
     this.auth.saveLogin(response.token, response.role);
     this.auth.getProfile().subscribe({

@@ -2,16 +2,25 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
+/** Finds the best lockers near a location for a chosen time (GET /recommendations). */
 @Injectable({
   providedIn: 'root'
 })
 export class RecommendationData {
 
+  /** Base URL of the Flask API. */
   apiUrl: string = 'http://127.0.0.1:5001/api/v1.0';
 
+  /**
+   * Creates the RecommendationData and gives it the services it needs.
+   * @param http Angular HttpClient used for the request.
+   */
   constructor(private http: HttpClient) { }
 
-  // GET /recommendations?lat=..&lng=..&start=..&end=..&priority=..&max_distance_km=..&limit=..&size=..
+  /**
+   * GET /recommendations?lat=..&lng=..&start=..&end=..&priority=..&max_distance_km=..&limit=..&size=..
+   * @param search Location, times, size, priority and radius
+   */
   getRecommendations(search: any): Observable<any> {
     let params = new HttpParams()
       .set('lat', search.lat)

@@ -148,6 +148,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Gets directions from the Google Routes API so the route can be drawn on our own map.</p>
+
+            </p>
 
 
         <section data-compodoc="block-metadata">
@@ -221,12 +228,14 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/app/services/route-data.ts:11</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/services/route-data.ts:13</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
+                            <div class="io-description"><p>Creates the RouteData and gives it the services it needs.</p>
+</div>
                             <div>
                                     <b>Parameters :</b>
                                     <table class="params">
@@ -235,6 +244,7 @@
                                                 <td>Name</td>
                                                     <td>Type</td>
                                                 <td>Optional</td>
+                                                    <td>Description</td>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -249,6 +259,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Angular HttpClient used for the POST to Google.</p>
+
+                                                        </td>
                                                 </tr>
                                         </tbody>
                                     </table>
@@ -284,14 +298,17 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="17"
-                                    class="link-to-prism">src/app/services/route-data.ts:17</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="28"
+                                    class="link-to-prism">src/app/services/route-data.ts:28</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>POST to Google Routes API: route from the user to the station
+travelMode: &#39;WALK&#39;, &#39;DRIVE&#39; or &#39;TRANSIT&#39;</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -302,6 +319,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -316,6 +334,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Start point { lat, lng }</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>to</td>
@@ -328,6 +350,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>End point { lat, lng }</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>travelMode</td>
@@ -340,6 +366,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>&#39;WALK&#39;, &#39;DRIVE&#39; or &#39;TRANSIT&#39;</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -386,10 +416,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/app/services/route-data.ts:11</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/services/route-data.ts:13</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Google Routes API endpoint (computeRoutes).</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -404,17 +440,28 @@ import { HttpClient, HttpHeaders } from &#x27;@angular/common/http&#x27;;
 import { Observable } from &#x27;rxjs&#x27;;
 import { GOOGLE_MAPS_KEY } from &#x27;../config&#x27;;
 
+/** Gets directions from the Google Routes API so the route can be drawn on our own map. */
 @Injectable({
   providedIn: &#x27;root&#x27;
 })
 export class RouteData {
 
+  /** Google Routes API endpoint (computeRoutes). */
   routesUrl: string &#x3D; &#x27;https://routes.googleapis.com/directions/v2:computeRoutes&#x27;;
 
+  /**
+   * Creates the RouteData and gives it the services it needs.
+   * @param http Angular HttpClient used for the POST to Google.
+   */
   constructor(private http: HttpClient) { }
 
-  // POST to Google Routes API: route from the user to the station
-  // travelMode: &#x27;WALK&#x27;, &#x27;DRIVE&#x27; or &#x27;TRANSIT&#x27;
+  /**
+   * POST to Google Routes API: route from the user to the station
+   * travelMode: &#x27;WALK&#x27;, &#x27;DRIVE&#x27; or &#x27;TRANSIT&#x27;
+   * @param from Start point { lat, lng }
+   * @param to End point { lat, lng }
+   * @param travelMode &#x27;WALK&#x27;, &#x27;DRIVE&#x27; or &#x27;TRANSIT&#x27;
+   */
   getRoute(from: any, to: any, travelMode: string): Observable&lt;any&gt; {
     const headers &#x3D; new HttpHeaders({
       &#x27;Content-Type&#x27;: &#x27;application/json&#x27;,

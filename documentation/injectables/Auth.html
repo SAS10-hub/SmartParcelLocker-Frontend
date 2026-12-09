@@ -148,6 +148,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Login, register, profile and logout, plus helpers that remember the logged-in user in localStorage.</p>
+
+            </p>
 
 
         <section data-compodoc="block-metadata">
@@ -269,12 +276,14 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/app/services/auth.ts:10</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/services/auth.ts:12</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
+                            <div class="io-description"><p>Creates the Auth and gives it the services it needs.</p>
+</div>
                             <div>
                                     <b>Parameters :</b>
                                     <table class="params">
@@ -283,6 +292,7 @@
                                                 <td>Name</td>
                                                     <td>Type</td>
                                                 <td>Optional</td>
+                                                    <td>Description</td>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -297,6 +307,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Angular HttpClient used for all requests.</p>
+
+                                                        </td>
                                                 </tr>
                                         </tbody>
                                     </table>
@@ -332,14 +346,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="60"
-                                    class="link-to-prism">src/app/services/auth.ts:60</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="88"
+                                    class="link-to-prism">src/app/services/auth.ts:88</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Forgets the logged-in user (token, role, name and login provider).</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -369,19 +385,25 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="71"
-                                    class="link-to-prism">src/app/services/auth.ts:71</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="107"
+                                    class="link-to-prism">src/app/services/auth.ts:107</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Returns the saved user name, or &#39;&#39;.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>The saved user name, or &#39;&#39;.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -406,14 +428,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="40"
-                                    class="link-to-prism">src/app/services/auth.ts:40</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="58"
+                                    class="link-to-prism">src/app/services/auth.ts:58</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>GET /profile - the interceptor adds the token</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>    <code>Observable&lt;any&gt;</code>
@@ -443,19 +467,25 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="67"
-                                    class="link-to-prism">src/app/services/auth.ts:67</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="99"
+                                    class="link-to-prism">src/app/services/auth.ts:99</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Returns the saved API token, or &#39;&#39; when logged out.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>The saved API token, or &#39;&#39; when logged out.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -480,19 +510,25 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="79"
-                                    class="link-to-prism">src/app/services/auth.ts:79</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="123"
+                                    class="link-to-prism">src/app/services/auth.ts:123</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Returns true when the saved role is admin.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>true when the saved role is admin.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -517,14 +553,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="84"
-                                    class="link-to-prism">src/app/services/auth.ts:84</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="128"
+                                    class="link-to-prism">src/app/services/auth.ts:128</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>True if this user signed in with &quot;Continue with Google&quot;</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
@@ -554,19 +592,25 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="75"
-                                    class="link-to-prism">src/app/services/auth.ts:75</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="115"
+                                    class="link-to-prism">src/app/services/auth.ts:115</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Returns true when a token is saved.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>true when a token is saved.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -591,14 +635,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="24"
-                                    class="link-to-prism">src/app/services/auth.ts:24</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="39"
+                                    class="link-to-prism">src/app/services/auth.ts:39</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>POST /login - Basic Auth: &quot;Basic &quot; + base64(&quot;email:password&quot;)</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -609,6 +655,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -623,6 +670,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Email address</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>password</td>
@@ -635,6 +686,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Password</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -670,14 +725,17 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="33"
-                                    class="link-to-prism">src/app/services/auth.ts:33</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="51"
+                                    class="link-to-prism">src/app/services/auth.ts:51</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>POST /login/auth0 - swap the Auth0 (Google) ID token for our own JWT
+ADDED FOR CW2</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -688,6 +746,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -702,6 +761,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>ID token from Auth0 (Google sign-in)</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -737,14 +800,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="45"
-                                    class="link-to-prism">src/app/services/auth.ts:45</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="63"
+                                    class="link-to-prism">src/app/services/auth.ts:63</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>GET /logout - the API blacklists the token</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>    <code>Observable&lt;any&gt;</code>
@@ -774,14 +839,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="15"
-                                    class="link-to-prism">src/app/services/auth.ts:15</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="26"
+                                    class="link-to-prism">src/app/services/auth.ts:26</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>POST /register - create a customer account (form data, as the API expects)</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -792,6 +859,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -806,6 +874,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Name</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>email</td>
@@ -818,6 +890,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Email address</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>password</td>
@@ -830,6 +906,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Password</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -865,14 +945,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="51"
-                                    class="link-to-prism">src/app/services/auth.ts:51</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="74"
+                                    class="link-to-prism">src/app/services/auth.ts:74</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Saves the API token and the user&#39;s role after logging in.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -883,6 +965,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -897,6 +980,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>JWT returned by the API</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>role</td>
@@ -909,6 +996,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>&#39;customer&#39; or &#39;admin&#39;</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -944,14 +1035,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="56"
-                                    class="link-to-prism">src/app/services/auth.ts:56</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="83"
+                                    class="link-to-prism">src/app/services/auth.ts:83</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Saves the user&#39;s name for the navigation bar.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -962,6 +1055,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -976,6 +1070,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Name from GET /profile</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1022,10 +1120,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/app/services/auth.ts:10</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/services/auth.ts:12</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Base URL of the Flask API.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1039,16 +1143,27 @@
 import { HttpClient, HttpHeaders } from &#x27;@angular/common/http&#x27;;
 import { Observable } from &#x27;rxjs&#x27;;
 
+/** Login, register, profile and logout, plus helpers that remember the logged-in user in localStorage. */
 @Injectable({
   providedIn: &#x27;root&#x27;
 })
 export class Auth {
 
+  /** Base URL of the Flask API. */
   apiUrl: string &#x3D; &#x27;http://127.0.0.1:5001/api/v1.0&#x27;;
 
+  /**
+   * Creates the Auth and gives it the services it needs.
+   * @param http Angular HttpClient used for all requests.
+   */
   constructor(private http: HttpClient) { }
 
-  // POST /register - create a customer account (form data, as the API expects)
+  /**
+   * POST /register - create a customer account (form data, as the API expects)
+   * @param name Name
+   * @param email Email address
+   * @param password Password
+   */
   register(name: string, email: string, password: string): Observable&lt;any&gt; {
     const formData &#x3D; new FormData();
     formData.append(&#x27;name&#x27;, name);
@@ -1057,7 +1172,11 @@ export class Auth {
     return this.http.post&lt;any&gt;(this.apiUrl + &#x27;/register&#x27;, formData);
   }
 
-  // POST /login - Basic Auth: &quot;Basic &quot; + base64(&quot;email:password&quot;)
+  /**
+   * POST /login - Basic Auth: &quot;Basic &quot; + base64(&quot;email:password&quot;)
+   * @param email Email address
+   * @param password Password
+   */
   login(email: string, password: string): Observable&lt;any&gt; {
     const headers &#x3D; new HttpHeaders({
       &#x27;Authorization&#x27;: &#x27;Basic &#x27; + btoa(email + &#x27;:&#x27; + password)
@@ -1065,35 +1184,48 @@ export class Auth {
     return this.http.post&lt;any&gt;(this.apiUrl + &#x27;/login&#x27;, null, { headers });
   }
 
-  // POST /login/auth0 - swap the Auth0 (Google) ID token for our own JWT
-  // ADDED FOR CW2
+  /**
+   * POST /login/auth0 - swap the Auth0 (Google) ID token for our own JWT
+   * ADDED FOR CW2
+   * @param idToken ID token from Auth0 (Google sign-in)
+   */
   loginWithAuth0(idToken: string): Observable&lt;any&gt; {
     const formData &#x3D; new FormData();
     formData.append(&#x27;id_token&#x27;, idToken);
     return this.http.post&lt;any&gt;(this.apiUrl + &#x27;/login/auth0&#x27;, formData);
   }
 
-  // GET /profile - the interceptor adds the token
+  /** GET /profile - the interceptor adds the token */
   getProfile(): Observable&lt;any&gt; {
     return this.http.get&lt;any&gt;(this.apiUrl + &#x27;/profile&#x27;);
   }
 
-  // GET /logout - the API blacklists the token
+  /** GET /logout - the API blacklists the token */
   logout(): Observable&lt;any&gt; {
     return this.http.get&lt;any&gt;(this.apiUrl + &#x27;/logout&#x27;);
   }
 
   // ---------- Remember who is logged in (browser storage) ----------
 
+  /**
+   * Saves the API token and the user&#x27;s role after logging in.
+   * @param token JWT returned by the API
+   * @param role &#x27;customer&#x27; or &#x27;admin&#x27;
+   */
   saveLogin(token: string, role: string) {
     localStorage[&#x27;token&#x27;] &#x3D; token;
     localStorage[&#x27;role&#x27;] &#x3D; role;
   }
 
+  /**
+   * Saves the user&#x27;s name for the navigation bar.
+   * @param name Name from GET /profile
+   */
   saveName(name: string) {
     localStorage[&#x27;name&#x27;] &#x3D; name;
   }
 
+  /** Forgets the logged-in user (token, role, name and login provider). */
   clearLogin() {
     localStorage.removeItem(&#x27;token&#x27;);
     localStorage.removeItem(&#x27;role&#x27;);
@@ -1101,23 +1233,39 @@ export class Auth {
     localStorage.removeItem(&#x27;provider&#x27;);
   }
 
+  /**
+   * Returns the saved API token, or &#x27;&#x27; when logged out.
+   * @returns The saved API token, or &#x27;&#x27; when logged out.
+   */
   getToken(): string {
     return localStorage[&#x27;token&#x27;] || &#x27;&#x27;;
   }
 
+  /**
+   * Returns the saved user name, or &#x27;&#x27;.
+   * @returns The saved user name, or &#x27;&#x27;.
+   */
   getName(): string {
     return localStorage[&#x27;name&#x27;] || &#x27;&#x27;;
   }
 
+  /**
+   * Returns true when a token is saved.
+   * @returns true when a token is saved.
+   */
   isLoggedIn(): boolean {
     return !!localStorage[&#x27;token&#x27;];
   }
 
+  /**
+   * Returns true when the saved role is admin.
+   * @returns true when the saved role is admin.
+   */
   isAdmin(): boolean {
     return localStorage[&#x27;role&#x27;] &#x3D;&#x3D;&#x3D; &#x27;admin&#x27;;
   }
 
-  // True if this user signed in with &quot;Continue with Google&quot;
+  /** True if this user signed in with &quot;Continue with Google&quot; */
   isGoogleLogin(): boolean {
     return localStorage[&#x27;provider&#x27;] &#x3D;&#x3D;&#x3D; &#x27;google&#x27;;
   }

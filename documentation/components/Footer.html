@@ -151,9 +151,21 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Footer shown on every page.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -304,10 +316,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/app/components/footer/footer.ts:11</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/components/footer/footer.ts:13</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Current year for the copyright line.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -320,6 +338,7 @@
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
 import { RouterModule } from &#x27;@angular/router&#x27;;
 
+/** Footer shown on every page. */
 @Component({
   selector: &#x27;app-footer&#x27;,
   imports: [RouterModule],
@@ -327,6 +346,7 @@ import { RouterModule } from &#x27;@angular/router&#x27;;
   styleUrl: &#x27;./footer.css&#x27;
 })
 export class Footer {
+  /** Current year for the copyright line. */
   year: number &#x3D; new Date().getFullYear();
 }</code></pre>
     </div>

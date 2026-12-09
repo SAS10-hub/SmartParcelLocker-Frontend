@@ -4,6 +4,7 @@ import { Router, RouterModule } from '@angular/router';
 import { NgClass } from '@angular/common';
 import { Auth } from '../../services/auth';
 
+/** Register page, built with a Reactive Form (FE15). */
 @Component({
   selector: 'app-register',
   imports: [ReactiveFormsModule, RouterModule, NgClass],
@@ -12,14 +13,24 @@ import { Auth } from '../../services/auth';
 })
 export class Register {
 
+  /** Form model: name, email, password and confirmPassword with their validators. */
   registerForm!: FormGroup;
+  /** Message shown when registering fails, e.g. email already registered. */
   errorMessage: string = '';
+  /** True while waiting for the API. */
   loading: boolean = false;
 
+  /**
+   * Creates the Register and gives it the services it needs.
+   * @param formBuilder Builds the reactive form
+   * @param auth Sends the register request
+   * @param router Goes to the login page afterwards
+   */
   constructor(private formBuilder: FormBuilder,
               private auth: Auth,
               private router: Router) { }
 
+  /** Builds the form with the same rules as the API. */
   ngOnInit() {
     // The form model: each field with its starting value and validation rules
     // (the same rules as the API's register_user() in auth.py)
@@ -31,19 +42,23 @@ export class Register {
     });
   }
 
-  // True when a field is invalid AND the user has already left it (FE15)
+  /**
+   * True when a field is invalid AND the user has already left it (FE15)
+   * @param control Name of the form field
+   */
   isInvalid(control: string): boolean {
     return this.registerForm.controls[control].invalid &&
            this.registerForm.controls[control].touched;
   }
 
-  // True when both passwords are filled in but different
+  /** True when both passwords are filled in but different */
   passwordsDiffer(): boolean {
     const form = this.registerForm.value;
     return this.registerForm.controls['confirmPassword'].touched &&
            form.password !== form.confirmPassword;
   }
 
+  /** Checks the passwords match, then sends POST /register and goes to /login?registered=true. */
   onSubmit() {
     this.errorMessage = '';
     const form = this.registerForm.value;

@@ -151,9 +151,21 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Top navigation bar. Shows different links when logged out, logged in, or logged in as admin.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -302,12 +314,14 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/components/navigation/navigation.ts:12</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/components/navigation/navigation.ts:13</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
+                            <div class="io-description"><p>public, so the template can use auth.isLoggedIn() and auth.getName()</p>
+</div>
                             <div>
                                     <b>Parameters :</b>
                                     <table class="params">
@@ -316,6 +330,7 @@
                                                 <td>Name</td>
                                                     <td>Type</td>
                                                 <td>Optional</td>
+                                                    <td>Description</td>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -330,6 +345,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Our login service (public, used by the template)</p>
+
+                                                        </td>
                                                 </tr>
                                                 <tr>
                                                         <td>auth0</td>
@@ -342,6 +361,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Auth0 service, to end the Google session on logout</p>
+
+                                                        </td>
                                                 </tr>
                                                 <tr>
                                                         <td>router</td>
@@ -354,6 +377,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Goes to the Home page after logout</p>
+
+                                                        </td>
                                                 </tr>
                                         </tbody>
                                     </table>
@@ -393,14 +420,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="27"
-                                    class="link-to-prism">src/app/components/navigation/navigation.ts:27</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="35"
+                                    class="link-to-prism">src/app/components/navigation/navigation.ts:35</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Clears the saved login; for Google users also ends the Auth0 session (FE16), otherwise goes Home.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -430,14 +459,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="19"
-                                    class="link-to-prism">src/app/components/navigation/navigation.ts:19</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="26"
+                                    class="link-to-prism">src/app/components/navigation/navigation.ts:26</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Logs out: the API blacklists the token (GET /logout), then the browser forgets the user.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -474,10 +505,15 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/components/navigation/navigation.ts:15</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/components/navigation/navigation.ts:21</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description">Our login service (public, used by the template)</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -492,6 +528,7 @@ import { Router, RouterModule } from &#x27;@angular/router&#x27;;
 import { AuthService } from &#x27;@auth0/auth0-angular&#x27;;
 import { Auth } from &#x27;../../services/auth&#x27;;
 
+/** Top navigation bar. Shows different links when logged out, logged in, or logged in as admin. */
 @Component({
   selector: &#x27;app-navigation&#x27;,
   imports: [RouterModule],
@@ -500,11 +537,17 @@ import { Auth } from &#x27;../../services/auth&#x27;;
 })
 export class Navigation {
 
-  // public, so the template can use auth.isLoggedIn() and auth.getName()
+  /**
+   * public, so the template can use auth.isLoggedIn() and auth.getName()
+   * @param auth Our login service (public, used by the template)
+   * @param auth0 Auth0 service, to end the Google session on logout
+   * @param router Goes to the Home page after logout
+   */
   constructor(public auth: Auth,
               private auth0: AuthService,   // Auth0 (FE16) - for Google logout
               private router: Router) { }
 
+  /** Logs out: the API blacklists the token (GET /logout), then the browser forgets the user. */
   logout() {
     this.auth.logout().subscribe({
       next: () &#x3D;&gt; this.finishLogout(),
@@ -513,6 +556,7 @@ export class Navigation {
     });
   }
 
+  /** Clears the saved login; for Google users also ends the Auth0 session (FE16), otherwise goes Home. */
   finishLogout() {
     // Check BEFORE clearLogin(), because clearLogin() removes &#x27;provider&#x27;
     const wasGoogleLogin &#x3D; this.auth.isGoogleLogin();

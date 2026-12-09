@@ -6,6 +6,7 @@ import { provideAuth0 } from '@auth0/auth0-angular';
 import { routes } from './app.routes';
 import { authInterceptor } from './interceptors/auth-interceptor';
 
+/** Application-wide providers: zone change detection, the router, HttpClient with the auth interceptor, and Auth0 (FE16) for Google sign-in. */
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),

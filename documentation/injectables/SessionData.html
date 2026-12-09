@@ -148,6 +148,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Parcel sessions: deposit a parcel, collect it with the pickup code, and the parcel history.</p>
+
+            </p>
 
 
         <section data-compodoc="block-metadata">
@@ -229,12 +236,14 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/app/services/session-data.ts:10</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/services/session-data.ts:12</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
+                            <div class="io-description"><p>Creates the SessionData and gives it the services it needs.</p>
+</div>
                             <div>
                                     <b>Parameters :</b>
                                     <table class="params">
@@ -243,6 +252,7 @@
                                                 <td>Name</td>
                                                     <td>Type</td>
                                                 <td>Optional</td>
+                                                    <td>Description</td>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -257,6 +267,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Angular HttpClient (the interceptor adds the token).</p>
+
+                                                        </td>
                                                 </tr>
                                         </tbody>
                                     </table>
@@ -292,14 +306,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="20"
-                                    class="link-to-prism">src/app/services/session-data.ts:20</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="33"
+                                    class="link-to-prism">src/app/services/session-data.ts:33</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>POST /reservations/{id}/collect - form field: pickup_code</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -310,6 +326,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -324,6 +341,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Booking ID, e.g. RES0001</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>pickupCode</td>
@@ -336,6 +357,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The 6-digit pickup code</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -371,14 +396,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="15"
-                                    class="link-to-prism">src/app/services/session-data.ts:15</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="24"
+                                    class="link-to-prism">src/app/services/session-data.ts:24</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>POST /reservations/{id}/deposit - returns the one-time pickup code</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -389,6 +416,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -403,6 +431,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Booking ID, e.g. RES0001</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -438,14 +470,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="27"
-                                    class="link-to-prism">src/app/services/session-data.ts:27</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="43"
+                                    class="link-to-prism">src/app/services/session-data.ts:43</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>GET /sessions?pn=1&amp;ps=5 - my parcel history</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -456,6 +490,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -470,6 +505,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Page number (1 = first page)</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -516,10 +555,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/app/services/session-data.ts:10</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/services/session-data.ts:12</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Base URL of the Flask API.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -533,28 +578,44 @@
 import { HttpClient, HttpParams } from &#x27;@angular/common/http&#x27;;
 import { Observable } from &#x27;rxjs&#x27;;
 
+/** Parcel sessions: deposit a parcel, collect it with the pickup code, and the parcel history. */
 @Injectable({
   providedIn: &#x27;root&#x27;
 })
 export class SessionData {
 
+  /** Base URL of the Flask API. */
   apiUrl: string &#x3D; &#x27;http://127.0.0.1:5001/api/v1.0&#x27;;
 
+  /**
+   * Creates the SessionData and gives it the services it needs.
+   * @param http Angular HttpClient (the interceptor adds the token).
+   */
   constructor(private http: HttpClient) { }
 
-  // POST /reservations/{id}/deposit - returns the one-time pickup code
+  /**
+   * POST /reservations/{id}/deposit - returns the one-time pickup code
+   * @param reservationId Booking ID, e.g. RES0001
+   */
   deposit(reservationId: string): Observable&lt;any&gt; {
     return this.http.post&lt;any&gt;(this.apiUrl + &#x27;/reservations/&#x27; + reservationId + &#x27;/deposit&#x27;, null);
   }
 
-  // POST /reservations/{id}/collect - form field: pickup_code
+  /**
+   * POST /reservations/{id}/collect - form field: pickup_code
+   * @param reservationId Booking ID, e.g. RES0001
+   * @param pickupCode The 6-digit pickup code
+   */
   collect(reservationId: string, pickupCode: string): Observable&lt;any&gt; {
     const formData &#x3D; new FormData();
     formData.append(&#x27;pickup_code&#x27;, pickupCode);
     return this.http.post&lt;any&gt;(this.apiUrl + &#x27;/reservations/&#x27; + reservationId + &#x27;/collect&#x27;, formData);
   }
 
-  // GET /sessions?pn&#x3D;1&amp;ps&#x3D;5 - my parcel history
+  /**
+   * GET /sessions?pn&#x3D;1&amp;ps&#x3D;5 - my parcel history
+   * @param page Page number (1 &#x3D; first page)
+   */
   getMySessions(page: number): Observable&lt;any&gt; {
     const params &#x3D; new HttpParams()
       .set(&#x27;pn&#x27;, page)

@@ -1,59 +1,83 @@
-# ParcelFE
+# Smart Parcel Locker - Front End (parcelFE)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.43.
+COM661 Full Stack Strategies and Development - Coursework 2
+Sadman Ahmed Sunny (B00999197), Ulster University London
 
-## Development server
+An Angular 20 front end for my CW1 Flask + MongoDB API. Customers find a parcel
+locker in London, book it by the hour, deposit a parcel and collect it with a
+one-time pickup code. Admins manage stations and lockers and see reports.
 
-To start a local development server, run:
+## Features
+
+- **Stations** - list with filters (area, size, facility, open 24 hours), pages and a Google map
+- **Station page** - details, map, route and step-by-step directions (Google Routes API), price estimate and booking
+- **Near me** - recommendations ranked by distance, price and free lockers
+- **My bookings** - filter, reschedule (PUT), cancel (PATCH), deposit and collect with the pickup code
+- **Parcel history**
+- **Login / Register** - email and password (Basic Auth -> JWT), or **Continue with Google** (Auth0)
+- **Admin** - add / edit / delete stations, manage lockers, four reports (occupancy, overdue, revenue, usage)
+
+## Requirements
+
+- Node.js 22 and Angular CLI 20 (`npm install -g @angular/cli@20`)
+- The CW1 API (`SmartParcelLocker`) running on `http://127.0.0.1:5001` with MongoDB
+
+## Running
+
+1. Start the API (in the `SmartParcelLocker` folder):
+   ```bash
+   python3 app.py
+   ```
+2. Install and start the front end (in this folder):
+   ```bash
+   npm install
+   ng serve
+   ```
+3. Open `http://localhost:4200`
+
+## Settings
+
+| Setting | Where |
+|---|---|
+| Google Maps / Routes API key | `src/app/config.ts` (restricted to `http://localhost:4200`) |
+| Auth0 domain and client ID | `src/app/app.config.ts` and the API's `auth.py` |
+| API address | `apiUrl` in each service, and `API_URL` in the interceptor |
+
+## Testing
+
+- **Unit tests (Jasmine + Karma, FE19)** - 177 tests for services, guards, interceptor and components:
+  ```bash
+  ng test --watch=false
+  ```
+- **Live API tests (FE19 custom test page)** - with the API running, open `http://localhost:4200/test`.
+  41 tests call the real API and show PASS / FAIL. Each run adds one test user and one cancelled booking.
+
+## Documentation (Compodoc, FE20)
 
 ```bash
-ng serve
+npm run compodoc
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Opens the documentation at `http://localhost:8080`.
 
-## Code scaffolding
+## Project structure
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```
+src/app/
+  components/     one folder per page (stations, station, login, my-bookings, admin-...)
+  services/       one service per part of the API (station-data, reservation-data, auth, ...)
+  guards/         authGuard (logged in) and adminGuard (admin only)
+  interceptors/   adds the token to API requests; a 401 sends the user back to login
+  testing/        shared test providers (fake Auth0)
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## API changes since CW1
 
-```bash
-ng generate --help
-```
+- `POST /api/v1.0/login/auth0` - **added**: checks the Auth0 (Google) ID token and returns the API's own JWT
+- CORS enabled for `http://localhost:4200`
+- The API starts without `JWT_SECRET_KEY` set (uses a temporary random key and prints a warning)
 
-## Building
+## Acknowledgement
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Parts of this project were developed with help from an AI assistant (Claude).
+This is described, with the chat history, in the Design and Development document.

@@ -148,6 +148,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Reads locker stations from the API (public endpoints, no login needed).</p>
+
+            </p>
 
 
         <section data-compodoc="block-metadata">
@@ -229,12 +236,14 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/app/services/station-data.ts:11</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/services/station-data.ts:14</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
+                            <div class="io-description"><p>Creates the StationData and gives it the services it needs.</p>
+</div>
                             <div>
                                     <b>Parameters :</b>
                                     <table class="params">
@@ -243,6 +252,7 @@
                                                 <td>Name</td>
                                                     <td>Type</td>
                                                 <td>Optional</td>
+                                                    <td>Description</td>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -257,6 +267,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Angular HttpClient used for all requests.</p>
+
+                                                        </td>
                                                 </tr>
                                         </tbody>
                                     </table>
@@ -292,14 +306,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="39"
-                                    class="link-to-prism">src/app/services/station-data.ts:39</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="53"
+                                    class="link-to-prism">src/app/services/station-data.ts:53</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>GET /stations/{id} - one station with its lockers</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -310,6 +326,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -324,6 +341,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>ID of the item</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -359,14 +380,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="16"
-                                    class="link-to-prism">src/app/services/station-data.ts:16</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="27"
+                                    class="link-to-prism">src/app/services/station-data.ts:27</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>GET /stations?pn=1&amp;ps=6&amp;area=...&amp;size=...&amp;facility=...&amp;open_24_hours=true</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -377,6 +400,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -391,6 +415,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Page number (1 = first page)</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>filters</td>
@@ -403,6 +431,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Chosen filters (area, size, facility, open24)</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -449,10 +481,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/app/services/station-data.ts:10</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/services/station-data.ts:12</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Base URL of the Flask API.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -480,10 +518,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/app/services/station-data.ts:11</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/services/station-data.ts:14</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Number of stations per page (sent as ps).</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -497,17 +541,28 @@
 import { HttpClient, HttpParams } from &#x27;@angular/common/http&#x27;;
 import { Observable } from &#x27;rxjs&#x27;;
 
+/** Reads locker stations from the API (public endpoints, no login needed). */
 @Injectable({
   providedIn: &#x27;root&#x27;
 })
 export class StationData {
 
+  /** Base URL of the Flask API. */
   apiUrl: string &#x3D; &#x27;http://127.0.0.1:5001/api/v1.0&#x27;;
+  /** Number of stations per page (sent as ps). */
   pageSize: number &#x3D; 6;
 
+  /**
+   * Creates the StationData and gives it the services it needs.
+   * @param http Angular HttpClient used for all requests.
+   */
   constructor(private http: HttpClient) { }
 
-  // GET /stations?pn&#x3D;1&amp;ps&#x3D;6&amp;area&#x3D;...&amp;size&#x3D;...&amp;facility&#x3D;...&amp;open_24_hours&#x3D;true
+  /**
+   * GET /stations?pn&#x3D;1&amp;ps&#x3D;6&amp;area&#x3D;...&amp;size&#x3D;...&amp;facility&#x3D;...&amp;open_24_hours&#x3D;true
+   * @param page Page number (1 &#x3D; first page)
+   * @param filters Chosen filters (area, size, facility, open24)
+   */
   getStations(page: number, filters: any): Observable&lt;any&gt; {
     let params &#x3D; new HttpParams()
       .set(&#x27;pn&#x27;, page)
@@ -530,7 +585,10 @@ export class StationData {
     return this.http.get&lt;any&gt;(this.apiUrl + &#x27;/stations&#x27;, { params });
   }
 
-  // GET /stations/{id} - one station with its lockers
+  /**
+   * GET /stations/{id} - one station with its lockers
+   * @param id ID of the item
+   */
   getStation(id: any): Observable&lt;any&gt; {
     return this.http.get&lt;any&gt;(this.apiUrl + &#x27;/stations/&#x27; + id);
   }

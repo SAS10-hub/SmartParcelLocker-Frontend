@@ -3,6 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { Navigation } from './components/navigation/navigation';
 import { Footer } from './components/footer/footer';
 
+/** Root component: the navigation bar, the routed page and the footer. */
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, Navigation, Footer],

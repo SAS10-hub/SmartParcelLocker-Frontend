@@ -14,6 +14,7 @@ import { AdminLockers } from './components/admin-lockers/admin-lockers';
 import { Recommendations } from './components/recommendations/recommendations';
 import { TestWebService } from './components/test-web-service/test-web-service';
 
+/** All pages of the app. Pages for logged-in users use authGuard; admin pages use adminGuard. /test is the FE19 live test page. */
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'stations', component: Stations },
@@ -25,6 +26,6 @@ export const routes: Routes = [
   { path: 'admin/stations', component: AdminStations, canActivate: [adminGuard] },
   { path: 'admin/reports', component: AdminReports, canActivate: [adminGuard] },
   { path: 'admin/stations/:id', component: AdminLockers, canActivate: [adminGuard] },
-  { path: 'recommendations', component: Recommendations }, 
+  { path: 'recommendations', component: Recommendations },
     { path: 'test', component: TestWebService }
 ];

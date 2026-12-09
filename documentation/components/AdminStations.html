@@ -151,9 +151,21 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Admin: list, add, edit and delete stations.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -386,12 +398,14 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:39</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:52</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
+                            <div class="io-description"><p>Creates the AdminStations and gives it the services it needs.</p>
+</div>
                             <div>
                                     <b>Parameters :</b>
                                     <table class="params">
@@ -400,6 +414,7 @@
                                                 <td>Name</td>
                                                     <td>Type</td>
                                                 <td>Optional</td>
+                                                    <td>Description</td>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -414,6 +429,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Loads the stations</p>
+
+                                                        </td>
                                                 </tr>
                                                 <tr>
                                                         <td>adminData</td>
@@ -426,6 +445,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Create, update and delete</p>
+
+                                                        </td>
                                                 </tr>
                                         </tbody>
                                     </table>
@@ -465,14 +488,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="100"
-                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:100</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="127"
+                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:127</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Hides the add / edit form.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -502,19 +527,25 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="62"
-                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:62</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="85"
+                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:85</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Returns a blank form for a new station (central London, open 24 hours).</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>    <code>{ name: string; area: string; address: string; lat: number; lng: number; open24: boolean; opens: string; closes: string; facilities: {}; }</code>
 
                         </div>
+                            <div class="io-description">
+                                <p>A blank form for a new station (central London, open 24 hours).</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -539,14 +570,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="49"
-                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:49</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="68"
+                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:68</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>GET /stations (the same public list, no filters)</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -576,14 +609,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="172"
-                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:172</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="207"
+                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:207</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Goes to the next page (if there is one).</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -613,14 +648,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="44"
-                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:44</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="63"
+                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:63</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Loads the first page of stations.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -650,14 +687,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="179"
-                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:179</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="215"
+                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:215</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Goes to the previous page (if there is one).</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -687,14 +726,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="154"
-                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:154</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="188"
+                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:188</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>DELETE /stations/{id}</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -705,6 +746,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -719,6 +761,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The station from the list</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -754,14 +800,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="114"
-                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:114</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="145"
+                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:145</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>POST /stations (new) or PUT /stations/{id} (edit)</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -791,14 +839,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="72"
-                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:72</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="95"
+                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:95</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>&quot;Add station&quot; button</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -828,14 +878,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="81"
-                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:81</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="107"
+                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:107</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>&quot;Edit&quot; button: fill the form with this station&#39;s details</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -846,6 +898,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -860,6 +913,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The station from the list</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -895,14 +952,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="105"
-                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:105</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="136"
+                                    class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:136</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Tick / untick a facility checkbox</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -913,6 +972,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -927,6 +987,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Facility name</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>checked</td>
@@ -939,6 +1003,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>True when the box is ticked</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -992,10 +1060,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:29</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:41</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>London areas for the area list.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1023,10 +1097,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:24</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:32</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>&#39;&#39; = adding a new station</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1054,10 +1134,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:20</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:27</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Red message when loading or deleting fails.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1087,10 +1173,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:37</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:50</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Facilities the admin can tick.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1118,10 +1210,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:25</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:34</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Values in the add / edit form.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1149,10 +1247,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:26</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:36</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Message when saving fails.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1180,10 +1284,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:19</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:25</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Green message after saving or deleting.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1211,10 +1321,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:16</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:19</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Current page number.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1242,10 +1358,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:27</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:38</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>True while the form is being saved.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1273,10 +1395,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:23</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:30</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>The add / edit form (the same form is used for both)</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1304,10 +1432,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:15</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:17</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Stations on the current page.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1335,10 +1469,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:17</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:21</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Number of pages from the API.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1366,10 +1506,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:18</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/components/admin-stations/admin-stations.ts:23</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Number of stations.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1385,6 +1531,7 @@ import { RouterModule } from &#x27;@angular/router&#x27;;
 import { StationData } from &#x27;../../services/station-data&#x27;;
 import { AdminData } from &#x27;../../services/admin-data&#x27;;
 
+/** Admin: list, add, edit and delete stations. */
 @Component({
   selector: &#x27;app-admin-stations&#x27;,
   imports: [FormsModule, RouterModule],
@@ -1393,20 +1540,31 @@ import { AdminData } from &#x27;../../services/admin-data&#x27;;
 })
 export class AdminStations {
 
+  /** Stations on the current page. */
   stations: any &#x3D; [];
+  /** Current page number. */
   page: number &#x3D; 1;
+  /** Number of pages from the API. */
   totalPages: number &#x3D; 1;
+  /** Number of stations. */
   totalResults: number &#x3D; 0;
+  /** Green message after saving or deleting. */
   message: string &#x3D; &#x27;&#x27;;
+  /** Red message when loading or deleting fails. */
   errorMessage: string &#x3D; &#x27;&#x27;;
 
-  // The add / edit form (the same form is used for both)
+  /** The add / edit form (the same form is used for both) */
   showForm: boolean &#x3D; false;
-  editingId: string &#x3D; &#x27;&#x27;;          // &#x27;&#x27; &#x3D; adding a new station
+  /** &#x27;&#x27; &#x3D; adding a new station */
+  editingId: string &#x3D; &#x27;&#x27;;
+  /** Values in the add / edit form. */
   form: any &#x3D; this.emptyForm();
+  /** Message when saving fails. */
   formError: string &#x3D; &#x27;&#x27;;
+  /** True while the form is being saved. */
   saving: boolean &#x3D; false;
 
+  /** London areas for the area list. */
   areas: string[] &#x3D; [
     &#x27;Battersea&#x27;, &#x27;Brixton&#x27;, &#x27;Camden Town&#x27;, &#x27;Canary Wharf&#x27;, &#x27;Clapham&#x27;, &#x27;Croydon&#x27;,
     &#x27;Ealing&#x27;, &#x27;Finsbury Park&#x27;, &#x27;Fulham&#x27;, &#x27;Greenwich&#x27;, &#x27;Hackney&#x27;, &#x27;Hammersmith&#x27;,
@@ -1415,18 +1573,25 @@ export class AdminStations {
     &#x27;Soho&#x27;, &#x27;Stratford&#x27;, &#x27;Walthamstow&#x27;, &#x27;Waterloo&#x27;, &#x27;Wembley&#x27;, &#x27;Westminster&#x27;,
     &#x27;Whitechapel&#x27;, &#x27;Wimbledon&#x27;
   ];
+  /** Facilities the admin can tick. */
   facilityOptions: string[] &#x3D; [
     &#x27;CCTV&#x27;, &#x27;Covered canopy&#x27;, &#x27;Cycle parking&#x27;, &#x27;Help point&#x27;, &#x27;Lighting&#x27;, &#x27;Step-free access&#x27;
   ];
 
+  /**
+   * Creates the AdminStations and gives it the services it needs.
+   * @param stationData Loads the stations
+   * @param adminData Create, update and delete
+   */
   constructor(private stationData: StationData,
               private adminData: AdminData) { }
 
+  /** Loads the first page of stations. */
   ngOnInit() {
     this.loadStations();
   }
 
-  // GET /stations (the same public list, no filters)
+  /** GET /stations (the same public list, no filters) */
   loadStations() {
     this.stationData.getStations(this.page, {}).subscribe({
       next: (response: any) &#x3D;&gt; {
@@ -1440,6 +1605,10 @@ export class AdminStations {
     });
   }
 
+  /**
+   * Returns a blank form for a new station (central London, open 24 hours).
+   * @returns A blank form for a new station (central London, open 24 hours).
+   */
   emptyForm() {
     return {
       name: &#x27;&#x27;, area: &#x27;&#x27;, address: &#x27;&#x27;,
@@ -1449,7 +1618,7 @@ export class AdminStations {
     };
   }
 
-  // &quot;Add station&quot; button
+  /** &quot;Add station&quot; button */
   startCreate() {
     this.editingId &#x3D; &#x27;&#x27;;
     this.form &#x3D; this.emptyForm();
@@ -1458,7 +1627,10 @@ export class AdminStations {
     this.showForm &#x3D; true;
   }
 
-  // &quot;Edit&quot; button: fill the form with this station&#x27;s details
+  /**
+   * &quot;Edit&quot; button: fill the form with this station&#x27;s details
+   * @param station The station from the list
+   */
   startEdit(station: any) {
     this.editingId &#x3D; station.station_id;
     this.form &#x3D; {
@@ -1478,11 +1650,16 @@ export class AdminStations {
     window.scrollTo(0, 0);                      // the form is at the top
   }
 
+  /** Hides the add / edit form. */
   closeForm() {
     this.showForm &#x3D; false;
   }
 
-  // Tick / untick a facility checkbox
+  /**
+   * Tick / untick a facility checkbox
+   * @param facility Facility name
+   * @param checked True when the box is ticked
+   */
   toggleFacility(facility: string, checked: boolean) {
     if (checked) {
       this.form.facilities.push(facility);
@@ -1491,7 +1668,7 @@ export class AdminStations {
     }
   }
 
-  // POST /stations (new) or PUT /stations/{id} (edit)
+  /** POST /stations (new) or PUT /stations/{id} (edit) */
   save() {
     // Field names exactly as the API&#x27;s read_station_form() expects
     const fields: any &#x3D; {
@@ -1531,7 +1708,10 @@ export class AdminStations {
     });
   }
 
-  // DELETE /stations/{id}
+  /**
+   * DELETE /stations/{id}
+   * @param station The station from the list
+   */
   remove(station: any) {
     if (!confirm(&#x27;Delete station &#x27; + station.station_id + &#x27; (&#x27; + station.name + &#x27;)?&#x27;)) {
       return;
@@ -1550,6 +1730,7 @@ export class AdminStations {
     });
   }
 
+  /** Goes to the next page (if there is one). */
   nextPage() {
     if (this.page &lt; this.totalPages) {
       this.page &#x3D; this.page + 1;
@@ -1557,6 +1738,7 @@ export class AdminStations {
     }
   }
 
+  /** Goes to the previous page (if there is one). */
   previousPage() {
     if (this.page &gt; 1) {
       this.page &#x3D; this.page - 1;

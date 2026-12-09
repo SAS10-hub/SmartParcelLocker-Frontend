@@ -3,9 +3,17 @@ import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 
+/** Base URL of the Flask API. Only requests to this URL get the token. */
 const API_URL = 'http://127.0.0.1:5001/api/v1.0';
 
-// Runs for every HTTP request the app makes
+/**
+ * Runs for every HTTP request the app makes.
+ * Adds the x-access-token header to requests to our API (never to Google or the login request),
+ * and on a 401 clears the login and sends the user to /login?expired=true.
+ * @param req The outgoing request
+ * @param next Passes the request on
+ * @returns The response, or the error passed on to the page
+ */
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const token = localStorage['token'];

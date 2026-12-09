@@ -151,9 +151,21 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Near me: ranks nearby lockers by distance, price and free lockers.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -386,12 +398,14 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/components/recommendations/recommendations.ts:40</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/components/recommendations/recommendations.ts:55</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
+                            <div class="io-description"><p>Creates the Recommendations and gives it the services it needs.</p>
+</div>
                             <div>
                                     <b>Parameters :</b>
                                     <table class="params">
@@ -400,6 +414,7 @@
                                                 <td>Name</td>
                                                     <td>Type</td>
                                                 <td>Optional</td>
+                                                    <td>Description</td>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -414,6 +429,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Calls GET /recommendations</p>
+
+                                                        </td>
                                                 </tr>
                                                 <tr>
                                                         <td>zone</td>
@@ -426,6 +445,10 @@
                                                             No
                                                     </td>
                                                     
+                                                        <td>
+                                                                <p>Updates the page after the browser gives a location</p>
+
+                                                        </td>
                                                 </tr>
                                         </tbody>
                                     </table>
@@ -465,14 +488,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="45"
-                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:45</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="66"
+                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:66</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Sets the default date to tomorrow.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -502,14 +527,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="104"
-                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:104</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="128"
+                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:128</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>0.5 -&gt; &quot;50%&quot;</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -520,6 +547,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -534,6 +562,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Weight between 0 and 1</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -569,14 +601,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="118"
-                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:118</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="157"
+                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:157</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Returns pence as pounds, e.g. 450 -&gt; &#39;£4.50&#39;</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -587,6 +621,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -601,6 +636,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Amount in pence</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -610,7 +649,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>Pence as pounds, e.g. 450 -&gt; &#39;£4.50&#39;</p>
+
                             </div>
                 </td>
             </tr>
@@ -636,14 +676,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="75"
-                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:75</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="96"
+                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:96</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>GET /recommendations</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -673,14 +715,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="108"
-                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:108</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="137"
+                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:137</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Returns the time in the API&#39;s format, e.g. 2026-11-22T10:00:00Z</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -691,6 +735,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -705,6 +750,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The date</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -714,7 +763,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>The time in the API&#39;s format, e.g. 2026-11-22T10:00:00Z</p>
+
                             </div>
                 </td>
             </tr>
@@ -740,14 +790,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="112"
-                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:112</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="146"
+                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:146</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Returns the date as YYYY-MM-DD for a date input.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -758,6 +810,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -772,6 +825,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The date</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -781,7 +838,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>The date as YYYY-MM-DD for a date input.</p>
+
                             </div>
                 </td>
             </tr>
@@ -807,14 +865,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="51"
-                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:51</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="72"
+                                    class="link-to-prism">src/app/components/recommendations/recommendations.ts:72</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Ask the browser for the user&#39;s location</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -855,10 +915,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/components/recommendations/recommendations.ts:20</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/components/recommendations/recommendations.ts:23</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Search form</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -886,10 +952,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/components/recommendations/recommendations.ts:28</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/components/recommendations/recommendations.ts:38</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Booking lengths the user can choose.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -917,10 +989,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/components/recommendations/recommendations.ts:39</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/components/recommendations/recommendations.ts:53</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Shown when nothing is found or the request fails.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -948,10 +1026,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/components/recommendations/recommendations.ts:27</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/recommendations/recommendations.ts:36</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Hours 0-23 for the time list.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -979,10 +1063,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/components/recommendations/recommendations.ts:22</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/components/recommendations/recommendations.ts:27</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Chosen length in hours.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1010,10 +1100,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/components/recommendations/recommendations.ts:15</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/components/recommendations/recommendations.ts:16</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Where the user is (central London until we know)</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1041,10 +1137,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/components/recommendations/recommendations.ts:16</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/components/recommendations/recommendations.ts:18</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>User&#39;s longitude (central London until known).</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1072,10 +1174,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/components/recommendations/recommendations.ts:40</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/components/recommendations/recommendations.ts:55</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>True while waiting for the API.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1103,10 +1211,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/components/recommendations/recommendations.ts:17</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/components/recommendations/recommendations.ts:20</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Tells the user which location is being used.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1138,10 +1252,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/components/recommendations/recommendations.ts:29</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/components/recommendations/recommendations.ts:40</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Choices for &#39;What matters most?&#39;.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1169,10 +1289,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/components/recommendations/recommendations.ts:24</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/components/recommendations/recommendations.ts:31</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>What matters most: balanced, cheapest or closest.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1200,10 +1326,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/components/recommendations/recommendations.ts:25</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/recommendations/recommendations.ts:33</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Search radius in km.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1231,10 +1363,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/components/recommendations/recommendations.ts:36</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/components/recommendations/recommendations.ts:47</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Results</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1262,10 +1400,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/components/recommendations/recommendations.ts:23</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/components/recommendations/recommendations.ts:29</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Chosen locker size (&#39;&#39; = any).</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1293,10 +1437,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/components/recommendations/recommendations.ts:21</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/components/recommendations/recommendations.ts:25</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Chosen start hour.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1324,10 +1474,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/components/recommendations/recommendations.ts:38</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/components/recommendations/recommendations.ts:51</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>How many stations the API compared.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1355,10 +1511,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/components/recommendations/recommendations.ts:37</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/components/recommendations/recommendations.ts:49</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>How much each factor counted in the score.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1373,6 +1535,7 @@ import { RouterModule } from &#x27;@angular/router&#x27;;
 import { FormsModule } from &#x27;@angular/forms&#x27;;
 import { RecommendationData } from &#x27;../../services/recommendation-data&#x27;;
 
+/** Near me: ranks nearby lockers by distance, price and free lockers. */
 @Component({
   selector: &#x27;app-recommendations&#x27;,
   imports: [RouterModule, FormsModule],
@@ -1381,43 +1544,63 @@ import { RecommendationData } from &#x27;../../services/recommendation-data&#x27
 })
 export class Recommendations {
 
-  // Where the user is (central London until we know)
+  /** Where the user is (central London until we know) */
   lat: number &#x3D; 51.5074;
+  /** User&#x27;s longitude (central London until known). */
   lng: number &#x3D; -0.1278;
+  /** Tells the user which location is being used. */
   locationNote: string &#x3D; &#x27;Using central London. Click &quot;Use my location&quot; for results near you.&#x27;;
 
-  // Search form
+  /** Search form */
   date: string &#x3D; &#x27;&#x27;;
+  /** Chosen start hour. */
   startHour: number &#x3D; 10;
+  /** Chosen length in hours. */
   hours: number &#x3D; 2;
+  /** Chosen locker size (&#x27;&#x27; &#x3D; any). */
   size: string &#x3D; &#x27;&#x27;;
+  /** What matters most: balanced, cheapest or closest. */
   priority: string &#x3D; &#x27;balanced&#x27;;
+  /** Search radius in km. */
   radius: number &#x3D; 5;
 
+  /** Hours 0-23 for the time list. */
   hourOptions: number[] &#x3D; Array.from({ length: 24 }, (_, i) &#x3D;&gt; i);
+  /** Booking lengths the user can choose. */
   durationOptions: number[] &#x3D; [1, 2, 3, 4, 6, 8, 12, 24];
+  /** Choices for &#x27;What matters most?&#x27;. */
   priorities: any[] &#x3D; [
     { value: &#x27;balanced&#x27;, label: &#x27;Best overall&#x27; },
     { value: &#x27;cheapest&#x27;, label: &#x27;Cheapest&#x27; },
     { value: &#x27;closest&#x27;, label: &#x27;Closest&#x27; }
   ];
 
-  // Results
+  /** Results */
   results: any[] &#x3D; [];
+  /** How much each factor counted in the score. */
   weights: any &#x3D; null;
+  /** How many stations the API compared. */
   stationsCompared: number &#x3D; 0;
+  /** Shown when nothing is found or the request fails. */
   errorMessage: string &#x3D; &#x27;&#x27;;
+  /** True while waiting for the API. */
   loading: boolean &#x3D; false;
 
+  /**
+   * Creates the Recommendations and gives it the services it needs.
+   * @param recommendationData Calls GET /recommendations
+   * @param zone Updates the page after the browser gives a location
+   */
   constructor(private recommendationData: RecommendationData,
               private zone: NgZone) { }
 
+  /** Sets the default date to tomorrow. */
   ngOnInit() {
     // Default date: tomorrow
     this.date &#x3D; this.toDateInput(new Date(Date.now() + 24 * 3600 * 1000));
   }
 
-  // Ask the browser for the user&#x27;s location
+  /** Ask the browser for the user&#x27;s location */
   useMyLocation() {
     if (!navigator.geolocation) {
       this.locationNote &#x3D; &#x27;Your browser cannot share your location. Using central London.&#x27;;
@@ -1441,7 +1624,7 @@ export class Recommendations {
     );
   }
 
-  // GET /recommendations
+  /** GET /recommendations */
   search() {
     const start &#x3D; new Date(this.date + &#x27;T00:00:00&#x27;);
     start.setHours(this.startHour);
@@ -1470,21 +1653,39 @@ export class Recommendations {
     });
   }
 
-  // 0.5 -&gt; &quot;50%&quot;
+  /**
+   * 0.5 -&gt; &quot;50%&quot;
+   * @param weight Weight between 0 and 1
+   */
   percent(weight: number): string {
     return Math.round(weight * 100) + &#x27;%&#x27;;
   }
 
+  /**
+   * Returns the time in the API&#x27;s format, e.g. 2026-11-22T10:00:00Z
+   * @param date The date
+   * @returns The time in the API&#x27;s format, e.g. 2026-11-22T10:00:00Z
+   */
   toApiTime(date: Date): string {
     return date.toISOString().replace(&#x27;.000Z&#x27;, &#x27;Z&#x27;);
   }
 
+  /**
+   * Returns the date as YYYY-MM-DD for a date input.
+   * @param date The date
+   * @returns The date as YYYY-MM-DD for a date input.
+   */
   toDateInput(date: Date): string {
     const month &#x3D; String(date.getMonth() + 1).padStart(2, &#x27;0&#x27;);
     const day &#x3D; String(date.getDate()).padStart(2, &#x27;0&#x27;);
     return date.getFullYear() + &#x27;-&#x27; + month + &#x27;-&#x27; + day;
   }
 
+  /**
+   * Returns pence as pounds, e.g. 450 -&gt; &#x27;£4.50&#x27;
+   * @param pence Amount in pence
+   * @returns Pence as pounds, e.g. 450 -&gt; &#x27;£4.50&#x27;
+   */
   pounds(pence: number): string {
     return &#x27;£&#x27; + (pence / 100).toFixed(2);
   }
